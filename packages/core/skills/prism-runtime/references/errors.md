@@ -1,0 +1,77 @@
+# Errors and recovery
+
+Every error from a read, an identify, a command or a schema is a `PrismError` with a stable `code`, an optional flag `key` and the original failure as `cause`. Errors thrown by an adapter's own `open` or `dispose` propagate as thrown.
+
+## Where errors appear
+
+| Where                                        | What                                                                |
+| -------------------------------------------- | ------------------------------------------------------------------- |
+| The promise of `start`, `context`, `refresh` | The error of the read it waited for                                 |
+| `flags.status.get().error`                   | The last failed read's error, while `state` is `error`              |
+| `handle.details.get().error`                 | Why one flag holds its fallback, while its resolution is `error`    |
+| Thrown synchronously                         | Configuration mistakes: bad definitions, `override` after `dispose` |
+
+A read that fails as a whole changes no flag and puts the runtime in `error`. A read that succeeds with one bad value leaves the runtime `ready` and puts only that flag in the `error` resolution.
+
+## Codes
+
+| Code                    | Raised by                                     | Means                                                                                             |
+| ----------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `INVALID_CONFIGURATION` | `flag`, `new Prism`, adapters                 | Fallback fails its schema, async schema, colliding keys, timeout out of range, missing resource   |
+| `INVALID_CONTEXT`       | `start`, `context`, OpenFeature               | The context is JSON but not a plain object (an array or a primitive), or the provider rejected it |
+| `NOT_STARTED`           | `context`, `refresh`                          | Called before `start`                                                                             |
+| `DISPOSED`              | Every command after `dispose`                 | The runtime was disposed                                                                          |
+| `TIMEOUT`               | The runtime, LaunchDarkly                     | A read exceeded `timeout`, or identify timed out                                                  |
+| `NETWORK`               | Your API, Unleash                             | The provider could not be reached                                                                 |
+| `AUTHENTICATION`        | Your API                                      | Credentials missing or rejected                                                                   |
+| `FORBIDDEN`             | Your API                                      | The credentials may not read these flags                                                          |
+| `RATE_LIMITED`          | Your API                                      | The provider asked to slow down                                                                   |
+| `PROTOCOL`              | Your API                                      | The response was not in the expected shape                                                        |
+| `CONTEXT_CONFLICT`      | PostHog                                       | The SDK identifies a different user than the context                                              |
+| `EVALUATION_FAILED`     | Adapters, the runtime                         | The provider failed to evaluate; also what any unknown thrown value becomes                       |
+| `VALIDATION`            | The runtime, `override`, OpenFeature, Unleash | A value failed its schema, a payload could not be parsed, or a context is not JSON (`NaN`)        |
+
+Narrow with `error instanceof PrismError` and branch on `error.code`, never on the message.
+
+## Retrying with backoff
+
+Provider change events and `updates` already trigger the next read. For a provider that goes quiet, retry from the status:
+
+```ts
+import { flags } from "src/flags";
+
+export const retryWithBackoff = () => {
+  let attempt = 0;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+
+  const unsubscribe = flags.status.subscribe((status) => {
+    if (status.state === "ready") {
+      attempt = 0;
+
+      return;
+    }
+
+    if (status.state !== "error" || status.refreshing) {
+      return;
+    }
+
+    const delay = Math.min(1_000 * 2 ** attempt, 60_000);
+
+    attempt += 1;
+    timer = setTimeout(() => {
+      flags.refresh().catch(() => {});
+    }, delay);
+  });
+
+  return () => {
+    clearTimeout(timer);
+    unsubscribe();
+  };
+};
+```
+
+Each failed attempt publishes a new error status, which schedules the next attempt with twice the delay; a successful read resets the counter. The returned function cancels a scheduled retry and stops listening.
+
+## Timeouts
+
+A read longer than `timeout` (10 000 ms by default) fails with `TIMEOUT` and its signal is aborted. The runtime stops waiting even when an adapter ignores the signal, so a hung request cannot keep the status in `loading`.
