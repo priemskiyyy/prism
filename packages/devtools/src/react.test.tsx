@@ -94,6 +94,32 @@ test("the plugin renders the panel in a TanStack Devtools pane", async () => {
   await flags.dispose();
 });
 
+test("a plugin created again on every render keeps its panel", async () => {
+  const flags = createFlags();
+
+  const Shell = ({ title }: { title: string }) => (
+    <>
+      <h1>{title}</h1>
+      <TanStackDevtools
+        config={{ defaultOpen: true }}
+        plugins={[
+          { ...prismDevtoolsPlugin({ flags, definitions }), defaultOpen: true },
+        ]}
+      />
+    </>
+  );
+
+  const view = render(<Shell title="Inbox" />);
+  const { host } = await waitForPluginPane("prism");
+
+  view.rerender(<Shell title="Settings" />);
+  await act(async () => {});
+
+  expect(host.isConnected).toBe(true);
+  expect((await waitForPluginPane("prism")).host).toBe(host);
+  await flags.dispose();
+});
+
 test("closing the plugin's tab unmounts the panel and reopening it mounts it again", async () => {
   const flags = createFlags();
 

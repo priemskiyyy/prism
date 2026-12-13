@@ -54,3 +54,34 @@ test("renders the inspector in a TanStack Devtools pane and unmounts it with the
   expect(pane.contains(host)).toBe(false);
   await flags.dispose();
 });
+
+test("a plugin created again for the same runtime keeps one inspector in the pane", async () => {
+  const flags = createFlags();
+
+  const shell = new TanStackDevtoolsCore({
+    config: { defaultOpen: true },
+    plugins: [
+      { ...prismDevtoolsPlugin({ flags, definitions }), defaultOpen: true },
+    ],
+  });
+
+  shell.mount(document.body.appendChild(document.createElement("div")));
+
+  const { host } = await waitForPluginPane("prism");
+  const next = prismDevtoolsPlugin({ flags, definitions });
+  const render = vi.spyOn(next, "render");
+
+  shell.setConfig({ plugins: [{ ...next, defaultOpen: true }] });
+  await vi.waitFor(() => expect(render).toHaveBeenCalled());
+
+  const { pane } = await waitForPluginPane("prism");
+
+  expect(
+    [...pane.querySelectorAll("div")].filter(
+      (element) => element.shadowRoot !== null,
+    ),
+  ).toEqual([host]);
+
+  shell.unmount();
+  await flags.dispose();
+});
