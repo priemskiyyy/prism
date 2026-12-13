@@ -19,7 +19,8 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "skills/check-provider-flags"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -42,7 +43,8 @@
     "posthog",
     "testing",
     "typescript",
-    "prism"
+    "prism",
+    "tanstack-intent"
   ],
   "peerDependencies": {
     "@priemskiyyy/prism": "^0.1.0"
