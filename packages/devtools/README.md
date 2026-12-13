@@ -29,4 +29,17 @@ const devtools = new PrismDevtools({
 devtools.mount(document.body);
 ```
 
+In an app that already uses TanStack Devtools, add it as a plugin. It renders the same inspector in a TanStack pane and follows the shell's theme:
+
+```tsx
+import { TanStackDevtools } from "@tanstack/react-devtools";
+import { prismDevtoolsPlugin } from "@priemskiyyy/prism-devtools/react";
+
+<TanStackDevtools
+  plugins={[prismDevtoolsPlugin({ flags, definitions: flagDefinitions })]}
+/>;
+```
+
+`prismDevtoolsPlugin` from the main entry does the same for `TanStackDevtoolsCore`, and `PrismDevtoolsPanel` mounts the inspector into an element of your own without the launcher.
+
 `definitions` is the object you passed as `flags` to `new Prism`. The launcher in the corner opens the panel and counts overridden flags. An override is validated by the flag's schema before it is installed, and `unmount()` releases the overrides the devtools made. The panel remembers whether it was open and which tab was active in `localStorage`. Render it in development builds; nothing in it is meant for production users.

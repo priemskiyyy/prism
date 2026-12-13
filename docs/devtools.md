@@ -1,5 +1,5 @@
 ---
-description: "The Prism devtools: an in-page panel with every flag's value, resolution, variant and error, schema-checked overrides, a timeline, docking and resizing, for React or any framework."
+description: "The Prism devtools: an in-page panel with every flag's value, resolution, variant and error, schema-checked overrides, a timeline, docking and resizing, for React or any framework, or as a TanStack Devtools plugin."
 ---
 
 # Devtools
@@ -41,6 +41,35 @@ devtools.mount(document.body);
 ```
 
 Call `devtools.unmount()` when the page or the runtime goes away. The Vue, Solid and Svelte examples mount it this way from their entry files.
+
+## TanStack Devtools
+
+If the app already uses [TanStack Devtools](https://tanstack.com/devtools), add Prism as a plugin instead of opening a second panel. The plugin renders the same inspector in a TanStack pane and follows the shell's light or dark theme.
+
+```tsx
+import { TanStackDevtools } from "@tanstack/react-devtools";
+import { prismDevtoolsPlugin } from "@priemskiyyy/prism-devtools/react";
+import { definitions, flags } from "./flags";
+
+export const Devtools = () => (
+  <TanStackDevtools plugins={[prismDevtoolsPlugin({ flags, definitions })]} />
+);
+```
+
+Without React, pass the plugin from the main entry to `TanStackDevtoolsCore`:
+
+```ts
+import { TanStackDevtoolsCore } from "@tanstack/devtools";
+import { prismDevtoolsPlugin } from "@priemskiyyy/prism-devtools";
+
+new TanStackDevtoolsCore({
+  plugins: [prismDevtoolsPlugin({ flags, definitions })],
+}).mount(document.body);
+```
+
+Spread the plugin and add `defaultOpen: true` to open the Prism tab first. Closing the tab unmounts the inspector, which releases the overrides it made.
+
+To place the inspector in a page of your own, mount `PrismDevtoolsPanel`. It fills its container, has no launcher, close button or docking, and takes an optional `theme` of `"light"` or `"dark"`, following the system without one. Calling `mount` again with another theme restyles it in place. React gets the same as a `PrismDevtoolsPanel` component.
 
 `definitions` is the same object you passed as `flags` to `new Prism`. The panel reads the schemas from it to validate overrides and the fallbacks to show next to each value.
 

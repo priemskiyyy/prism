@@ -224,6 +224,19 @@ class PrismDevtools<S extends FlagDefinitions, C> {
   mount(container: HTMLElement): void;
   unmount(): void;
 }
+
+class PrismDevtoolsPanel<S extends FlagDefinitions, C> {
+  constructor(options: { flags: Prism<S, C>; definitions: S });
+  mount(container: HTMLElement, options?: { theme?: DevtoolsTheme }): void;
+  unmount(): void;
+}
+
+function prismDevtoolsPlugin<S extends FlagDefinitions, C>(options: {
+  flags: Prism<S, C>;
+  definitions: S;
+}): TanStackDevtoolsPlugin;
+
+type DevtoolsTheme = "light" | "dark";
 ```
 
-`@priemskiyyy/prism-devtools/react` exports a `PrismDevtools` component with the same two props. [Devtools](devtools.md).
+`@priemskiyyy/prism-devtools/react` exports `PrismDevtools` and `PrismDevtoolsPanel` components with the same props (the panel also takes `theme`), and a `prismDevtoolsPlugin` for `@tanstack/react-devtools`. [Devtools](devtools.md).
