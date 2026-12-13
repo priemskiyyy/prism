@@ -1,10 +1,10 @@
 ---
-description: "Testing with Prism: memory adapters and overrides for component tests, createMockAdapter for controlled reads and identifies, testing loading and error states, and the adapter conformance suite."
+description: "Testing with Prism: memory adapters and overrides for component tests, createMockAdapter for controlled reads and identifies, testing loading and error states, the adapter conformance suite, and checking LaunchDarkly or PostHog against your declarations."
 ---
 
 # Testing
 
-Flags are data, so most tests only need to choose the values. Three tools cover everything from component tests to adapter authoring.
+Flags are data, so most tests only need to choose the values. These tools cover everything from component tests to adapter authoring and the provider itself.
 
 | Tool                | From                         | Use it for                                                     |
 | ------------------- | ---------------------------- | -------------------------------------------------------------- |
@@ -12,6 +12,7 @@ Flags are data, so most tests only need to choose the values. Three tools cover 
 | `handle.override`   | the core                     | One value for one test                                         |
 | `createMockAdapter` | `@priemskiyyy/prism/mock`    | Controlling when reads and identifies settle, and failing them |
 | `testFlagAdapter`   | `@priemskiyyy/prism/testing` | Checking that your own adapter follows the contract            |
+| `checkFlags`        | `@priemskiyyy/prism-check`   | Checking that the provider serves what the code declares       |
 
 ## Components with fixed values
 
@@ -133,3 +134,52 @@ testFlagAdapter({
 ```
 
 It checks that the adapter identifies and reads both contexts, disposes once, and rejects `identify` and `read` afterwards. Test your provider's change events and identify failures beside it. [Writing an adapter](writing-an-adapter.md) describes the contract.
+
+## Checking the provider
+
+Code and provider drift apart: a flag is renamed in one place, archived while code still reads it, or given a variation the schema rejects. Each of these silently serves the fallback in production. `@priemskiyyy/prism-check` compares the two from a test:
+
+```sh
+pnpm add -D @priemskiyyy/prism-check
+```
+
+```ts
+import { checkFlags, launchDarklyFlags } from "@priemskiyyy/prism-check";
+import { expect, test } from "vitest";
+import { definitions } from "src/flags/definitions";
+
+test("LaunchDarkly serves every declared flag", async () => {
+  const providerFlags = await launchDarklyFlags({
+    apiKey: process.env.LAUNCHDARKLY_API_KEY ?? "",
+    projectKey: "web",
+  });
+
+  expect(checkFlags(definitions, providerFlags)).toEqual([]);
+});
+```
+
+For PostHog, pass the same `resources` you gave the adapter, so each flag is checked against the values its selection produces: `true` and `false` for `enabled`, the variant keys for `variant`, and the parsed payloads for `payload`:
+
+```ts
+import { checkFlags, postHogFlags } from "@priemskiyyy/prism-check";
+import { resources } from "src/flags/posthog";
+
+const providerFlags = await postHogFlags({
+  apiKey: process.env.POSTHOG_PERSONAL_API_KEY ?? "",
+  projectId: "12345",
+  resources,
+});
+
+expect(checkFlags(definitions, providerFlags)).toEqual([]);
+```
+
+`checkFlags` returns one problem per finding, in declaration order:
+
+| Code            | Meaning                                                                                                                                  |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `MISSING`       | The provider has no flag with this provider key, so the code always reads the fallback                                                   |
+| `ARCHIVED`      | The provider archived the flag                                                                                                           |
+| `STALE`         | The provider considers the flag ready to remove: LaunchDarkly's deprecated flags and `readyForCodeRemoval`, and PostHog's `STALE` status |
+| `INVALID_VALUE` | A value the provider can serve fails the flag's schema. The problem carries the `value` and the schema's `message`                       |
+
+The LaunchDarkly key needs read access to the project, and the PostHog personal API key the `feature_flag:read` scope. Keep both in CI secrets and skip the test when they are absent. `baseUrl` and `host` point at the EU or federal instances. Failures reject with a `PrismError`: `AUTHENTICATION`, `FORBIDDEN`, `RATE_LIMITED`, `INVALID_CONFIGURATION` for an unknown project, `PROTOCOL` for an unexpected response and `NETWORK` otherwise.

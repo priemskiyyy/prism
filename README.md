@@ -80,6 +80,7 @@ Run `pnpm dev:docs` to browse it as a site.
 | `@priemskiyyy/prism-solid`                     | Provider and primitives                                       |
 | `@priemskiyyy/prism-svelte`                    | Context and stores                                            |
 | `@priemskiyyy/prism-devtools`                  | An in-page inspector with overrides and a timeline            |
+| `@priemskiyyy/prism-check`                     | Checks LaunchDarkly or PostHog against your declarations      |
 | `@priemskiyyy/prism-http`                      | Flags from your own API client                                |
 | `@priemskiyyy/prism-memory`                    | Values from a function, for tests and demos                   |
 | `@priemskiyyy/prism-simulcast`                 | Refresh on Simulcast publications and reconnects              |

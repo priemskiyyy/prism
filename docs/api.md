@@ -216,6 +216,19 @@ function simulcastUpdates<C, Publication, Subscription>(options: {
 
 Returns an `updates` function. [Live updates](updates.md#simulcast).
 
+## `@priemskiyyy/prism-check`
+
+| Export               | Signature                                                                                                         |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `checkFlags`         | `(definitions: FlagDefinitions, providerFlags: ProviderFlag[]) => FlagProblem[]`                                  |
+| `launchDarklyFlags`  | `(options: { apiKey; projectKey; baseUrl? }) => Promise<ProviderFlag[]>`                                          |
+| `postHogFlags`       | `(options: { apiKey; projectId; resources; host? }) => Promise<ProviderFlag[]>`                                   |
+| `ProviderFlag`       | `{ key: string; status: ProviderFlagStatus; values: JsonValue[] }`                                                |
+| `ProviderFlagStatus` | `"LIVE" \| "STALE" \| "ARCHIVED"`                                                                                 |
+| `FlagProblem`        | `{ code: "MISSING" \| "ARCHIVED" \| "STALE"; key; providerKey }` or an `INVALID_VALUE` with `value` and `message` |
+
+[Testing](testing.md#checking-the-provider).
+
 ## `@priemskiyyy/prism-devtools`
 
 ```ts

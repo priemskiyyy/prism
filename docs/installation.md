@@ -68,10 +68,11 @@ Providers without their own adapter, such as Flagsmith, DevCycle, flagd, GO Feat
 
 ## Integrations and tools
 
-| Package                        | What it adds                                                                                           |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------ |
-| `@priemskiyyy/prism-simulcast` | Refreshes flags when a [Simulcast](https://github.com/priemskiyyy/simulcast) channel says they changed |
-| `@priemskiyyy/prism-devtools`  | An in-page panel to inspect and override flags, with a React wrapper                                   |
+| Package                        | What it adds                                                                                              |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------- |
+| `@priemskiyyy/prism-simulcast` | Refreshes flags when a [Simulcast](https://github.com/priemskiyyy/simulcast) channel says they changed    |
+| `@priemskiyyy/prism-devtools`  | An in-page panel to inspect and override flags, with a React wrapper                                      |
+| `@priemskiyyy/prism-check`     | Checks from a test that LaunchDarkly or PostHog serves every declared flag with values the schema accepts |
 
 ## Schema libraries
 
