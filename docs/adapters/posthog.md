@@ -43,7 +43,7 @@ The flag's variant is reported as `variant` for every selection. A flag PostHog 
 
 ## One identity at a time
 
-PostHog evaluates flags for the user it has identified, and the SDK owns that identity. The adapter never calls `identify`; it checks instead. A read whose context maps to a different `distinct_id` than the client reports fails with `CONTEXT_CONFLICT`, so flags for one user are never shown under another.
+PostHog evaluates flags for the user it has identified, and the SDK owns that identity. The adapter never calls `identify`; it checks instead. A read whose context maps to a different `distinct_id` than the client reports fails with `CONTEXT_CONFLICT`. The check compares identities, not the flags PostHog has cached: between `identify` and the flag reload that follows it, reads return the cached flags, and the reload then refreshes the runtime.
 
 Identify before you switch the context:
 
@@ -52,7 +52,7 @@ posthogJs.identify(user.id);
 await flags.context({ userId: user.id, plan: user.plan });
 ```
 
-On sign-out, call `posthogJs.reset()` and switch to the anonymous context the same way.
+On sign-out, call `posthogJs.reset()` and switch to the anonymous context the same way. To switch from one signed-in user to another, call `reset()` before `identify`, so flags read their fallbacks until the new user's flags arrive instead of showing the previous user's.
 
 ## How it works
 

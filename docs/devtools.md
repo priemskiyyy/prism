@@ -71,7 +71,7 @@ Spread the plugin and add `defaultOpen: true` to open the Prism tab first. Closi
 
 To place the inspector in a page of your own, mount `PrismDevtoolsPanel`. It fills its container, has no launcher, close button or docking, and takes an optional `theme` of `"light"` or `"dark"`, following the system without one. Calling `mount` again with another theme restyles it in place. React gets the same as a `PrismDevtoolsPanel` component.
 
-`definitions` is the same object you passed as `flags` to `new Prism`. The panel reads the schemas from it to validate overrides and the fallbacks to show next to each value.
+`definitions` is the same object you passed as `flags` to `new Prism`. The panel reads the schemas from it to validate overrides.
 
 ## What it shows
 
