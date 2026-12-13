@@ -31,6 +31,7 @@ class Prism<S extends FlagDefinitions, C> {
   });
 
   status: ObservableValue<PrismStatus>;
+  values: ObservableValue<FlagValues<S>>;
   flag<K extends FlagKey<S>>(key: K): FlagHandle<InferFlag<S[K]>>;
   start(options: { context: C }): Promise<void>;
   context(next: C): Promise<void>;
@@ -77,6 +78,7 @@ Wraps an adapter so disposal is idempotent, `identify` and `read` throw `DISPOSE
 | `InferFlag<D>`                                            | The value type of a definition                                                                                |
 | `FlagOptions<T>`                                          | `{ fallback: T; key?: string }`                                                                               |
 | `FlagHandle<T>`                                           | `ObservableValue<T> & { key; providerKey; details; override(value): Unsubscribe }`                            |
+| `FlagValues<S>`                                           | Every declared flag's value by its local key                                                                  |
 | `FlagDetails<T>`                                          | `{ value: T; resolution: Resolution; variant?: string; error?: PrismError }`                                  |
 | `Resolution`                                              | `"pending" \| "resolved" \| "missing" \| "error" \| "override"`                                               |
 | `PrismStatus`                                             | `{ state: "idle" \| "loading" \| "ready" \| "error" \| "disposed"; refreshing: boolean; error?: PrismError }` |

@@ -108,6 +108,20 @@ stop();
 
 Subscriptions do not replay: `fn` runs on the next change, not with the current value. Read `get()` for that. Listeners run after the whole batch has been installed, so a listener that reads another flag sees the same read. A listener that throws does not stop the others; its error is rethrown in a microtask.
 
+## Every value at once
+
+`flags.values` is an observable of every declared flag's value, keyed by the declaration key:
+
+```ts
+flags.values.get(); // { composer: boolean, uploads: { maxFiles: number } }
+
+const stop = flags.values.subscribe(({ composer, uploads }) => {
+  console.log(composer, uploads.maxFiles);
+});
+```
+
+The snapshot is frozen and keeps its reference until a value changes, and a changed snapshot reuses the references of every value that did not. A listener runs once per batch, after the whole batch has been installed, never once per flag. Subscribe to a handle when you need one flag: a `values` listener runs for every flag's changes.
+
 ## Reading outside components
 
 Handles work anywhere, not only in framework code. That makes them useful in routers, API clients and analytics:
