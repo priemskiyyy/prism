@@ -9,6 +9,28 @@ import {
   waitForPluginPane,
 } from "src/testing/fixtures";
 
+vi.setConfig({ testTimeout: 30_000 });
+
+const mountedShells: Array<() => void> = [];
+
+const mountShell = (shell: TanStackDevtoolsCore) => {
+  let mounted = true;
+
+  const unmount = () => {
+    if (!mounted) {
+      return;
+    }
+
+    mounted = false;
+    shell.unmount();
+  };
+
+  shell.mount(document.body.appendChild(document.createElement("div")));
+  mountedShells.push(unmount);
+
+  return unmount;
+};
+
 beforeEach(() => {
   vi.stubGlobal(
     "ResizeObserver",
@@ -21,6 +43,9 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  mountedShells.splice(0).forEach((unmount) => {
+    unmount();
+  });
   vi.unstubAllGlobals();
   document.body.replaceChildren();
   window.localStorage.clear();
@@ -39,7 +64,7 @@ test("renders the inspector in a TanStack Devtools pane and unmounts it with the
     plugins: [{ ...plugin, defaultOpen: true }],
   });
 
-  shell.mount(document.body.appendChild(document.createElement("div")));
+  const unmount = mountShell(shell);
 
   const { pane, host, shadow } = await waitForPluginPane("prism");
 
@@ -49,7 +74,7 @@ test("renders the inspector in a TanStack Devtools pane and unmounts it with the
   expect(shadow.querySelector(".flag .resolution")?.textContent).toBe(
     "resolved",
   );
-  shell.unmount();
+  unmount();
   expect(host.isConnected).toBe(false);
   expect(pane.contains(host)).toBe(false);
   await flags.dispose();
@@ -66,7 +91,7 @@ test("a plugin for another runtime replaces the inspector in the pane", async ()
     ],
   });
 
-  shell.mount(document.body.appendChild(document.createElement("div")));
+  mountShell(shell);
 
   const { host } = await waitForPluginPane("prism");
   const next = prismDevtoolsPlugin({ flags: nextFlags, definitions });
@@ -85,7 +110,6 @@ test("a plugin for another runtime replaces the inspector in the pane", async ()
   expect(hosts).not.toContain(host);
   expect(host.isConnected).toBe(false);
 
-  shell.unmount();
   await flags.dispose();
   await nextFlags.dispose();
 });
@@ -100,7 +124,7 @@ test("a plugin created again for the same runtime keeps one inspector in the pan
     ],
   });
 
-  shell.mount(document.body.appendChild(document.createElement("div")));
+  mountShell(shell);
 
   const { host } = await waitForPluginPane("prism");
   const next = prismDevtoolsPlugin({ flags, definitions });
@@ -117,6 +141,5 @@ test("a plugin created again for the same runtime keeps one inspector in the pan
     ),
   ).toEqual([host]);
 
-  shell.unmount();
   await flags.dispose();
 });

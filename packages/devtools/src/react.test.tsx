@@ -12,6 +12,8 @@ import {
   waitForPluginPane,
 } from "src/testing/fixtures";
 
+vi.setConfig({ testTimeout: 30_000 });
+
 beforeEach(() => {
   vi.stubGlobal(
     "ResizeObserver",

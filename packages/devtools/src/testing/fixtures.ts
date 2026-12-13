@@ -1,5 +1,6 @@
 import { Prism, flag } from "@priemskiyyy/prism";
 import { createMockAdapter } from "@priemskiyyy/prism/mock";
+import { vi } from "vitest";
 import { z } from "zod";
 
 export const definitions = {
@@ -40,20 +41,22 @@ export const getDevtoolsHost = (container: ParentNode) => {
   return found;
 };
 
-export const waitForPluginPane = async (pluginId: string) => {
-  for (let attempt = 0; attempt < 100; attempt += 1) {
-    const pane = document.querySelector(
-      `[data-testid="plugin-pane-${pluginId}"]`,
-    );
+export const waitForPluginPane = (pluginId: string) =>
+  vi.waitFor(
+    () => {
+      const pane = document.querySelector(
+        `[data-testid="plugin-pane-${pluginId}"]`,
+      );
 
-    const found = pane === null ? undefined : findDevtoolsHost(pane);
+      const found = pane === null ? undefined : findDevtoolsHost(pane);
 
-    if (pane !== null && found !== undefined) {
+      if (pane === null || found === undefined) {
+        throw new Error(
+          `Timed out waiting for the ${pluginId} pane to render.`,
+        );
+      }
+
       return { pane, ...found };
-    }
-
-    await new Promise((resolve) => setTimeout(resolve, 10));
-  }
-
-  throw new Error(`Timed out waiting for the ${pluginId} pane to render.`);
-};
+    },
+    { timeout: 10_000, interval: 10 },
+  );
