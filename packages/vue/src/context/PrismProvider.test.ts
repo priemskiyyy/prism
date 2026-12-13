@@ -6,6 +6,7 @@ import { renderToString } from "vue/server-renderer";
 import { expect, test } from "vitest";
 import { z } from "zod";
 import { useFlag } from "src/composables/useFlag";
+import { useFlags } from "src/composables/useFlags";
 import { useFlagDetails } from "src/composables/useFlagDetails";
 import { usePrism } from "src/composables/usePrism";
 import { usePrismStatus } from "src/composables/usePrismStatus";
@@ -29,6 +30,7 @@ const Probe = {
     const enabled = useFlag(() => "enabled");
     const details = useFlagDetails("limit");
     const status = usePrismStatus();
+    const values = useFlags();
 
     return () =>
       h(
@@ -38,6 +40,7 @@ const Probe = {
           JSON.stringify(enabled.value),
           details.value.resolution,
           status.value.state,
+          JSON.stringify(values.value.limit),
         ].join(":"),
       );
   },
@@ -60,10 +63,10 @@ test("reads flags by key from the provided Prism", async () => {
   const flags = createFlags(8);
   const { root, app } = mount(provided(() => flags, Probe));
 
-  expect(root.textContent).toBe("1:false:pending:idle");
+  expect(root.textContent).toBe("1:false:pending:idle:1");
   await flags.start({ context: {} });
   await nextTick();
-  expect(root.textContent).toBe("8:true:resolved:ready");
+  expect(root.textContent).toBe("8:true:resolved:ready:8");
   app.unmount();
   await flags.dispose();
 });
@@ -80,10 +83,10 @@ test("a new Prism on the provider re-points every key", async () => {
 
   const { root, app } = mount(provided(() => current.value, Probe));
 
-  expect(root.textContent).toBe("3:true:resolved:ready");
+  expect(root.textContent).toBe("3:true:resolved:ready:3");
   current.value = second;
   await nextTick();
-  expect(root.textContent).toBe("12:true:resolved:ready");
+  expect(root.textContent).toBe("12:true:resolved:ready:12");
   app.unmount();
   await Promise.all([first.dispose(), second.dispose()]);
 });
@@ -119,12 +122,32 @@ test("reading by key without a provider is a configuration error", () => {
   app.unmount();
 });
 
+test("reading every flag without a provider is a configuration error", () => {
+  const errors: unknown[] = [];
+
+  const app = createApp({
+    setup() {
+      useFlags();
+
+      return () => h("span");
+    },
+  });
+
+  app.config.errorHandler = (error) => {
+    errors.push(error);
+  };
+
+  app.mount(document.createElement("div"));
+  expect(errors[0]).toBeInstanceOf(PrismError);
+  app.unmount();
+});
+
 test("renders provided values on the server", async () => {
   const flags = createFlags(5);
 
   await flags.start({ context: {} });
   expect(
     await renderToString(createSSRApp(provided(() => flags, Probe))),
-  ).toContain("<output>5:true:resolved:ready</output>");
+  ).toContain("<output>5:true:resolved:ready:5</output>");
   await flags.dispose();
 });
