@@ -1,0 +1,874 @@
+library:
+  name: prism-workspace
+  version: 0.1.0
+  repository: https://github.com/priemskiyyy/prism
+  description: Typed feature flags with one runtime, framework bindings and
+    adapters for flag providers.
+  primary_framework: framework-agnostic
+domains:
+  - name: Declaring flags
+    slug: flag-definitions
+    description: Schemas, fallbacks, provider keys and the types derived from declarations.
+  - name: Running flags
+    slug: runtime
+    description: The runtime lifecycle, contexts, subscriptions, live updates and failures.
+  - name: Reading flags in components
+    slug: framework-bindings
+    description: The React, Vue, Solid and Svelte bindings over one runtime.
+  - name: Connecting providers
+    slug: providers
+    description: Adapters that read a provider SDK or API, existing or new.
+  - name: Testing and verifying
+    slug: testing
+    description:
+      Tests for code that reads flags, and checks of the provider against
+      the declarations.
+  - name: Inspecting flags
+    slug: tooling
+    description: Seeing and overriding flags during development.
+  - name: Adopting Prism
+    slug: adoption
+    description:
+      Moving an application from provider SDK calls to Prism, and between
+      providers.
+skills:
+  - name: declare-flags
+    slug: declare-flags
+    domain: flag-definitions
+    description:
+      "Use when declaring feature flags with Prism (@priemskiyyy/prism):
+      flag(schema, { fallback, key }), choosing safe fallbacks, mapping provider
+      keys, Zod, Valibot, ArkType or Effect schemas, JSON-only values,
+      transforms, a shared definitions module, or deriving flag types with
+      FlagKey and InferFlag. Not for reading flags in components (the framework
+      skills) or the runtime lifecycle (prism-runtime)."
+    packages:
+      - "@priemskiyyy/prism"
+    tasks:
+      - Declare typed flags with schemas and fallbacks
+      - Map flags to provider keys
+      - Share definitions and derive flag types
+    covers: []
+    failure_modes:
+      - mistake: Casting or annotating flag values
+        mechanism: The value is already typed from the schema and never `undefined`.
+        source: docs/flags.md, docs/typescript.md
+        priority: HIGH
+        status: active
+      - mistake: A transform that changes the type
+        mechanism:
+          The fallback goes through the schema like a provider value, so the
+          schema's output must pass the schema again.
+        source: docs/schemas.md#transforms-and-defaults
+        priority: HIGH
+        status: active
+      - mistake: Asynchronous or non-JSON schemas
+        mechanism:
+          "`z.date()`, `Map`, `Set`, class instances and `undefined` cannot be
+          flag values; `flag` rejects a schema whose output is not JSON at
+          compile time."
+        source: docs/schemas.md#what-cannot-be-a-flag-schema
+        priority: HIGH
+        status: active
+      - mistake: Renaming the property to match the provider
+        mechanism: The property name is the code's name; `key` is the provider's.
+        source: docs/flags.md#provider-keys
+        priority: HIGH
+        status: active
+      - mistake: A fallback that turns the feature on
+        mechanism:
+          "`flag(z.boolean(), { fallback: true })` for an unfinished rollout
+          shows the feature to every user while flags load, when the first read
+          fails and in server-rendered HTML rendered without flag values."
+        source: docs/flags.md#fallbacks
+        priority: MEDIUM
+        status: active
+      - mistake: Mutating a value
+        mechanism: Values that pass the schema are copied and deeply frozen, and
+          unchanged values keep their reference across reads.
+        source: docs/flags.md#values-are-json
+        priority: MEDIUM
+        status: active
+  - name: prism-runtime
+    slug: prism-runtime
+    domain: runtime
+    description: "Use when creating or driving the Prism feature flag runtime
+      (@priemskiyyy/prism): new Prism({ flags, adapter, updates, timeout }),
+      start, switching the context on sign-in or workspace change, refresh,
+      dispose, the status observable, flag handles with get, subscribe and
+      details, flags.values, live updates, local overrides, PrismError handling,
+      one runtime per request on a server, or reading flags outside components
+      in routers, API clients and analytics."
+    packages:
+      - "@priemskiyyy/prism"
+    tasks:
+      - Start, switch context, refresh and dispose the runtime
+      - Observe flags and status outside components
+      - Keep flags current with live updates
+      - Handle read failures and per-flag errors
+    covers: []
+    failure_modes:
+      - mistake: One runtime shared by server requests
+        mechanism:
+          A module-level `flags` started per request on a server lets one
+          request's context switch reset the flags another request is rendering,
+          and can render one user's flags for another.
+        source: docs/server-rendering.md
+        priority: CRITICAL
+        status: active
+      - mistake: Polling `get()` instead of subscribing
+        mechanism: Polling misses changes between ticks and runs forever; the
+          subscription runs exactly once per change and stops with `stop()`.
+        source: docs/runtime.md#handles
+        priority: HIGH
+        status: active
+      - mistake: Expecting `subscribe` to replay
+        mechanism: "`handle.subscribe(fn)` does not call `fn` with the current value."
+        source: docs/runtime.md#handles
+        priority: HIGH
+        status: active
+      - mistake: Volatile fields in the context
+        mechanism:
+          "Every field is part of equality, so each call becomes a context
+          switch: flags reset to their fallbacks, overrides clear and a new read
+          starts."
+        source: docs/context.md
+        priority: HIGH
+        status: active
+      - mistake: Unhandled `start` and commands before `start`
+        mechanism:
+          "`start`, `context` and `refresh` return promises that reject with
+          the read's error."
+        source: docs/runtime.md#lifecycle
+        priority: HIGH
+        status: active
+      - mistake: Creating the runtime inside a component
+        mechanism:
+          A `new Prism(...)` in a component body creates a new, never-started
+          runtime on every render and loses every subscription.
+        source: docs/runtime.md#where-to-create-it
+        priority: HIGH
+        status: active
+      - mistake: Refreshing on every SDK event by hand
+        mechanism:
+          LaunchDarkly, PostHog, Statsig, Unleash, ConfigCat and OpenFeature
+          adapters already refresh on their SDK's change event.
+        source: docs/updates.md
+        priority: MEDIUM
+        status: active
+      - mistake: Treating a failed read as fatal
+        mechanism: The page keeps working on the current values.
+        source: docs/errors.md
+        priority: MEDIUM
+        status: active
+  - name: write-adapter
+    slug: write-adapter
+    domain: providers
+    description:
+      "Use when connecting Prism to a feature flag provider that has no
+      adapter, or reviewing an adapter: createFlagAdapter with open, identify,
+      read and dispose, invalidate on provider changes, per-key evaluations and
+      errors, PrismError codes, application-owned SDK clients, and the
+      testFlagAdapter conformance suite from @priemskiyyy/prism/testing."
+    packages:
+      - "@priemskiyyy/prism"
+    tasks:
+      - Write an adapter for a provider SDK
+      - Test an adapter against the contract
+    covers: []
+    failure_modes:
+      - mistake: Owning the SDK client
+        mechanism: "dispose: () => client.close() }`."
+        source: docs/writing-an-adapter.md#contract, docs/adapters.md
+        priority: HIGH
+        status: active
+      - mistake: Pushing values on change
+        mechanism:
+          Call `invalidate`; the core schedules one deduplicated read that
+          respects identify ordering and stale-context checks.
+        source: docs/writing-an-adapter.md#contract
+        priority: HIGH
+        status: active
+      - mistake: Returning the fallback or validating in the adapter
+        mechanism:
+          A filled-in fallback reports the resolution `resolved` instead of
+          `missing`, which hides keys missing from the provider.
+        source: docs/adapters.md#rules-every-adapter-follows
+        priority: HIGH
+        status: active
+      - mistake: Throwing for one key
+        mechanism:
+          A thrown error fails the whole read, so every flag keeps its old
+          value and the status becomes `error`.
+        source: docs/writing-an-adapter.md#contract
+        priority: HIGH
+        status: active
+      - mistake: Recording exposures on read
+        mechanism: A read evaluates every declared flag.
+        source: docs/details.md#tracking-exposures
+        priority: MEDIUM
+        status: active
+      - mistake: Leaking listeners
+        mechanism: Remove every listener `open` attached in `dispose`.
+        source: src/createFlagAdapter.ts
+        priority: MEDIUM
+        status: active
+  - name: test-flags
+    slug: test-flags
+    domain: testing
+    description:
+      "Use when testing code that reads Prism feature flags: component
+      tests with the memory adapter or handle.override, loading and failure
+      states with createMockAdapter from @priemskiyyy/prism/mock, controlled
+      identifies and invalidations, and disposing runtimes between tests. Not
+      for checking a live provider against the declarations
+      (check-provider-flags)."
+    packages:
+      - "@priemskiyyy/prism"
+    tasks:
+      - Test components with fixed flag values
+      - Test loading and error states
+    covers: []
+    failure_modes:
+      - mistake: Mocking the hooks
+        mechanism:
+          The test passes while the schema, the `Register` augmentation,
+          provider keys and loading states are untested, and every flag reads
+          `true`.
+        source: docs/testing.md
+        priority: HIGH
+        status: active
+      - mistake: Declaration keys where provider keys belong
+        mechanism:
+          The memory adapter's `values` and mock read evaluations are keyed by
+          provider key.
+        source: packages/adapters/memory/src/memory.ts
+        priority: HIGH
+        status: active
+      - mistake: Leaking state between tests
+        mechanism:
+          A module-level runtime with an unreleased override, or a runtime
+          started in one test and never disposed, makes tests depend on their
+          order.
+        source: docs/overrides.md#precedence-and-release
+        priority: HIGH
+        status: active
+      - mistake: Key-based hooks without a provider
+        mechanism:
+          '`useFlag("composer")` outside `PrismProvider` throws `PrismError`
+          `INVALID_CONFIGURATION`.'
+        source: docs/troubleshooting.md
+        priority: MEDIUM
+        status: active
+      - mistake: Asserting before the read lands
+        mechanism: "`start` resolves when the first read is applied."
+        source: docs/runtime.md#lifecycle
+        priority: MEDIUM
+        status: active
+  - name: migrate-to-prism
+    slug: migrate-to-prism
+    domain: adoption
+    description:
+      "Use when moving an application from direct LaunchDarkly, PostHog
+      or other feature flag SDK calls to Prism, or from one flag provider to
+      another: replacing LaunchDarkly's useFlags, useLDClient and variation
+      calls or PostHog's useFeatureFlagEnabled and getFeatureFlag with typed
+      declarations and Prism hooks, keeping provider key names, preserving
+      exposure tracking, and switching providers behind a flag."
+    packages:
+      - "@priemskiyyy/prism"
+    tasks:
+      - Replace direct SDK flag reads with Prism
+      - Switch flag providers without touching components
+    covers: []
+    failure_modes:
+      - mistake: Keeping per-call defaults
+        mechanism:
+          Leaving `client.variation("new-composer", true)` in one component and
+          `false` in another means the same flag falls back differently in
+          different places.
+        source: docs/flags.md#fallbacks
+        priority: HIGH
+        status: active
+      - mistake: Renaming flags in the provider to match code
+        mechanism:
+          Renaming provider flags during a migration breaks every client still
+          on the old SDK, and loses provider history.
+        source: docs/flags.md#provider-keys
+        priority: HIGH
+        status: active
+      - mistake: Losing experiment data silently
+        mechanism:
+          Moving reads from `useFlags` or `useFeatureFlagEnabled` to Prism
+          removes the SDK's automatic exposure events.
+        source: docs/details.md#tracking-exposures
+        priority: HIGH
+        status: active
+      - mistake: Casting values carried over from the SDK
+        mechanism:
+          '`useFlag("uploads") as Limits` or `?? defaultLimits` copied from old
+          code hides schema problems.'
+        source: docs/typescript.md
+        priority: MEDIUM
+        status: active
+      - mistake: Identifying through the SDK after the migration
+        mechanism:
+          With LaunchDarkly, a remaining `client.identify(...)` races Prism's
+          identify ordering; switch the context with `flags.context(...)` only.
+        source: docs/context.md#identify-ordering, docs/adapters/posthog.md
+        priority: MEDIUM
+        status: active
+  - name: react-flags
+    slug: react-flags
+    domain: framework-bindings
+    description:
+      "Use when reading Prism feature flags in React or React Native with
+      @priemskiyyy/prism-react: PrismProvider, the Register augmentation,
+      useFlag with keys, handles and selectors, useFlags, useFlagDetails for
+      loading states and variants, usePrismStatus, usePrism for context
+      switches, swapping runtimes, Strict Mode and server rendering."
+    packages:
+      - "@priemskiyyy/prism-react"
+    tasks:
+      - Provide the runtime and read flags in React components
+      - Render loading states and switch the context from components
+    covers: []
+    failure_modes:
+      - mistake: Mirroring a flag into state
+        mechanism:
+          The state copy misses a change between render and effect, tears under
+          concurrent rendering and duplicates what the hook already does with
+          `useSyncExternalStore`.
+        source: docs/react.md#rendering-behavior
+        priority: HIGH
+        status: active
+      - mistake: Reading a handle during render
+        mechanism:
+          '`const modern = flags.flag("composer").get()` in a component body
+          renders the current value once and never updates.'
+        source: docs/runtime.md#reading-outside-components
+        priority: HIGH
+        status: active
+      - mistake: No `Register` augmentation
+        mechanism:
+          Without it `useFlag` accepts any string and returns `JsonValue`,
+          which tempts casts like `useFlag("composer") as boolean`.
+        source: docs/typescript.md#registering-your-prism
+        priority: HIGH
+        status: active
+      - mistake: Starting or disposing in a shared component
+        mechanism:
+          "`useEffect(() => { flags.start(...); return () => flags.dispose();
+          }, [])` in `App` disposes the module runtime when `App` unmounts, and
+          Strict Mode's effect replay then calls `start` on the disposed
+          runtime, which rejects with `DISPOSED`."
+        source: docs/react.md
+        priority: HIGH
+        status: active
+      - mistake: Spreading the `useFlags` object
+        mechanism: "`{...useFlags()}`, `Object.values(useFlags())` or
+          `JSON.stringify(useFlags())` read every flag, so the component
+          re-renders on any change."
+        source: docs/react.md#useflags
+        priority: HIGH
+        status: active
+      - mistake: Selectors that build a new object
+        mechanism:
+          '`useFlag("uploads", (uploads) => ({ max: uploads.maxFiles }))`
+          returns a new object for every snapshot, so the component re-renders
+          on every change of the flag.'
+        source: docs/react.md#useflag
+        priority: MEDIUM
+        status: active
+      - mistake: Key-based hooks without a provider in tests
+        mechanism:
+          They throw `PrismError` `INVALID_CONFIGURATION` "Reading flags by key
+          needs a PrismProvider above".
+        source: docs/troubleshooting.md
+        priority: MEDIUM
+        status: active
+  - name: vue-flags
+    slug: vue-flags
+    domain: framework-bindings
+    description: "Use when reading Prism feature flags in Vue 3 with
+      @priemskiyyy/prism-vue: PrismProvider, the Register augmentation, useFlag
+      and useFlagDetails with keys, refs, getters or handles, useFlags,
+      usePrismStatus, usePrism for context switches, computed selections and
+      server rendering."
+    packages:
+      - "@priemskiyyy/prism-vue"
+    tasks:
+      - Provide the runtime and read flags in Vue components
+    covers: []
+    failure_modes:
+      - mistake: Copying a value into a ref
+        mechanism:
+          The composable subscribes on mount, unsubscribes on unmount and reads
+          the snapshot without subscribing during server rendering.
+        source: docs/vue.md#behavior
+        priority: HIGH
+        status: active
+      - mistake: Calling composables outside setup
+        mechanism:
+          Composables use injection and lifecycle hooks, so calling `useFlag`
+          in an event handler, a `watch` callback or a plain module fails or
+          leaks.
+        source: docs/vue.md
+        priority: HIGH
+        status: active
+      - mistake: No `Register` augmentation
+        mechanism:
+          Without it, key-based composables accept any string and return
+          `JsonValue`.
+        source: docs/typescript.md
+        priority: HIGH
+        status: active
+      - mistake: Starting or disposing in a component
+        mechanism: "`onMounted(() => flags.start(...))` and `onUnmounted(() =>
+          flags.dispose())` tie the runtime to one component."
+        source: docs/vue.md#setup
+        priority: MEDIUM
+        status: active
+      - mistake: Key-based reads without a provider
+        mechanism:
+          Outside `PrismProvider`, `useFlag("composer")` throws `PrismError`
+          `INVALID_CONFIGURATION`.
+        source: docs/vue.md
+        priority: MEDIUM
+        status: active
+  - name: solid-flags
+    slug: solid-flags
+    domain: framework-bindings
+    description: "Use when reading Prism feature flags in Solid with
+      @priemskiyyy/prism-solid: PrismProvider, the Register augmentation,
+      useFlag and useFlagDetails with keys, accessors or handles, useFlags,
+      usePrismStatus, usePrism for context switches, createMemo selections and
+      keyed resets per context."
+    packages:
+      - "@priemskiyyy/prism-solid"
+    tasks:
+      - Provide the runtime and read flags in Solid components
+    covers: []
+    failure_modes:
+      - mistake: Copying a value into a signal
+        mechanism:
+          The primitive subscribes under the owner, cleans up with it and reads
+          the snapshot without subscribing during server rendering.
+        source: docs/solid.md
+        priority: HIGH
+        status: active
+      - mistake: Destructuring props or reading accessors once
+        mechanism:
+          '`const { flagKey } = props` or `const value = useFlag("composer")()`
+          at the top of a component reads once and never updates.'
+        source: docs/solid.md#reading-flags
+        priority: HIGH
+        status: active
+      - mistake: No `Register` augmentation
+        mechanism: Without it, key-based primitives accept any string and return
+          `JsonValue`.
+        source: docs/typescript.md
+        priority: HIGH
+        status: active
+      - mistake: Primitives outside an owner
+        mechanism:
+          Calling `useFlag` in an event handler or a `setTimeout` has no
+          reactive owner, and the primitive throws "Prism primitives must run
+          within a reactive owner." Call primitives in the component body; read
+          handles at the moment of a decision elsewhere.
+        source: docs/solid.md
+        priority: MEDIUM
+        status: active
+      - mistake: Key-based reads without a provider
+        mechanism:
+          Outside `PrismProvider`, `useFlag("composer")` throws `PrismError`
+          `INVALID_CONFIGURATION`.
+        source: docs/solid.md#status-and-the-instance
+        priority: MEDIUM
+        status: active
+  - name: svelte-flags
+    slug: svelte-flags
+    domain: framework-bindings
+    description: "Use when reading Prism feature flags in Svelte 5 with
+      @priemskiyyy/prism-svelte: setPrism and getPrism, the Register
+      augmentation, flagStore, flagsStore and flagDetailsStore with keys,
+      handles and selectors, prismStatusStore, keys from props and keyed blocks
+      per context."
+    packages:
+      - "@priemskiyyy/prism-svelte"
+    tasks:
+      - Provide the runtime and read flags in Svelte components
+    covers: []
+    failure_modes:
+      - mistake: Copying a value into state
+        mechanism:
+          The store subscribes lazily and unsubscribes with the component;
+          during server rendering the subscription lasts for the render and the
+          renderer releases it.
+        source: docs/svelte.md#reading-flags
+        priority: HIGH
+        status: active
+      - mistake: Key-based stores in modules or handlers
+        mechanism:
+          A key-based store reads the runtime from the context `setPrism` set,
+          which exists only while a component initializes, so the first module
+          throws on import.
+        source: docs/svelte.md#reading-flags
+        priority: HIGH
+        status: active
+      - mistake: No `Register` augmentation
+        mechanism: Without it, key-based stores accept any string and hold `JsonValue`.
+        source: docs/typescript.md
+        priority: HIGH
+        status: active
+      - mistake: A store bound to a stale prop key
+        mechanism:
+          "`const details = flagDetailsStore(flagKey)` with `flagKey` from
+          `$props()` keeps reading the first key."
+        source: docs/svelte.md#keys-from-props
+        priority: MEDIUM
+        status: active
+      - mistake: Key-based reads without `setPrism` above
+        mechanism: They throw `PrismError` `INVALID_CONFIGURATION`.
+        source: docs/svelte.md#status-and-the-instance
+        priority: MEDIUM
+        status: active
+  - name: launchdarkly-adapter
+    slug: launchdarkly-adapter
+    domain: providers
+    description: "Use when connecting Prism to LaunchDarkly in the browser with
+      @priemskiyyy/prism-launchdarkly-web and @launchdarkly/js-client-sdk: the
+      application-owned client, mapping contexts to single or multi-kind
+      LDContexts, secure mode hashes, change events, recording exposures with
+      variation, and disposing the runtime before closing the client."
+    packages:
+      - "@priemskiyyy/prism-launchdarkly-web"
+    tasks:
+      - Read Prism flags from LaunchDarkly in the browser
+    covers: []
+    failure_modes:
+      - mistake: Calling `client.identify` yourself
+        mechanism:
+          "A direct identify changes what `allFlags()` returns behind Prism's
+          back: the runtime keeps the old context, so values for one user can
+          commit under another's context and the stale-response guard cannot
+          help."
+        source: docs/adapters/launchdarkly.md#how-it-works
+        priority: HIGH
+        status: active
+      - mistake: Reading through `variation` or `allFlags` in components
+        mechanism: '`client.variation("new-composer", false)` in render bypasses
+          schemas, fallbacks and subscriptions, and records an exposure on every
+          render.'
+        source: docs/adapters/launchdarkly.md#exposures
+        priority: HIGH
+        status: active
+      - mistake: Camel-cased keys from the React SDK
+        mechanism:
+          "`launchdarkly-react-client-sdk` exposes `newComposer`; the JS SDK
+          and the adapter use the flag key `new-composer`."
+        source: docs/flags.md#provider-keys
+        priority: HIGH
+        status: active
+      - mistake: Closing the client before the runtime
+        mechanism:
+          "`client.close()` while Prism is identifying makes that identify fail
+          and reports an error status."
+        source: docs/adapters/launchdarkly.md#lifecycle
+        priority: MEDIUM
+        status: active
+      - mistake: Polling or refreshing on a timer
+        mechanism:
+          The adapter already refreshes on LaunchDarkly's `change` event,
+          whether the SDK streams or polls.
+        source: docs/adapters/launchdarkly.md#how-it-works
+        priority: MEDIUM
+        status: active
+  - name: posthog-adapter
+    slug: posthog-adapter
+    domain: providers
+    description: "Use when connecting Prism to PostHog feature flags with
+      @priemskiyyy/prism-posthog and posthog-js: resources that select a flag's
+      enabled state, variant or JSON payload, mapping the context to a
+      distinct_id, identifying before a context switch to avoid
+      CONTEXT_CONFLICT, flag reloads, and recording $feature_flag_called
+      exposures."
+    packages:
+      - "@priemskiyyy/prism-posthog"
+    tasks:
+      - Read Prism flags from PostHog
+    covers: []
+    failure_modes:
+      - mistake: Resources keyed by property name when the flag has a `key`
+        mechanism:
+          The adapter looks resources up by the provider key, so the first
+          version fails every read with `INVALID_CONFIGURATION` "Declare a
+          PostHog resource for the flag".
+        source: src/posthog.ts
+        priority: HIGH
+        status: active
+      - mistake: Switching the context before identifying
+        mechanism: "`await flags.context({ userId: user.id })` followed by
+          `posthogJs.identify(user.id)` makes the first read fail with
+          `CONTEXT_CONFLICT` and the status show `error` until PostHog's reload
+          refreshes it."
+        source: docs/adapters/posthog.md#one-identity-at-a-time
+        priority: HIGH
+        status: active
+      - mistake: Reading with `isFeatureEnabled` or `useFeatureFlagEnabled`
+        mechanism:
+          Direct reads bypass schemas, fallbacks and the identity check, and
+          send `$feature_flag_called` events from wherever they run (PostHog
+          deduplicates repeats of the same response).
+        source: docs/adapters/posthog.md#how-it-works
+        priority: HIGH
+        status: active
+      - mistake: Selecting `enabled` for a multivariate flag
+        mechanism: "`enabled` is `true` for every variant."
+        source: docs/adapters/posthog.md#resources
+        priority: MEDIUM
+        status: active
+      - mistake: Calling `reloadFeatureFlags` and `flags.refresh()` together
+        mechanism: PostHog's reload already refreshes the runtime through
+          `onFeatureFlags`, so a `flags.refresh()` next to it reads twice.
+        source: src/posthog.ts
+        priority: MEDIUM
+        status: active
+  - name: http-adapter
+    slug: http-adapter
+    domain: providers
+    description: "Use when reading Prism feature flags from your own API with
+      @priemskiyyy/prism-http: the request function with the context, provider
+      keys and an AbortSignal, the evaluations response, per-flag errors,
+      mapping HTTP failures to PrismError codes, and refreshing through updates
+      or refresh()."
+    packages:
+      - "@priemskiyyy/prism-http"
+    tasks:
+      - Read Prism flags from an application API
+    covers: []
+    failure_modes:
+      - mistake: Dropping the signal
+        mechanism:
+          '`fetch("/api/flags", { method: "POST", body })` without `signal`
+          keeps abandoned requests running after a context switch or timeout.'
+        source: docs/adapters/http.md#the-request
+        priority: HIGH
+        status: active
+      - mistake: Filling in fallbacks on the server
+        mechanism:
+          "Returning `{ value: false }` for a flag the server does not know
+          reports `resolved` instead of `missing`, which hides misconfigured
+          keys."
+        source: docs/adapters/http.md#the-response
+        priority: HIGH
+        status: active
+      - mistake: Authorizing from the context
+        mechanism:
+          The context says what the client is looking at, and the client
+          controls it.
+        source: docs/adapters/http.md#a-server-endpoint
+        priority: HIGH
+        status: active
+      - mistake: Returning the response unvalidated
+        mechanism: '`return response.json()` passes any shape on; a body like `{
+          "flags": {...} }` makes every flag `missing` with no read error.'
+        source: docs/adapters/http.md#validating-the-response
+        priority: MEDIUM
+        status: active
+      - mistake: Declaration keys in the response
+        mechanism:
+          The server must answer with provider keys (`new-composer`), the ones
+          in `keys`, not the property names code uses (`composer`).
+        source: docs/adapters/http.md#the-response
+        priority: MEDIUM
+        status: active
+  - name: flag-devtools
+    slug: flag-devtools
+    domain: tooling
+    description:
+      "Use when adding the Prism feature flag devtools to an application
+      with @priemskiyyy/prism-devtools: the floating PrismDevtools panel and its
+      React component, the TanStack Devtools plugin, embedding
+      PrismDevtoolsPanel, overriding flags for QA, and keeping devtools out of
+      production bundles."
+    packages:
+      - "@priemskiyyy/prism-devtools"
+    tasks:
+      - Inspect and override flags in the page
+    covers: []
+    failure_modes:
+      - mistake: Shipping the panel to customers
+        mechanism:
+          An unconditional `<PrismDevtools />` lets anyone override flags in
+          their browser, including flags that gate unfinished features.
+        source: docs/devtools.md#in-production
+        priority: CRITICAL
+        status: active
+      - mistake: A hand-written flag debug UI
+        mechanism:
+          Agents often build a settings page that calls `handle.override` per
+          flag, or log values to the console.
+        source: docs/devtools.md#what-it-shows
+        priority: HIGH
+        status: active
+      - mistake: Changing provider flags to test a variant locally
+        mechanism:
+          Toggling a LaunchDarkly or PostHog flag to see a state changes it for
+          every user in that environment.
+        source: docs/devtools.md#what-it-shows
+        priority: HIGH
+        status: active
+      - mistake: Two inspectors for one runtime
+        mechanism:
+          The floating `PrismDevtools` next to the TanStack plugin shows the
+          same runtime twice with separate override lists.
+        source: docs/devtools.md#tanstack-devtools
+        priority: MEDIUM
+        status: active
+      - mistake: Never unmounting outside React
+        mechanism: With the class API, replacing the runtime (hot reload, a
+          context-specific runtime) without `devtools.unmount()` leaves a panel
+          bound to the old runtime and its overrides installed.
+        source: docs/devtools.md#any-framework
+        priority: MEDIUM
+        status: active
+  - name: check-provider-flags
+    slug: check-provider-flags
+    domain: testing
+    description: "Use when checking from a test or CI job that LaunchDarkly or
+      PostHog serves every feature flag the code declares, with
+      @priemskiyyy/prism-check: checkFlags with launchDarklyFlags or
+      postHogFlags, API keys and scopes, MISSING, ARCHIVED, STALE and
+      INVALID_VALUE problems, and building ProviderFlag lists for other
+      providers."
+    packages:
+      - "@priemskiyyy/prism-check"
+    tasks:
+      - Check a provider against the flag declarations
+    covers: []
+    failure_modes:
+      - mistake: Using the client-side key
+        mechanism:
+          The LaunchDarkly client-side ID and the PostHog project key (`phc_…`)
+          cannot list flags.
+        source: docs/testing.md#checking-the-provider
+        priority: HIGH
+        status: active
+      - mistake: Hand-written resources in the check
+        mechanism:
+          Copying the PostHog resources into the test lets the check pass while
+          the adapter reads a different flag or selection.
+        source: docs/testing.md#checking-the-provider
+        priority: HIGH
+        status: active
+      - mistake: Mocking the provider API in this test
+        mechanism: A stubbed `fetch` makes the check compare declarations with themselves.
+        source: docs/testing.md
+        priority: HIGH
+        status: active
+      - mistake: Failing when the secret is absent
+        mechanism: A required key breaks local runs and pull requests from forks.
+        source: docs/testing.md#checking-the-provider
+        priority: MEDIUM
+        status: active
+      - mistake: Filtering problems away
+        mechanism:
+          '`checkFlags(...).filter((problem) => problem.code === "MISSING")`
+          hides archived flags still read by code and variations the schema
+          rejects.'
+        source: src/checkFlags.ts
+        priority: MEDIUM
+        status: active
+      - mistake: EU or self-hosted instances
+        mechanism: The defaults are LaunchDarkly's commercial API and PostHog US.
+        source: docs/testing.md#checking-the-provider
+        priority: MEDIUM
+        status: active
+gaps:
+  - skill: openfeature-adapter
+    question: Write the openfeature adapter skill.
+    context: Planned in skill_tree.yaml; agents use the adapter docs until then.
+    status: open
+  - skill: openfeature-web-adapter
+    question: Write the openfeature-web adapter skill.
+    context: Planned in skill_tree.yaml; agents use the adapter docs until then.
+    status: open
+  - skill: launchdarkly-react-native-adapter
+    question: Write the launchdarkly-react-native adapter skill.
+    context: Planned in skill_tree.yaml; agents use the adapter docs until then.
+    status: open
+  - skill: growthbook-adapter
+    question: Write the growthbook adapter skill.
+    context: Planned in skill_tree.yaml; agents use the adapter docs until then.
+    status: open
+  - skill: statsig-adapter
+    question: Write the statsig adapter skill.
+    context: Planned in skill_tree.yaml; agents use the adapter docs until then.
+    status: open
+  - skill: unleash-adapter
+    question: Write the unleash adapter skill.
+    context: Planned in skill_tree.yaml; agents use the adapter docs until then.
+    status: open
+  - skill: configcat-adapter
+    question: Write the configcat adapter skill.
+    context: Planned in skill_tree.yaml; agents use the adapter docs until then.
+    status: open
+  - skill: simulcast-updates
+    question: Write the skill for live updates through @priemskiyyy/prism-simulcast.
+    context:
+      prism-runtime covers updates in general; the Simulcast channel setup
+      has its own mistakes.
+    status: open
+  - skill: vue-flags
+    question: Check Vue and Svelte single-file component examples by machine.
+    context: Intent checks ts and tsx fences only; vue and svelte fences were
+      reviewed by hand against the binding sources.
+    status: open
+tensions:
+  - name: Reads without exposures
+    skills:
+      - migrate-to-prism
+      - launchdarkly-adapter
+      - posthog-adapter
+    description: The LaunchDarkly and PostHog adapters read without recording
+      evaluation events, which keeps unseen flags out of experiments but removes
+      the SDK's automatic exposures.
+    implication:
+      An agent that replaces SDK reads without adding explicit exposure
+      calls silently empties experiment results.
+  - name: Who owns identity
+    skills:
+      - launchdarkly-adapter
+      - posthog-adapter
+    description:
+      Prism identifies through LaunchDarkly, while PostHog keeps identity
+      and Prism only checks it.
+    implication: Applying one adapter's rule to the other either races identify
+      (LaunchDarkly) or fails reads with CONTEXT_CONFLICT (PostHog).
+  - name: useFlags scope across bindings
+    skills:
+      - react-flags
+      - vue-flags
+      - solid-flags
+      - svelte-flags
+    description:
+      React's useFlags re-renders only for the flags a component reads;
+      the Vue, Solid and Svelte equivalents notify on any flag change.
+    implication:
+      Carrying the React habit to other bindings makes components update
+      for unrelated flags unless they select or read one flag.
+cross_references:
+  - from: test-flags
+    to: check-provider-flags
+    reason: Unit tests fix values; the provider check catches drift those tests
+      cannot see.
+  - from: write-adapter
+    to: test-flags
+    reason: A new adapter is verified with the conformance suite and the mock adapter.
+  - from: migrate-to-prism
+    to: check-provider-flags
+    reason: A provider switch is safe once the new provider passes the check.
+  - from: prism-runtime
+    to: flag-devtools
+    reason: Overrides and status from the runtime are what the panel shows and changes.

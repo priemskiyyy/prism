@@ -1,0 +1,366 @@
+library:
+  name: prism-workspace
+generated_from:
+  domain_map: _artifacts/domain_map.yaml
+  skill_spec: _artifacts/skill_spec.md
+skills:
+  - name: declare-flags
+    slug: declare-flags
+    domain: flag-definitions
+    package: packages/core
+    path: skills/declare-flags/SKILL.md
+    description:
+      "Use when declaring feature flags with Prism (@priemskiyyy/prism):
+      flag(schema, { fallback, key }), choosing safe fallbacks, mapping provider
+      keys, Zod, Valibot, ArkType or Effect schemas, JSON-only values,
+      transforms, a shared definitions module, or deriving flag types with
+      FlagKey and InferFlag. Not for reading flags in components (the framework
+      skills) or the runtime lifecycle (prism-runtime)."
+    sources:
+      - src/flag.ts
+      - priemskiyyy/prism:docs/flags.md
+      - priemskiyyy/prism:docs/schemas.md
+      - priemskiyyy/prism:docs/typescript.md
+    requires: []
+    purpose:
+      Teach how to declare every flag an application reads as a schema plus a
+      fallback, so value types, provider keys and invalid provider data are
+      handled by Prism instead of by hand-written types and checks.
+  - name: prism-runtime
+    slug: prism-runtime
+    domain: runtime
+    package: packages/core
+    path: skills/prism-runtime/SKILL.md
+    description: "Use when creating or driving the Prism feature flag runtime
+      (@priemskiyyy/prism): new Prism({ flags, adapter, updates, timeout }),
+      start, switching the context on sign-in or workspace change, refresh,
+      dispose, the status observable, flag handles with get, subscribe and
+      details, flags.values, live updates, local overrides, PrismError handling,
+      one runtime per request on a server, or reading flags outside components
+      in routers, API clients and analytics."
+    sources:
+      - src/Prism.ts
+      - priemskiyyy/prism:docs/runtime.md
+      - priemskiyyy/prism:docs/context.md
+      - priemskiyyy/prism:docs/updates.md
+      - priemskiyyy/prism:docs/overrides.md
+      - priemskiyyy/prism:docs/errors.md
+      - priemskiyyy/prism:docs/details.md
+      - priemskiyyy/prism:docs/server-rendering.md
+    requires:
+      - declare-flags
+    purpose:
+      "Teach the lifecycle of one Prism runtime: when it reads, how context
+      switches reset flags, how code outside components observes values through
+      subscriptions instead of polling, and how failures surface without
+      breaking the page."
+    references:
+      - references/errors.md
+      - references/server-rendering.md
+  - name: write-adapter
+    slug: write-adapter
+    domain: providers
+    package: packages/core
+    path: skills/write-adapter/SKILL.md
+    description:
+      "Use when connecting Prism to a feature flag provider that has no
+      adapter, or reviewing an adapter: createFlagAdapter with open, identify,
+      read and dispose, invalidate on provider changes, per-key evaluations and
+      errors, PrismError codes, application-owned SDK clients, and the
+      testFlagAdapter conformance suite from @priemskiyyy/prism/testing."
+    sources:
+      - src/createFlagAdapter.ts
+      - src/types/FlagAdapter.ts
+      - src/testing.ts
+      - priemskiyyy/prism:docs/writing-an-adapter.md
+      - priemskiyyy/prism:packages/adapters/launchdarkly-web/src/launchdarkly.ts
+    requires:
+      - declare-flags
+    purpose: Teach the adapter contract so a new provider integration reads raw
+      values, reports changes through invalidate, leaves identity ordering,
+      validation and fallbacks to the core, and passes the conformance suite.
+  - name: test-flags
+    slug: test-flags
+    domain: testing
+    package: packages/core
+    path: skills/test-flags/SKILL.md
+    description:
+      "Use when testing code that reads Prism feature flags: component
+      tests with the memory adapter or handle.override, loading and failure
+      states with createMockAdapter from @priemskiyyy/prism/mock, controlled
+      identifies and invalidations, and disposing runtimes between tests. Not
+      for checking a live provider against the declarations
+      (check-provider-flags)."
+    sources:
+      - src/mock.ts
+      - priemskiyyy/prism:docs/testing.md
+      - priemskiyyy/prism:docs/adapters/memory.md
+      - priemskiyyy/prism:packages/adapters/memory/src/memory.ts
+    requires:
+      - declare-flags
+    purpose: Teach tests that drive flags through a real runtime with the memory
+      adapter, overrides or the mock adapter, so schemas, registration and
+      loading states stay covered, instead of mocking the hooks.
+  - name: migrate-to-prism
+    slug: migrate-to-prism
+    domain: adoption
+    package: packages/core
+    path: skills/migrate-to-prism/SKILL.md
+    description:
+      "Use when moving an application from direct LaunchDarkly, PostHog
+      or other feature flag SDK calls to Prism, or from one flag provider to
+      another: replacing LaunchDarkly's useFlags, useLDClient and variation
+      calls or PostHog's useFeatureFlagEnabled and getFeatureFlag with typed
+      declarations and Prism hooks, keeping provider key names, preserving
+      exposure tracking, and switching providers behind a flag."
+    sources:
+      - priemskiyyy/prism:docs/adapters.md
+      - priemskiyyy/prism:docs/adapters/launchdarkly.md
+      - priemskiyyy/prism:docs/adapters/posthog.md
+      - priemskiyyy/prism:docs/react.md
+    requires:
+      - declare-flags
+      - prism-runtime
+    purpose: Guide an incremental migration from provider SDK calls scattered
+      through components to one set of typed Prism declarations, keeping call
+      sites, provider keys and experiment exposures intact, so a later provider
+      switch changes only the adapter.
+  - name: react-flags
+    slug: react-flags
+    domain: framework-bindings
+    package: packages/react
+    path: skills/react-flags/SKILL.md
+    description:
+      "Use when reading Prism feature flags in React or React Native with
+      @priemskiyyy/prism-react: PrismProvider, the Register augmentation,
+      useFlag with keys, handles and selectors, useFlags, useFlagDetails for
+      loading states and variants, usePrismStatus, usePrism for context
+      switches, swapping runtimes, Strict Mode and server rendering."
+    sources:
+      - src/index.ts
+      - src/hooks/useFlag.ts
+      - src/hooks/useFlags.ts
+      - priemskiyyy/prism:docs/react.md
+      - priemskiyyy/prism:docs/react-native.md
+    requires:
+      - "@priemskiyyy/prism#declare-flags"
+      - "@priemskiyyy/prism#prism-runtime"
+    purpose:
+      Teach React and React Native components to read Prism flags through the
+      hooks, which subscribe tear-free and re-render only for what a component
+      reads, instead of mirroring flags into state or reading handles during
+      render.
+  - name: vue-flags
+    slug: vue-flags
+    domain: framework-bindings
+    package: packages/vue
+    path: skills/vue-flags/SKILL.md
+    description: "Use when reading Prism feature flags in Vue 3 with
+      @priemskiyyy/prism-vue: PrismProvider, the Register augmentation, useFlag
+      and useFlagDetails with keys, refs, getters or handles, useFlags,
+      usePrismStatus, usePrism for context switches, computed selections and
+      server rendering."
+    sources:
+      - src/index.ts
+      - priemskiyyy/prism:docs/vue.md
+    requires:
+      - "@priemskiyyy/prism#declare-flags"
+      - "@priemskiyyy/prism#prism-runtime"
+    purpose:
+      Teach Vue components to read Prism flags through the composables, which
+      return computed refs that subscribe for the component's lifetime, instead
+      of copying handle values into refs or watchers.
+  - name: solid-flags
+    slug: solid-flags
+    domain: framework-bindings
+    package: packages/solid
+    path: skills/solid-flags/SKILL.md
+    description: "Use when reading Prism feature flags in Solid with
+      @priemskiyyy/prism-solid: PrismProvider, the Register augmentation,
+      useFlag and useFlagDetails with keys, accessors or handles, useFlags,
+      usePrismStatus, usePrism for context switches, createMemo selections and
+      keyed resets per context."
+    sources:
+      - src/index.ts
+      - priemskiyyy/prism:docs/solid.md
+    requires:
+      - "@priemskiyyy/prism#declare-flags"
+      - "@priemskiyyy/prism#prism-runtime"
+    purpose: Teach Solid components to read Prism flags through the primitives,
+      which return accessors bound to the owner's lifetime, instead of copying
+      handle values into signals.
+  - name: svelte-flags
+    slug: svelte-flags
+    domain: framework-bindings
+    package: packages/svelte
+    path: skills/svelte-flags/SKILL.md
+    description: "Use when reading Prism feature flags in Svelte 5 with
+      @priemskiyyy/prism-svelte: setPrism and getPrism, the Register
+      augmentation, flagStore, flagsStore and flagDetailsStore with keys,
+      handles and selectors, prismStatusStore, keys from props and keyed blocks
+      per context."
+    sources:
+      - src/index.ts
+      - priemskiyyy/prism:docs/svelte.md
+    requires:
+      - "@priemskiyyy/prism#declare-flags"
+      - "@priemskiyyy/prism#prism-runtime"
+    purpose:
+      Teach Svelte components to read Prism flags through the binding's lazy
+      readable stores and $store syntax, instead of copying handle values into
+      state or subscribing by hand.
+  - name: launchdarkly-adapter
+    slug: launchdarkly-adapter
+    domain: providers
+    package: packages/adapters/launchdarkly-web
+    path: skills/launchdarkly-adapter/SKILL.md
+    description: "Use when connecting Prism to LaunchDarkly on the web with
+      @priemskiyyy/prism-launchdarkly-web: passing an application-owned
+      @launchdarkly/js-client-sdk 4.x client, mapping the context to a single or
+      multi LDContext, secure mode hashes, switching contexts through Prism
+      instead of client.identify, change events, exposures and closing the
+      client."
+    sources:
+      - src/launchdarkly.ts
+      - priemskiyyy/prism:docs/adapters/launchdarkly.md
+    requires:
+      - "@priemskiyyy/prism#prism-runtime"
+    purpose:
+      Teach how to read LaunchDarkly flags through Prism with the application
+      owning the client, Prism owning identify, and exposures recorded
+      explicitly where a variation is shown.
+  - name: posthog-adapter
+    slug: posthog-adapter
+    domain: providers
+    package: packages/adapters/posthog
+    path: skills/posthog-adapter/SKILL.md
+    description: "Use when connecting Prism to PostHog feature flags with
+      @priemskiyyy/prism-posthog: resources that read a flag's enabled state,
+      variant or JSON payload under a provider key, identifying in posthog-js
+      before switching the Prism context, CONTEXT_CONFLICT, sign-out with reset,
+      flag reloads and $feature_flag_called exposures."
+    sources:
+      - src/posthog.ts
+      - priemskiyyy/prism:docs/adapters/posthog.md
+    requires:
+      - "@priemskiyyy/prism#prism-runtime"
+    purpose:
+      Teach how to read PostHog flags through Prism, with resources mapping
+      provider keys to the enabled state, variant or payload of a PostHog flag,
+      and posthog-js owning the identity that Prism checks.
+  - name: http-adapter
+    slug: http-adapter
+    domain: providers
+    package: packages/adapters/http
+    path: skills/http-adapter/SKILL.md
+    description: "Use when reading Prism feature flags from your own API with
+      @priemskiyyy/prism-http: the request function with the context, provider
+      keys and an AbortSignal, the evaluations response, per-flag errors,
+      mapping HTTP failures to PrismError codes, and refreshing through updates
+      or refresh()."
+    sources:
+      - src/http.ts
+      - priemskiyyy/prism:docs/adapters/http.md
+    requires:
+      - "@priemskiyyy/prism#prism-runtime"
+    purpose: Teach how to connect Prism to an application's own flag endpoint
+      through one request function that forwards the abort signal, validates the
+      response envelope and maps failures to PrismError codes.
+  - name: flag-devtools
+    slug: flag-devtools
+    domain: tooling
+    package: packages/devtools
+    path: skills/flag-devtools/SKILL.md
+    description: "Use when adding the Prism devtools panel with
+      @priemskiyyy/prism-devtools: the floating PrismDevtools inspector in React
+      or mounted into any element, the prismDevtoolsPlugin for TanStack
+      Devtools, the embedded PrismDevtoolsPanel, schema-checked overrides, the
+      timeline, unmounting, and keeping the panel out of production bundles."
+    sources:
+      - src/index.ts
+      - src/react.tsx
+      - priemskiyyy/prism:docs/devtools.md
+    requires:
+      - "@priemskiyyy/prism#prism-runtime"
+    purpose: Teach how to inspect and override Prism flags during development
+      through the devtools panel or a TanStack Devtools plugin, instead of
+      hand-written debug UIs, console overrides or editing provider flags.
+  - name: check-provider-flags
+    slug: check-provider-flags
+    domain: testing
+    package: packages/check
+    path: skills/check-provider-flags/SKILL.md
+    description: "Use when verifying in CI that a feature flag provider still
+      matches the Prism declarations with @priemskiyyy/prism-check: checkFlags
+      with launchDarklyFlags or postHogFlags, MISSING, ARCHIVED, STALE and
+      INVALID_VALUE problems, sharing PostHog resources with the adapter, API
+      key scopes, skipping without secrets, and checking a provider before
+      switching to it."
+    sources:
+      - src/index.ts
+      - priemskiyyy/prism:docs/testing.md
+    requires:
+      - "@priemskiyyy/prism#declare-flags"
+    purpose: Teach how to catch drift between flag declarations and the provider
+      (renamed, archived or stale flags and variations that fail a schema) in a
+      CI test, before production silently serves fallbacks.
+  - name: openfeature-adapter
+    slug: openfeature-adapter
+    domain: providers
+    package: packages/adapters/openfeature
+    path: skills/openfeature-adapter/SKILL.md
+    status: planned
+    description: OpenFeature server providers through @priemskiyyy/prism-openfeature.
+  - name: openfeature-web-adapter
+    slug: openfeature-web-adapter
+    domain: providers
+    package: packages/adapters/openfeature-web
+    path: skills/openfeature-web-adapter/SKILL.md
+    status: planned
+    description: OpenFeature web providers through @priemskiyyy/prism-openfeature-web.
+  - name: launchdarkly-react-native-adapter
+    slug: launchdarkly-react-native-adapter
+    domain: providers
+    package: packages/adapters/launchdarkly-react-native
+    path: skills/launchdarkly-react-native-adapter/SKILL.md
+    status: planned
+    description: LaunchDarkly in React Native through
+      @priemskiyyy/prism-launchdarkly-react-native.
+  - name: growthbook-adapter
+    slug: growthbook-adapter
+    domain: providers
+    package: packages/adapters/growthbook
+    path: skills/growthbook-adapter/SKILL.md
+    status: planned
+    description: GrowthBook through @priemskiyyy/prism-growthbook.
+  - name: statsig-adapter
+    slug: statsig-adapter
+    domain: providers
+    package: packages/adapters/statsig
+    path: skills/statsig-adapter/SKILL.md
+    status: planned
+    description: Statsig through @priemskiyyy/prism-statsig.
+  - name: unleash-adapter
+    slug: unleash-adapter
+    domain: providers
+    package: packages/adapters/unleash
+    path: skills/unleash-adapter/SKILL.md
+    status: planned
+    description: Unleash through @priemskiyyy/prism-unleash.
+  - name: configcat-adapter
+    slug: configcat-adapter
+    domain: providers
+    package: packages/adapters/configcat
+    path: skills/configcat-adapter/SKILL.md
+    status: planned
+    description: ConfigCat through @priemskiyyy/prism-configcat.
+  - name: simulcast-updates
+    slug: simulcast-updates
+    domain: runtime
+    package: packages/integrations/simulcast
+    path: skills/simulcast-updates/SKILL.md
+    status: planned
+    description: Live flag updates over a Simulcast channel through
+      @priemskiyyy/prism-simulcast.
+distribution:
+  mode: none
