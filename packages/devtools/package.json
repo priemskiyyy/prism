@@ -19,7 +19,8 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "skills/flag-devtools"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -45,7 +46,8 @@
     "devtools",
     "tanstack-devtools",
     "typescript",
-    "prism"
+    "prism",
+    "tanstack-intent"
   ],
   "peerDependencies": {
     "@priemskiyyy/prism": "^0.1.0",
