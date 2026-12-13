@@ -1,6 +1,6 @@
 import type React from "react";
 import { Paperclip, PaperPlaneRight } from "@phosphor-icons/react";
-import { useFlag } from "@priemskiyyy/prism-react";
+import { useFlags } from "@priemskiyyy/prism-react";
 import clsx from "clsx";
 import type { FormEvent } from "react";
 import { buttonStyles } from "examples/shared/ui/styles/buttonStyles";
@@ -16,8 +16,7 @@ export const Composer: React.FunctionComponent<ComposerProps> = ({
   draft,
   onDraftChange,
 }) => {
-  const modern = useFlag("composer");
-  const uploads = useFlag("uploads");
+  const { composer: modern, uploads } = useFlags();
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
