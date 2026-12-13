@@ -1,12 +1,15 @@
 import { PrismError } from "src/PrismError";
 import { Connection } from "src/internal/Connection";
 import { FlagRecord } from "src/internal/FlagRecord";
+import { FlagValuesStore } from "src/internal/FlagValuesStore";
 import { normalizeContext } from "src/internal/normalizeContext";
 import { ValueStore } from "src/internal/ValueStore";
+import type { Notify } from "src/internal/publish";
 import type { FlagAdapter } from "src/types/FlagAdapter";
 import type { FlagHandle } from "src/types/FlagHandle";
 import type { FlagKey } from "src/types/FlagKey";
 import type { FlagDefinitions } from "src/types/FlagDefinitions";
+import type { FlagValues } from "src/types/FlagValues";
 import type { InferFlag } from "src/types/InferFlag";
 import type { ObservableValue } from "src/types/ObservableValue";
 import type { PrismStatus } from "src/types/PrismStatus";
@@ -36,7 +39,7 @@ const noop = () => {};
 const isReadTimeout = (timeout: number) =>
   timeout > 0 && timeout <= MAXIMUM_READ_TIMEOUT;
 
-const createRecords = (flags: FlagDefinitions) => {
+const createRecords = (flags: FlagDefinitions, onValueChange: () => Notify) => {
   const records = new Map<string, FlagRecord>();
   const providerKeys = new Set<string>();
 
@@ -60,7 +63,10 @@ const createRecords = (flags: FlagDefinitions) => {
     }
 
     providerKeys.add(providerKey);
-    records.set(key, new FlagRecord(key, providerKey, definition));
+    records.set(
+      key,
+      new FlagRecord(key, providerKey, definition, onValueChange),
+    );
   }
 
   return records;
@@ -71,10 +77,12 @@ export class Prism<S extends FlagDefinitions, C> {
   #updates: (context: C, refresh: () => void) => Unsubscribe;
   #timeout: number;
   #records: Map<string, FlagRecord>;
+  #values: FlagValuesStore;
   #status = new ValueStore<PrismStatus>(IDLE_PRISM_STATUS);
   #state: State<C> = { phase: "IDLE" };
 
   status: ObservableValue<PrismStatus> = this.#status.observable;
+  values: ObservableValue<FlagValues<S>>;
 
   constructor({
     flags,
@@ -92,7 +100,11 @@ export class Prism<S extends FlagDefinitions, C> {
     this.#adapter = adapter;
     this.#updates = updates;
     this.#timeout = timeout;
-    this.#records = createRecords(flags);
+    this.#records = createRecords(flags, () => this.#values.invalidate());
+    this.#values = new FlagValuesStore(
+      [...this.#records.values()].map((record) => record.handle),
+    );
+    this.values = this.#values.observe<S>();
   }
 
   flag<K extends FlagKey<S>>(key: K): FlagHandle<InferFlag<S[K]>>;
@@ -156,6 +168,7 @@ export class Prism<S extends FlagDefinitions, C> {
       record.close();
     }
 
+    this.#values.close();
     this.#status.close();
 
     return disposal;

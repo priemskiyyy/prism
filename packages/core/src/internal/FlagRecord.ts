@@ -66,10 +66,17 @@ export class FlagRecord {
   #lease: Details | undefined;
   #closed = false;
   #details: ValueStore<Details>;
+  #onValueChange: () => Notify;
 
-  constructor(key: string, providerKey: string, definition: FlagDefinition) {
+  constructor(
+    key: string,
+    providerKey: string,
+    definition: FlagDefinition,
+    onValueChange: () => Notify,
+  ) {
     this.#key = key;
     this.#definition = definition;
+    this.#onValueChange = onValueChange;
     this.declared = { key: providerKey, fallback: definition.fallback };
     this.#base = this.#getFallbackDetails("pending");
     this.#details = new ValueStore<Details>(Object.freeze({ ...this.#base }));
@@ -194,6 +201,19 @@ export class FlagRecord {
     const value = shareJson(previous.value, selected.value);
     const next = Object.freeze({ ...selected, value });
 
-    return this.#details.set(areDetailsEqual(previous, next) ? previous : next);
+    const notifyDetails = this.#details.set(
+      areDetailsEqual(previous, next) ? previous : next,
+    );
+
+    if (Object.is(previous.value, value)) {
+      return notifyDetails;
+    }
+
+    const notifyValues = this.#onValueChange();
+
+    return () => {
+      notifyDetails();
+      notifyValues();
+    };
   }
 }

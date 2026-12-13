@@ -64,6 +64,10 @@ export class ValueStore<T> {
     };
   }
 
+  isObserved() {
+    return this.#listeners.size > 0;
+  }
+
   close() {
     this.#closed = true;
     this.#listeners.clear();

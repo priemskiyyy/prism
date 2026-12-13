@@ -19,6 +19,7 @@ export type { InferFlag } from "src/types/InferFlag";
 export type { FlagKey } from "src/types/FlagKey";
 export type { FlagDetails } from "src/types/FlagDetails";
 export type { FlagHandle } from "src/types/FlagHandle";
+export type { FlagValues } from "src/types/FlagValues";
 export type { Resolution } from "src/types/Resolution";
 export type { DeclaredFlag } from "src/types/DeclaredFlag";
 export type { ReadRequest } from "src/types/ReadRequest";

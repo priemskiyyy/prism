@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, test, vi } from "vitest";
+import { afterEach, describe, expect, expectTypeOf, test, vi } from "vitest";
 import { z } from "zod";
 import { Prism } from "src/Prism";
 import { PrismError } from "src/PrismError";
@@ -6,7 +6,12 @@ import { flag } from "src/flag";
 import { createMockAdapter } from "src/mock";
 import type { StandardResult } from "src/types/StandardResult";
 import type { StandardSchema } from "src/types/StandardSchema";
-import { flushMicrotasks, identifyAt, readAt } from "src/testing/fixtures";
+import {
+  flushMicrotasks,
+  identifyAt,
+  LayoutSchema,
+  readAt,
+} from "src/testing/fixtures";
 
 afterEach(() => {
   vi.useRealTimers();
@@ -83,6 +88,191 @@ describe("construction and handles", () => {
           }),
       ).toThrow(PrismError);
     }
+  });
+});
+
+describe("values", () => {
+  test("holds every declared flag under its local key in one frozen snapshot", async () => {
+    const flags = new Prism({
+      adapter: createMockAdapter(),
+      flags: {
+        enabled: flag(z.boolean(), { fallback: false, key: "remote-enabled" }),
+        limit: flag(z.number(), { fallback: 3 }),
+      },
+    });
+
+    const snapshot = flags.values.get();
+
+    expect(snapshot).toEqual({ enabled: false, limit: 3 });
+    expect(Object.isFrozen(snapshot)).toBe(true);
+    expect(flags.values.get()).toBe(snapshot);
+    await flags.dispose();
+  });
+
+  test("notifies once per batch, after the whole batch is installed", async () => {
+    const remote: Record<string, unknown> = {
+      first: true,
+      second: 2,
+      settings: { colors: ["red"] },
+    };
+
+    const adapter = createMockAdapter({ evaluate: () => evaluations(remote) });
+
+    const flags = new Prism({
+      adapter,
+      flags: {
+        first: flag(z.boolean(), { fallback: false }),
+        second: flag(z.number(), { fallback: 0 }),
+        settings: flag(z.object({ colors: z.array(z.string()) }), {
+          fallback: { colors: [] },
+        }),
+      },
+    });
+
+    const seen: unknown[] = [];
+
+    flags.values.subscribe((values) => {
+      seen.push([values, flags.status.get().state]);
+    });
+    await flags.start({ context: {} });
+    expect(seen).toEqual([
+      [{ first: true, second: 2, settings: { colors: ["red"] } }, "ready"],
+    ]);
+
+    const loaded = flags.values.get();
+
+    await flags.refresh();
+    expect(seen).toHaveLength(1);
+    expect(flags.values.get()).toBe(loaded);
+    remote.second = 5;
+    await flags.refresh();
+
+    const updated = flags.values.get();
+
+    expect(seen).toHaveLength(2);
+    expect(updated).not.toBe(loaded);
+    expect(updated.second).toBe(5);
+    expect(updated.settings).toBe(loaded.settings);
+    await flags.dispose();
+  });
+
+  test("follows overrides, their release and context replacement", async () => {
+    const adapter = createMockAdapter<{ user: string }>({
+      evaluate: () => evaluations({ enabled: true }),
+    });
+
+    const flags = new Prism({
+      adapter,
+      flags: { enabled: flag(z.boolean(), { fallback: false }) },
+    });
+
+    await flags.start({ context: { user: "a" } });
+
+    const seen: boolean[] = [];
+
+    flags.values.subscribe((values) => {
+      seen.push(values.enabled);
+    });
+
+    const release = flags.flag("enabled").override(false);
+
+    expect(flags.values.get()).toEqual({ enabled: false });
+    release();
+    expect(flags.values.get()).toEqual({ enabled: true });
+
+    const replacement = flags.context({ user: "b" });
+
+    expect(flags.values.get()).toEqual({ enabled: false });
+    await replacement;
+    expect(seen).toEqual([false, true, false, true]);
+    await flags.dispose();
+  });
+
+  test("reads current values without subscribers and notifies a subscriber that joins later", async () => {
+    const flags = new Prism({
+      adapter: createMockAdapter({
+        evaluate: () => evaluations({ enabled: true, limit: 2 }),
+      }),
+      flags: {
+        enabled: flag(z.boolean(), { fallback: false }),
+        limit: flag(z.number(), { fallback: 1 }),
+      },
+    });
+
+    await flags.start({ context: {} });
+    expect(flags.values.get()).toEqual({ enabled: true, limit: 2 });
+    flags.flag("limit").override(3);
+    expect(flags.values.get()).toEqual({ enabled: true, limit: 3 });
+
+    const seen: unknown[] = [];
+
+    flags.values.subscribe((values) => {
+      seen.push(values);
+    });
+    flags.flag("enabled").override(false);
+    expect(seen).toEqual([{ enabled: false, limit: 3 }]);
+    await flags.dispose();
+  });
+
+  test("keeps the last snapshot after disposal and ignores new subscriptions", async () => {
+    const flags = new Prism({
+      adapter: createMockAdapter({
+        evaluate: () => evaluations({ enabled: true }),
+      }),
+      flags: { enabled: flag(z.boolean(), { fallback: false }) },
+    });
+
+    await flags.start({ context: {} });
+    await flags.dispose();
+
+    const listener = vi.fn();
+
+    flags.values.subscribe(listener)();
+    expect(flags.values.get()).toEqual({ enabled: true });
+    expect(listener).not.toHaveBeenCalled();
+  });
+
+  test("types each value by its declaration", async () => {
+    const flags = new Prism({
+      adapter: createMockAdapter(),
+      flags: {
+        enabled: flag(z.boolean(), { fallback: false }),
+        layout: flag(LayoutSchema, { fallback: "classic" }),
+      },
+    });
+
+    const values = flags.values.get();
+
+    expectTypeOf(values).toEqualTypeOf<{
+      enabled: boolean;
+      layout: "classic" | "compact";
+    }>();
+    // @ts-expect-error Only declared flags are present.
+    expect(values.missing).toBeUndefined();
+    await flags.dispose();
+  });
+
+  test("keeps a conditionally declared flag optional", async () => {
+    const declare = (withUploads: boolean) =>
+      new Prism({
+        adapter: createMockAdapter(),
+        flags: {
+          enabled: flag(z.boolean(), { fallback: false }),
+          ...(withUploads
+            ? { uploads: flag(z.number(), { fallback: 1 }) }
+            : {}),
+        },
+      });
+
+    const flags = declare(false);
+    const values = flags.values.get();
+
+    expectTypeOf(values).toEqualTypeOf<{
+      enabled: boolean;
+      uploads?: number;
+    }>();
+    expect(values).toEqual({ enabled: false });
+    await flags.dispose();
   });
 });
 
