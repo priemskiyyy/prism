@@ -1,6 +1,7 @@
 import type {
   FlagDefinitions,
   FlagKey,
+  FlagValues,
   InferFlag,
   Prism,
 } from "@priemskiyyy/prism";
@@ -25,3 +26,5 @@ export type RegisteredKey = FlagKey<RegisteredFlags>;
 export type RegisteredValue<K extends RegisteredKey> = InferFlag<
   RegisteredFlags[K]
 >;
+
+export type RegisteredValues = FlagValues<RegisteredFlags>;

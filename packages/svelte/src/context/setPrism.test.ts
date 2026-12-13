@@ -22,10 +22,10 @@ test("stores read flags by key from the Prism set above", async () => {
   const target = document.createElement("div");
   const component = mount(Provider, { target, props: { flags } });
 
-  expect(target.textContent?.trim()).toBe("1:false:pending:idle");
+  expect(target.textContent?.trim()).toBe("1:false:pending:idle:1:1");
   await flags.start({ context: {} });
   flushSync();
-  expect(target.textContent?.trim()).toBe("8:true:resolved:ready");
+  expect(target.textContent?.trim()).toBe("8:true:resolved:ready:8:8");
   await unmount(component);
   await flags.dispose();
 });
