@@ -19,6 +19,7 @@ const packages: [string, string][] = [
   ["launchdarkly-web", "packages/adapters/launchdarkly-web"],
   ["launchdarkly-react-native", "packages/adapters/launchdarkly-react-native"],
   ["simulcast", "packages/integrations/simulcast"],
+  ["check", "packages/check"],
 ];
 
 const source = (path: string) => fileURLToPath(new URL(path, import.meta.url));
