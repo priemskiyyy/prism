@@ -158,6 +158,29 @@ const switching = await start(
 
 const nextVersion = createCounter();
 
+const subscribeToValues = (runtime: Prism<FlagDefinitions, BenchContext>) => {
+  for (let index = 0; index < 50; index += 1) {
+    runtime.values.subscribe(() => {});
+  }
+
+  return runtime;
+};
+
+const observedSwitching = subscribeToValues(
+  await start(
+    booleanFlags(100),
+    ({ version }) => switchValues[version % 2] ?? {},
+  ),
+);
+
+const observedToggled = alternate([thousandValues, booleanValues(1000, false)]);
+
+const observedChanging = subscribeToValues(
+  await start(booleanFlags(1000), observedToggled.read),
+);
+
+const nextObservedVersion = createCounter();
+
 describe("refresh, nothing changed", () => {
   bench("8 flags, 2 listeners each", () => courier.refresh());
   bench("100 boolean flags", () => hundred.refresh());
@@ -183,4 +206,20 @@ describe("context switch", () => {
   bench("100 boolean flags", () =>
     switching.context({ version: nextVersion() }),
   );
+});
+
+describe("values", () => {
+  bench("get(), 1000 flags, nothing changed", () => {
+    thousand.values.get();
+  });
+
+  bench("context switch, 100 flags, 50 subscribers", () =>
+    observedSwitching.context({ version: nextObservedVersion() }),
+  );
+
+  bench("refresh, 1000 flags changed, 50 subscribers", () => {
+    observedToggled.next();
+
+    return observedChanging.refresh();
+  });
 });
