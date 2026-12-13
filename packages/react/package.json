@@ -19,7 +19,8 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "skills/react-flags"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -39,7 +40,8 @@
   "keywords": [
     "feature-flags",
     "typescript",
-    "prism"
+    "prism",
+    "tanstack-intent"
   ],
   "peerDependencies": {
     "@priemskiyyy/prism": "^0.1.0",
