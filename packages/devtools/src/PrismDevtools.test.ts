@@ -1,27 +1,7 @@
 // @vitest-environment jsdom
-import { Prism, flag } from "@priemskiyyy/prism";
-import { createMockAdapter } from "@priemskiyyy/prism/mock";
 import { afterEach, expect, test } from "vitest";
-import { z } from "zod";
 import { PrismDevtools } from "src/PrismDevtools";
-
-const definitions = {
-  enabled: flag(z.boolean(), { fallback: false }),
-  limits: flag(z.object({ maxFiles: z.number().int().max(20) }), {
-    fallback: { maxFiles: 1 },
-  }),
-};
-
-const createFlags = () =>
-  new Prism({
-    flags: definitions,
-    adapter: createMockAdapter({
-      evaluate: () => ({
-        enabled: { value: true },
-        limits: { value: { maxFiles: 5 } },
-      }),
-    }),
-  });
+import { createFlags, definitions } from "src/testing/fixtures";
 
 const mount = (flags: ReturnType<typeof createFlags>) => {
   const container = document.body.appendChild(document.createElement("div"));

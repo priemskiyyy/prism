@@ -1,5 +1,10 @@
 import { DEVTOOLS_Z_INDEX } from "src/utils/constants/zIndex";
 
+const LIGHT_PALETTE = `
+  --bg: #ffffff; --raised: #f5f6fa; --hover: #eceef5; --border: #dde0ea; --text: #1a1e2c; --muted: #646b80;
+  --accent: #4f46e5; --accent-text: #3730a3; --ok: #15803d; --warn: #b45309; --error: #dc2626; --well: #f3f4f8; color-scheme: light;
+`;
+
 export const DEVTOOLS_STYLES = `
 :host {
   --bg: #0e1118; --raised: #151924; --hover: #1c2130; --border: #262c3b; --text: #e6e9f2; --muted: #8790a6;
@@ -8,11 +13,9 @@ export const DEVTOOLS_STYLES = `
   color-scheme: dark; color: var(--text); font: var(--font); text-align: left;
 }
 @media (prefers-color-scheme: light) {
-  :host {
-    --bg: #ffffff; --raised: #f5f6fa; --hover: #eceef5; --border: #dde0ea; --text: #1a1e2c; --muted: #646b80;
-    --accent: #4f46e5; --accent-text: #3730a3; --ok: #15803d; --warn: #b45309; --error: #dc2626; --well: #f3f4f8; color-scheme: light;
-  }
+  :host(:not([data-theme="dark"])) {${LIGHT_PALETTE}}
 }
+:host([data-theme="light"]) {${LIGHT_PALETTE}}
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 button, input, textarea { font: inherit; color: inherit; letter-spacing: normal; }
@@ -92,4 +95,9 @@ code, pre { font: var(--mono); }
   .panel, .panel[data-position="RIGHT"] { top: auto; left: 6px; right: 6px; bottom: 6px; width: auto; height: calc(100dvh - 12px); padding-left: 0; }
   .resize, .dock { display: none; }
 }
+`;
+
+export const PANEL_STYLES = `
+:host { display: block; height: 100%; }
+.inspector { display: flex; flex-direction: column; height: 100%; overflow: hidden; background: var(--bg); }
 `;
