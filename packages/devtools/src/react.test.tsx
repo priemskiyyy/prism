@@ -120,6 +120,41 @@ test("a plugin created again on every render keeps its panel", async () => {
   await flags.dispose();
 });
 
+test("a plugin for another runtime replaces the panel", async () => {
+  const flags = createFlags();
+  const nextFlags = createFlags();
+
+  const Shell = ({ runtime }: { runtime: typeof flags }) => (
+    <TanStackDevtools
+      config={{ defaultOpen: true }}
+      plugins={[
+        {
+          ...prismDevtoolsPlugin({ flags: runtime, definitions }),
+          defaultOpen: true,
+        },
+      ]}
+    />
+  );
+
+  const view = render(<Shell runtime={flags} />);
+  const { host } = await waitForPluginPane("prism");
+
+  view.rerender(<Shell runtime={nextFlags} />);
+
+  await vi.waitFor(async () => {
+    const { pane } = await waitForPluginPane("prism");
+
+    const hosts = [...pane.querySelectorAll("div")].filter(
+      (element) => element.shadowRoot !== null,
+    );
+
+    expect(host.isConnected).toBe(false);
+    expect(hosts).toHaveLength(1);
+  });
+  await flags.dispose();
+  await nextFlags.dispose();
+});
+
 test("closing the plugin's tab unmounts the panel and reopening it mounts it again", async () => {
   const flags = createFlags();
 
