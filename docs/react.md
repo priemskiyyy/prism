@@ -1,5 +1,5 @@
 ---
-description: "React hooks for Prism: PrismProvider, useFlag and useFlagDetails by key or handle, selectors, usePrismStatus, usePrism, Strict Mode and server rendering."
+description: "React hooks for Prism: PrismProvider, useFlag and useFlagDetails by key or handle, selectors, useFlags, usePrismStatus, usePrism, Strict Mode and server rendering."
 ---
 
 # React
@@ -14,6 +14,7 @@ Requires React 18.2 or newer, including React 19. The same package works in [Rea
 | ---------------- | ----------------------------------------- | --------------------- |
 | `PrismProvider`  | the tree below it                         |                       |
 | `useFlag`        | a flag's value                            | for keys, not handles |
+| `useFlags`       | every flag's value, by key                | yes                   |
 | `useFlagDetails` | `{ value, resolution, variant?, error? }` | for keys, not handles |
 | `usePrismStatus` | `{ state, refreshing, error? }`           | without an argument   |
 | `usePrism`       | the Prism                                 | yes                   |
@@ -73,6 +74,16 @@ Pass a handle instead of a key to read a flag without the provider, or from a Pr
 ```tsx
 const composer = useFlag(flags.flag("composer"));
 ```
+
+## useFlags
+
+```tsx
+const { composer, uploads } = useFlags();
+```
+
+Returns every declared flag by its key, typed from `Register`. The component re-renders only when a flag it read changes: reading `composer` subscribes it to `composer`, and a change to `uploads` does not render it. A flag read once stays subscribed while the component is mounted, so a branch that reads a flag only sometimes still re-renders when that flag changes. Spreading the object or passing it to `JSON.stringify` reads every flag. The object can be passed to children: a flag a child reads subscribes the component that called `useFlags`, and every read returns the current value.
+
+The key is the one you declared, not the provider's: `composer: flag(z.boolean(), { fallback: false, key: "new-composer" })` is read as `composer`. Prefer `useFlag` when you need one flag with a selector.
 
 ## useFlagDetails
 

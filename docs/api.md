@@ -130,16 +130,17 @@ Registers the adapter conformance suite with Vitest. The entry also re-exports `
 
 ## `@priemskiyyy/prism-react`
 
-| Export                                                                                           | Signature                                                |
-| ------------------------------------------------------------------------------------------------ | -------------------------------------------------------- |
-| `PrismProvider`                                                                                  | `({ flags: RegisteredPrism; children }) => JSX.Element`  |
-| `useFlag`                                                                                        | `(key \| handle, selector?) => value \| selection`       |
-| `useFlagDetails`                                                                                 | `(key \| handle, selector?) => FlagDetails \| selection` |
-| `usePrismStatus`                                                                                 | `(runtime?, selector?) => PrismStatus \| selection`      |
-| `usePrism`                                                                                       | `() => RegisteredPrism`                                  |
-| `Register`                                                                                       | The interface to augment with `{ prism: typeof flags }`  |
-| `RegisteredPrism`, `RegisteredFlags`, `RegisteredContext`, `RegisteredKey`, `RegisteredValue<K>` | Types derived from `Register`                            |
-| `PrismProviderProps`                                                                             | The provider's props                                     |
+| Export                                                                                                               | Signature                                                |
+| -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| `PrismProvider`                                                                                                      | `({ flags: RegisteredPrism; children }) => JSX.Element`  |
+| `useFlag`                                                                                                            | `(key \| handle, selector?) => value \| selection`       |
+| `useFlags`                                                                                                           | `() => RegisteredValues`, re-rendering for flags it read |
+| `useFlagDetails`                                                                                                     | `(key \| handle, selector?) => FlagDetails \| selection` |
+| `usePrismStatus`                                                                                                     | `(runtime?, selector?) => PrismStatus \| selection`      |
+| `usePrism`                                                                                                           | `() => RegisteredPrism`                                  |
+| `Register`                                                                                                           | The interface to augment with `{ prism: typeof flags }`  |
+| `RegisteredPrism`, `RegisteredFlags`, `RegisteredContext`, `RegisteredKey`, `RegisteredValue<K>`, `RegisteredValues` | Types derived from `Register`                            |
+| `PrismProviderProps`                                                                                                 | The provider's props                                     |
 
 [React](react.md).
 
