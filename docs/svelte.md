@@ -15,6 +15,7 @@ Requires Svelte 5. The binding exposes readable stores, which work in runes mode
 | `setPrism`         | sets the Prism for child components     |
 | `getPrism`         | the Prism set above                     |
 | `flagStore`        | `Readable<T>`, or `Readable<Selection>` |
+| `flagsStore`       | every flag's value, or a selection      |
 | `flagDetailsStore` | `Readable<FlagDetails<T>>`              |
 | `prismStatusStore` | `Readable<PrismStatus>`                 |
 | `Register`         | types for all of the above              |
@@ -69,6 +70,8 @@ declare module "@priemskiyyy/prism-svelte" {
 Create stores while the component initializes, at the top of the script. A selector makes the store notify only when the selection changes. Stores are lazy: nothing subscribes to the flag until a component reads the store, which `$store` syntax does for you, and the subscription ends when that component is destroyed.
 
 Handles work without context and anywhere in your code: `flagStore(flags.flag("composer"))`.
+
+`flagsStore()` holds every flag, keyed by its declaration key, so `$flags.composer` reads one of them. It notifies when any flag changes; pass a selector, such as `flagsStore(({ composer, uploads }) => composer && uploads.maxFiles > 1)`, to notify only when the selection does.
 
 ## Keys from props
 

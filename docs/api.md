@@ -179,6 +179,7 @@ Registers the adapter conformance suite with Vitest. The entry also re-exports `
 | `setPrism`                          | `(flags: () => RegisteredPrism) => void`                            |
 | `getPrism`                          | `() => RegisteredPrism`                                             |
 | `flagStore`                         | `(key \| handle, select?) => Readable<T \| Selection>`              |
+| `flagsStore`                        | `(select?) => Readable<RegisteredValues \| Selection>`              |
 | `flagDetailsStore`                  | `(key \| handle, select?) => Readable<FlagDetails<T> \| Selection>` |
 | `prismStatusStore`                  | `(runtime?, select?) => Readable<PrismStatus \| Selection>`         |
 | `Register` and the registered types | As in React                                                         |
