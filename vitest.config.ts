@@ -19,7 +19,6 @@ const packages: [string, string][] = [
   ["launchdarkly-web", "packages/adapters/launchdarkly-web"],
   ["launchdarkly-react-native", "packages/adapters/launchdarkly-react-native"],
   ["simulcast", "packages/integrations/simulcast"],
-  ["devtools", "packages/devtools"],
 ];
 
 const source = (path: string) => fileURLToPath(new URL(path, import.meta.url));
@@ -181,6 +180,20 @@ export default defineConfig({
         resolve: { alias: { src: source(`./${directory}/src`) } },
         test: { name, include: [`${directory}/src/**/*.test.ts`] },
       })),
+      {
+        extends: true,
+        resolve: {
+          alias: { src: source("./packages/devtools/src") },
+          conditions: ["browser"],
+        },
+        test: {
+          name: "devtools",
+          include: ["packages/devtools/src/**/*.test.{ts,tsx}"],
+          server: {
+            deps: { inline: [/solid-js/, /@tanstack\/(react-)?devtools/] },
+          },
+        },
+      },
       {
         extends: true,
         resolve: { alias: { src: source("./packages/react/src") } },

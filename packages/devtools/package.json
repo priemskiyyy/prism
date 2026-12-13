@@ -1,7 +1,7 @@
 {
   "name": "@priemskiyyy/prism-devtools",
   "version": "0.1.0",
-  "description": "A framework-independent inspector for Prism flags: values, resolutions, errors, overrides and a timeline, with a React wrapper.",
+  "description": "A framework-independent inspector for Prism flags: values, resolutions, errors, overrides and a timeline, with a React wrapper and a TanStack Devtools plugin.",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -43,6 +43,7 @@
   "keywords": [
     "feature-flags",
     "devtools",
+    "tanstack-devtools",
     "typescript",
     "prism"
   ],
@@ -56,6 +57,8 @@
     }
   },
   "devDependencies": {
-    "@priemskiyyy/prism": "workspace:*"
+    "@priemskiyyy/prism": "workspace:*",
+    "@tanstack/devtools": "0.17.0",
+    "@tanstack/react-devtools": "0.10.15"
   }
 }

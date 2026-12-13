@@ -39,3 +39,21 @@ export const getDevtoolsHost = (container: ParentNode) => {
 
   return found;
 };
+
+export const waitForPluginPane = async (pluginId: string) => {
+  for (let attempt = 0; attempt < 100; attempt += 1) {
+    const pane = document.querySelector(
+      `[data-testid="plugin-pane-${pluginId}"]`,
+    );
+
+    const found = pane === null ? undefined : findDevtoolsHost(pane);
+
+    if (pane !== null && found !== undefined) {
+      return { pane, ...found };
+    }
+
+    await new Promise((resolve) => setTimeout(resolve, 10));
+  }
+
+  throw new Error(`Timed out waiting for the ${pluginId} pane to render.`);
+};
