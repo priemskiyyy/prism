@@ -81,6 +81,8 @@ const FlagBadge = (props: { flagKey: RegisteredKey }) => {
 
 Derive selections with `createMemo`. Values keep their references while they are equal, so a memo over one field notifies only when that field changes. Handles work without the provider: `useFlag(flags.flag("composer"))`.
 
+`useFlags()` returns an accessor of every flag, keyed by its declaration key: `const flags = useFlags()`, then `flags().composer`. It notifies when any flag changes; wrap a read in `createMemo` to notify only when that flag does.
+
 ## Status and the instance
 
 ```tsx

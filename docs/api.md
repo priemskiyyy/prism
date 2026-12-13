@@ -164,6 +164,7 @@ Registers the adapter conformance suite with Vitest. The entry also re-exports `
 | ----------------------------------- | --------------------------------------------------------- |
 | `PrismProvider`                     | `(props: { flags; children }) => JSX.Element`             |
 | `useFlag`                           | `(key \| handle \| accessor) => Accessor<T>`              |
+| `useFlags`                          | `() => Accessor<RegisteredValues>`                        |
 | `useFlagDetails`                    | `(key \| handle \| accessor) => Accessor<FlagDetails<T>>` |
 | `usePrismStatus`                    | `(runtime?) => Accessor<PrismStatus>`                     |
 | `usePrism`                          | `() => Accessor<RegisteredPrism>`                         |
