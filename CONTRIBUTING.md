@@ -23,3 +23,7 @@ Core behavior tests live next to the file they cover. Every adapter runs `testFl
 A change that claims to be faster comes with numbers. `pnpm build && pnpm bench` runs `benchmarks/` against the built packages; run it before and after the change on the same machine.
 
 Do not publish, change remote flags or commit credentials while testing.
+
+## Skills
+
+Each package's `skills/` folder ships in its npm package and teaches coding agents to use it, through [TanStack Intent](https://tanstack.com/intent). `pnpm check` validates the skills and type-checks their examples against the sources. A change to an API or behavior a skill describes updates that skill in the same commit. Record the outcome with `pnpm exec intent maintainer review --updated "<what changed>"`, or `--unchanged "<why>"` when no skill needed a change, so `pnpm exec intent maintainer check` passes.

@@ -290,6 +290,18 @@
       "evidence": [
         "Changed: _artifacts/domain_map.yaml, _artifacts/skill_spec.md, _artifacts/skill_tree.yaml, docs/adapters/posthog.md, docs/devtools.md, packages/adapters/http/skills/http-adapter/SKILL.md, packages/adapters/launchdarkly-web/skills/launchdarkly-adapter/SKILL.md, packages/adapters/posthog/skills/posthog-adapter/SKILL.md, packages/check/skills/check-provider-flags/SKILL.md, packages/core/skills/declare-flags/SKILL.md, packages/core/skills/migrate-to-prism/SKILL.md, packages/core/skills/prism-runtime/SKILL.md, packages/core/skills/prism-runtime/references/errors.md, packages/core/skills/prism-runtime/references/server-rendering.md, packages/core/skills/test-flags/SKILL.md, packages/core/skills/write-adapter/SKILL.md, packages/devtools/skills/flag-devtools/SKILL.md, packages/react/skills/react-flags/SKILL.md, packages/solid/skills/solid-flags/SKILL.md, packages/svelte/skills/svelte-flags/SKILL.md, packages/vue/skills/vue-flags/SKILL.md at 71dcef6d50aabbb2ca3cc5ec2aa941be51360475"
       ]
+    },
+    "source:CONTRIBUTING.md": {
+      "fingerprint": "349e6518d2b6ed7c4ed2da973d1a588e5dc05d12f7eca7fe8dc96c35e55f454e",
+      "snapshot": {
+        "CONTRIBUTING.md": "a717b8913b07881fb82b9677ec01eb8c236b92f134c87978cdb69558b8853167"
+      },
+      "head": "09fa202f62f84ce384323b3502a81f7f3c9a78d1",
+      "outcome": "no-change",
+      "reason": "Contributor guide and check script only; no skill teaches them",
+      "evidence": [
+        "Changed: CONTRIBUTING.md at 09fa202f62f84ce384323b3502a81f7f3c9a78d1"
+      ]
     }
   }
 }
