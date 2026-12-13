@@ -150,6 +150,7 @@ Registers the adapter conformance suite with Vitest. The entry also re-exports `
 | ----------------------------------- | ----------------------------------------------------------------- |
 | `PrismProvider`                     | A component with a required `flags` prop                          |
 | `useFlag`                           | `(key \| handle \| ref \| getter) => ComputedRef<T>`              |
+| `useFlags`                          | `() => ComputedRef<RegisteredValues>`                             |
 | `useFlagDetails`                    | `(key \| handle \| ref \| getter) => ComputedRef<FlagDetails<T>>` |
 | `usePrismStatus`                    | `(runtime?) => ComputedRef<PrismStatus>`                          |
 | `usePrism`                          | `() => ComputedRef<RegisteredPrism>`                              |
