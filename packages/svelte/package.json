@@ -19,7 +19,8 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "skills/svelte-flags"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -40,7 +41,8 @@
     "feature-flags",
     "typescript",
     "svelte",
-    "prism"
+    "prism",
+    "tanstack-intent"
   ],
   "peerDependencies": {
     "@priemskiyyy/prism": "^0.1.0",
