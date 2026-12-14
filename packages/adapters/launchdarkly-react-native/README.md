@@ -9,7 +9,7 @@ import {
 } from "@launchdarkly/react-native-client-sdk";
 import { launchdarkly } from "@priemskiyyy/prism-launchdarkly-react-native";
 
-const client = new ReactNativeLDClient(mobileKey, AutoEnvAttributes.Enabled);
+const client = new ReactNativeLDClient("mobile-key", AutoEnvAttributes.Enabled);
 const adapter = launchdarkly({
   client,
   context: (context: { userId: string }) => ({
