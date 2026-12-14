@@ -44,12 +44,17 @@ const STATUS_CODES = {
   429: "RATE_LIMITED",
 } as const;
 
-const statusCode = (status: number) =>
-  status === 401 || status === 403 || status === 429
-    ? STATUS_CODES[status]
-    : status >= 500
-      ? "NETWORK"
-      : "PROTOCOL";
+const statusCode = (status: number) => {
+  if (status === 401 || status === 403 || status === 429) {
+    return STATUS_CODES[status];
+  }
+
+  if (status >= 500) {
+    return "NETWORK";
+  }
+
+  return "PROTOCOL";
+};
 
 export const flags = new Prism({
   flags: definitions,
