@@ -247,11 +247,12 @@ skills:
     domain: providers
     package: packages/adapters/posthog
     path: skills/posthog-adapter/SKILL.md
-    description: "Use when connecting Prism to PostHog feature flags with
-      @priemskiyyy/prism-posthog: resources that read a flag's enabled state,
-      variant or JSON payload under a provider key, identifying in posthog-js
-      before switching the Prism context, CONTEXT_CONFLICT, sign-out with reset,
-      flag reloads and $feature_flag_called exposures."
+    description: "Use when reading PostHog feature flags with
+      @priemskiyyy/prism-posthog: mapping flags to a PostHog flag's enabled
+      state, variant or JSON payload, signing users in and out, switching
+      accounts, fixing CONTEXT_CONFLICT errors, reloading flags, and recording
+      experiment exposures. Not for moving an app off PostHog's own hooks
+      (migrate-to-prism) or reading flags in components (react-flags)."
     sources:
       - src/posthog.ts
       - priemskiyyy/prism:docs/adapters/posthog.md

@@ -1,10 +1,11 @@
 ---
 name: posthog-adapter
-description: "Use when connecting Prism to PostHog feature flags with
-  @priemskiyyy/prism-posthog: resources that read a flag's enabled state,
-  variant or JSON payload under a provider key, identifying in posthog-js
-  before switching the Prism context, CONTEXT_CONFLICT, sign-out with
-  reset, flag reloads and $feature_flag_called exposures."
+description: "Use when reading PostHog feature flags with
+  @priemskiyyy/prism-posthog: mapping flags to a PostHog flag's enabled
+  state, variant or JSON payload, signing users in and out, switching
+  accounts, fixing CONTEXT_CONFLICT errors, reloading flags, and recording
+  experiment exposures. Not for moving an app off PostHog's own hooks
+  (migrate-to-prism) or reading flags in components (react-flags)."
 metadata:
   purpose: "Teach how to read PostHog flags through Prism, with resources mapping provider keys to the enabled state, variant or payload of a PostHog flag, and posthog-js owning the identity that Prism checks."
   type: core
@@ -19,7 +20,14 @@ requires:
 
 # PostHog
 
-Read prism-runtime first. The application initializes `posthog-js` and owns identity: the adapter never calls `identify`, it checks that PostHog identifies the user the context names. Reads use `getFeatureFlagResult` with `send_event: false` and refresh whenever PostHog reloads flags.
+Read prism-runtime first. The application initializes `posthog-js` and owns identity. The adapter never calls `identify`; it checks that PostHog identifies the user the context names. Reads use `getFeatureFlagResult` with `send_event: false`, and refresh whenever PostHog reloads flags.
+
+## Rules
+
+- Give every declared flag a resource under its provider key (Setup).
+- Call `posthogJs.identify` before `flags.context` or `flags.start` (Identify in PostHog, then switch the context).
+- Call `reset()` before identifying a different signed-in user (Identify in PostHog, then switch the context).
+- Call `getFeatureFlag` only to record an exposure, where the variation is shown (Record `$feature_flag_called` where the flag is seen).
 
 ## Setup
 
@@ -60,7 +68,9 @@ export const flags = new Prism({
 | `userId`    | Maps your context to the `distinct_id` it belongs to           |
 | `resources` | For each provider key, the PostHog flag and which part to read |
 
-`resources` is keyed by the provider key: the declaration's `key` when it has one (`"new-composer"`), its property name otherwise (`layout`). One PostHog flag can feed several Prism flags, like the variant and the payload of `inbox-layout` above.
+- `resources` is keyed by the provider key: the declaration's `key` when it has one (`"new-composer"`), its property name otherwise (`layout`).
+- One PostHog flag can feed several Prism flags, like the variant and the payload of `inbox-layout` above.
+- Start the runtime after identifying: identify, or read the anonymous id, first, then call `flags.start({ context })`.
 
 | `select`  | Value                               |
 | --------- | ----------------------------------- |
@@ -68,11 +78,14 @@ export const flags = new Prism({
 | `variant` | The multivariate flag's variant key |
 | `payload` | The flag's JSON payload             |
 
-Every selection reports PostHog's variant as the flag's `variant`. A flag PostHog does not return, or a selection without a value (a payload on a variant without one), reads `missing`.
+- Every selection reports PostHog's variant as the flag's `variant`.
+- A flag PostHog does not return reads `missing`. So does a selection without a value, such as a payload on a variant that has none.
 
 ## Core Patterns
 
 ### Identify in PostHog, then switch the context
+
+Use this on sign-in, sign-out and account switches.
 
 ```ts
 import posthogJs from "posthog-js";
@@ -92,11 +105,39 @@ export const signOut = async () => {
 };
 ```
 
-A read whose context maps to a different `distinct_id` than PostHog reports fails with `CONTEXT_CONFLICT`. The check compares identities, not the flags PostHog has cached: between `identify` and PostHog's reload, reads return the cached flags, and the reload then refreshes the runtime. To switch from one signed-in user to another, `reset()` before `identify`, so the cache is empty and flags read their fallbacks until the new user's flags arrive. After `reset`, the anonymous context uses the new anonymous `distinct_id`. Start the runtime the same way: identify (or read the anonymous id) first, then `flags.start({ context })`.
+- A read whose context maps to a different `distinct_id` than PostHog reports fails with `CONTEXT_CONFLICT`.
+- The check compares identities, not the flags PostHog has cached. Between `identify` and PostHog's reload, reads return the cached flags, and the reload then refreshes the runtime.
+- To switch from one signed-in user to another, call `reset()` before `identify`. The cache is then empty, and flags read their fallbacks until the new user's flags arrive.
+- After `reset`, the anonymous context uses the new anonymous `distinct_id`, as `signOut` shows.
 
 ### Record `$feature_flag_called` where the flag is seen
 
-Reads send no events, so declared flags a user never sees stay out of experiment results. Call `posthogJs.getFeatureFlag("inbox-layout")` where the variation is rendered, once the flag reads `resolved`, from a subscription to the handle's `details` rather than an effect that watches hook values (react-flags, Record an exposure).
+Use this for experiments: reads send no events, so declared flags a user never sees stay out of experiment results.
+
+```ts
+import posthogJs from "posthog-js";
+import { flags } from "src/posthog";
+
+export const recordLayoutExposure = () => {
+  const { details } = flags.flag("layout");
+
+  const recordExposure = () => {
+    if (details.get().resolution !== "resolved") {
+      return;
+    }
+
+    posthogJs.getFeatureFlag("inbox-layout");
+  };
+
+  recordExposure();
+
+  return details.subscribe(recordExposure);
+};
+```
+
+- Call `posthogJs.getFeatureFlag("inbox-layout")` where the variation is rendered, once the flag reads `resolved`.
+- Use a subscription to the handle's `details`, never an effect that watches hook values. In React, see Record an exposure in react-flags.
+- The returned function unsubscribes.
 
 ## Common Mistakes
 
@@ -115,15 +156,41 @@ Correct:
 resources: { "new-composer": { flag: "new-composer", select: "enabled" } }
 ```
 
-The adapter looks resources up by the provider key, so the first version fails every read with `INVALID_CONFIGURATION` "Declare a PostHog resource for the flag". Either key the resource by `key`, or drop `key` from the declaration and let the resource map the name. Source: src/posthog.ts.
+The adapter looks resources up by the provider key, so the Wrong version fails every read with `INVALID_CONFIGURATION` "Declare a PostHog resource for the flag". Either key the resource by `key`, or drop `key` from the declaration and let the resource map the name. Source: src/posthog.ts.
 
 ### HIGH: Switching the context before identifying
 
-`await flags.context({ userId: user.id })` followed by `posthogJs.identify(user.id)` makes the first read fail with `CONTEXT_CONFLICT` and the status show `error` until PostHog's reload refreshes it. Identify first. Source: docs/adapters/posthog.md#one-identity-at-a-time.
+Wrong:
+
+```ts no-check
+await flags.context({ userId: user.id, plan: user.plan });
+posthogJs.identify(user.id);
+```
+
+Correct:
+
+```ts no-check
+posthogJs.identify(user.id);
+await flags.context({ userId: user.id, plan: user.plan });
+```
+
+The Wrong order makes the first read fail with `CONTEXT_CONFLICT`. The status shows `error` until PostHog's reload refreshes it. Identify first. Source: docs/adapters/posthog.md#one-identity-at-a-time.
 
 ### HIGH: Reading with `isFeatureEnabled` or `useFeatureFlagEnabled`
 
-Direct reads bypass schemas, fallbacks and the identity check, and send `$feature_flag_called` events from wherever they run (PostHog deduplicates repeats of the same response). Read with the binding; call `getFeatureFlag` only to record an exposure. Source: docs/adapters/posthog.md#how-it-works.
+Wrong:
+
+```tsx no-check
+const modern = useFeatureFlagEnabled("new-composer");
+```
+
+Correct:
+
+```tsx no-check
+const modern = useFlag("composer");
+```
+
+Direct reads bypass schemas, fallbacks and the identity check. They also send `$feature_flag_called` events from wherever they run, though PostHog deduplicates repeats of the same response. Read with the binding, and call `getFeatureFlag` only to record an exposure. Source: docs/adapters/posthog.md#how-it-works.
 
 ### MEDIUM: Selecting `enabled` for a multivariate flag
 
@@ -135,6 +202,6 @@ PostHog's reload already refreshes the runtime through `onFeatureFlags`, so a `f
 
 ## Completion
 
-- Every declared flag has a resource under its provider key, and reads `resolved` after `start`.
-- The status never shows `CONTEXT_CONFLICT` through sign-in, sign-out and account switches.
-- No direct PostHog flag reads remain outside exposure calls.
+- Every declared flag reads `resolved` after `start`. A read that fails with `INVALID_CONFIGURATION` names the flag that has no resource under its provider key; add one.
+- Sign in, sign out and switch accounts in the running app: the status never shows `CONTEXT_CONFLICT`. If it does, move `posthogJs.identify` or `reset` before the `flags.context` call.
+- Search for `isFeatureEnabled`, `getFeatureFlag` and `useFeatureFlag`: they appear only in exposure calls. Replace other reads with the binding.
