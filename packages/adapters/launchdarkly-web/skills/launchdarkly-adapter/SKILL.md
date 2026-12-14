@@ -99,7 +99,7 @@ The server computes the hash from the same LaunchDarkly context; the adapter pas
 
 ### Record exposures where the flag is seen
 
-`allFlags()` sends no evaluation events, so reads never count a user as exposed, and declared flags a user never sees stay out of experiment results. Call `client.variation(key, fallback)` where the variation is rendered, once the flag reads `resolved`.
+`allFlags()` sends no evaluation events, so reads never count a user as exposed, and declared flags a user never sees stay out of experiment results. Call `client.variation(key, fallback)` where the variation is rendered, once the flag reads `resolved`, from a subscription to the handle's `details` rather than an effect that watches hook values (react-flags, Record an exposure).
 
 ### Close in order
 
