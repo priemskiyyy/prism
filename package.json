@@ -22,7 +22,7 @@
     "test:examples": "pnpm build && playwright test -c examples/playwright.config.ts",
     "bench": "vitest bench --run --config benchmarks/vitest.config.ts",
     "build:examples": "pnpm --filter example-react --filter example-vue --filter example-solid --filter example-svelte build",
-    "check": "pnpm build && pnpm lint:typescript && pnpm lint:eslint && pnpm test:lint && pnpm lint:prettier && pnpm lint:skills && pnpm verify:snippets && pnpm test:unit && pnpm test:package && pnpm build:examples",
+    "check": "pnpm build && pnpm lint:typescript && pnpm lint:eslint && pnpm test:lint && pnpm lint:prettier && pnpm lint:skills && pnpm verify:snippets && pnpm test:unit && pnpm test:package && pnpm verify:release && pnpm build:examples",
     "check:release": "pnpm check && pnpm lint:docs && pnpm build:docs && pnpm verify:docs && pnpm --filter example-expo build && pnpm --filter example-expo build:native",
     "dev": "pnpm --filter example-react dev",
     "dev:server": "pnpm --filter example-server dev",
@@ -31,6 +31,7 @@
     "build:docs": "vitepress build docs && node scripts/build-demo.mjs",
     "verify:docs": "node scripts/verify-docs.mjs",
     "verify:snippets": "node scripts/verify-snippets.mjs",
+    "verify:release": "node scripts/verify-release.mjs",
     "lint:docs": "vue-tsc --noEmit -p docs/tsconfig.json"
   },
   "devDependencies": {
