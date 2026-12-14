@@ -6,7 +6,11 @@ Unleash toggles, variants and payloads as Prism flags through the proxy client.
 import { UnleashClient } from "unleash-proxy-client";
 import { unleash } from "@priemskiyyy/prism-unleash";
 
-const client = new UnleashClient({ url, clientKey, appName: "web" });
+const client = new UnleashClient({
+  url: "https://unleash.example.com/api/frontend",
+  clientKey: "frontend-token",
+  appName: "web",
+});
 await client.start();
 const adapter = unleash({
   client,
