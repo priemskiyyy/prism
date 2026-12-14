@@ -20,12 +20,13 @@ OFREP backends work through this adapter with the official provider, which also 
 
 ```ts
 import { OFREPProvider } from "@openfeature/ofrep-provider";
+import { OpenFeature } from "@openfeature/server-sdk";
 
 await OpenFeature.setProviderAndWait(
   "flags",
   new OFREPProvider({
     baseUrl: "https://flags.example.com",
-    headers: [["authorization", `Bearer ${token}`]],
+    headers: [["authorization", `Bearer ${process.env.FLAGS_TOKEN}`]],
   }),
 );
 ```
