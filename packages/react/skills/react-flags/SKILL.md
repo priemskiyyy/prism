@@ -146,7 +146,9 @@ import { usePrism } from "@priemskiyyy/prism-react";
 
 type Session = { userId: string; workspaceId: string };
 
-export const WorkspaceSwitcher = ({ session }: { session: Session }) => {
+type WorkspaceSwitcherProps = { session: Session };
+
+export const WorkspaceSwitcher = ({ session }: WorkspaceSwitcherProps) => {
   const flags = usePrism();
 
   const switchTo = (workspaceId: string) => {
@@ -192,7 +194,9 @@ export const FlagsRetry = () => {
 import { useFlagDetails } from "@priemskiyyy/prism-react";
 import type { RegisteredKey } from "@priemskiyyy/prism-react";
 
-export const FlagBadge = ({ flagKey }: { flagKey: RegisteredKey }) => {
+type FlagBadgeProps = { flagKey: RegisteredKey };
+
+export const FlagBadge = ({ flagKey }: FlagBadgeProps) => {
   const resolution = useFlagDetails(flagKey, (details) => details.resolution);
 
   return <span title={resolution}>{flagKey}</span>;
@@ -220,57 +224,65 @@ Handles carry their own types and need no provider, which suits a second runtime
 
 ```tsx
 import { useEffect } from "react";
-import { useFlag, useFlagDetails } from "@priemskiyyy/prism-react";
+import { usePrism } from "@priemskiyyy/prism-react";
+import { track } from "src/analytics";
 
-export const LayoutExposure = ({
-  track,
-}: {
-  track: (layout: string, variant: string | undefined) => void;
-}) => {
-  const layout = useFlag("layout");
-  const resolution = useFlagDetails("layout", (details) => details.resolution);
-  const variant = useFlagDetails("layout", (details) => details.variant);
+export const LayoutExposure = () => {
+  const details = usePrism().flag("layout").details;
 
   useEffect(() => {
-    if (resolution === "resolved") {
-      track(layout, variant);
-    }
-  }, [resolution, layout, variant, track]);
+    const recordExposure = () => {
+      const { value, resolution, variant } = details.get();
+
+      if (resolution !== "resolved") {
+        return;
+      }
+
+      track("Layout Exposed", { layout: value, variant });
+    };
+
+    recordExposure();
+
+    return details.subscribe(recordExposure);
+  }, [details]);
 
   return null;
 };
 ```
 
-Reads through LaunchDarkly, PostHog, Statsig and Unleash record no exposure, so a flag declared but never rendered stays out of experiment results. Track the value as well as `variant`: LaunchDarkly reports no variant, and a value that changes while resolved is a new exposure. Branch rendering on the typed value, not on `variant`.
+Reads through LaunchDarkly, PostHog, Statsig and Unleash record no exposure, so a flag declared but never rendered stays out of experiment results. Subscribe to the handle's `details` instead of watching hook values in an effect: the listener runs once per change, without waiting for a render. `subscribe` does not replay, so record the current details first. Track the value as well as `variant`: LaunchDarkly reports no variant, and a value that changes while resolved is a new exposure. Import the tracker rather than taking it as a prop, so the effect runs again only when the runtime changes; with a tracker from props or context, React 19.2 projects wrap `recordExposure` in `useEffectEvent`. Branch rendering on the typed value, not on `variant`.
 
 ### Swap the runtime without remounting
 
 ```tsx
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import type { ReactNode } from "react";
 import { PrismProvider } from "@priemskiyyy/prism-react";
 import type { RegisteredPrism } from "@priemskiyyy/prism-react";
 
 type Environment = "production" | "staging";
 
-export const FlagsRoot = ({
-  createRuntime,
-  children,
-}: {
+type FlagsRootProps = {
+  initialRuntime: RegisteredPrism;
   createRuntime: (environment: Environment) => RegisteredPrism;
   children: ReactNode;
-}) => {
-  const [runtime, setRuntime] = useState(() => createRuntime("production"));
+};
 
-  useEffect(() => {
-    runtime
-      .start({ context: { userId: "user-1", workspaceId: "acme" } })
-      .catch(reportError);
-  }, [runtime]);
+export const FlagsRoot = ({
+  initialRuntime,
+  createRuntime,
+  children,
+}: FlagsRootProps) => {
+  const [runtime, setRuntime] = useState(initialRuntime);
 
   const switchToStaging = () => {
+    const staging = createRuntime("staging");
+
+    staging
+      .start({ context: { userId: "user-1", workspaceId: "acme" } })
+      .catch(reportError);
     runtime.dispose().catch(reportError);
-    setRuntime(createRuntime("staging"));
+    setRuntime(staging);
   };
 
   return (
@@ -284,7 +296,7 @@ export const FlagsRoot = ({
 };
 ```
 
-Giving the provider another runtime moves every hook to it. Dispose the old runtime where you replace it, not in an effect cleanup: Strict Mode runs the cleanup and the effect again, and `start` on a disposed runtime rejects with `DISPOSED`. A second `start` with the same context only joins the first read, so the effect is safe to run twice. Give both runtimes the same definitions so the registered types stay true.
+Giving the provider another runtime moves every hook to it. Start the new runtime and dispose the old one in the handler that replaces it, not in an effect: Strict Mode runs effects and their cleanups twice, and `start` on a disposed runtime rejects with `DISPOSED`. The first runtime starts at the entry, as in Setup, and comes in as `initialRuntime`. Give both runtimes the same definitions so the registered types stay true.
 
 ### React Native
 
@@ -346,11 +358,15 @@ Without it `useFlag` accepts any string and returns `JsonValue`, which tempts ca
 
 ### HIGH: Starting or disposing in a shared component
 
-`useEffect(() => { flags.start(...); return () => flags.dispose(); }, [])` in `App` disposes the module runtime when `App` unmounts, and Strict Mode's effect replay then calls `start` on the disposed runtime, which rejects with `DISPOSED`. Start a module-level runtime at the entry, where the first context is known; a component that swaps runtimes disposes the old one where it replaces it (Swap the runtime). Source: docs/react.md.
+`useEffect(() => { flags.start(...); return () => flags.dispose(); }, [])` in `App` disposes the module runtime when `App` unmounts, and Strict Mode's effect replay then calls `start` on the disposed runtime, which rejects with `DISPOSED`. Start a module-level runtime at the entry, where the first context is known; a component that swaps runtimes starts the new one and disposes the old one in the handler that replaces it (Swap the runtime). Source: docs/react.md.
 
 ### HIGH: Spreading the `useFlags` object
 
 `{...useFlags()}`, `Object.values(useFlags())` or `JSON.stringify(useFlags())` read every flag, so the component re-renders on any change. Destructure the flags you use. Source: docs/react.md#useflags.
+
+### HIGH: Reacting to a value with an effect
+
+`const state = usePrismStatus((status) => status.state)` followed by `useEffect(() => { if (state === "error") retry(); }, [state])` acts a render late, fires on mount, runs once per mounted copy and stops when the component unmounts. Subscribe instead: app-wide reactions (retries, logging, analytics) call `flags.status.subscribe` or `handle.subscribe` once at the entry; a component reaction subscribes to the handle in one effect, as in Record an exposure. Hooks are for rendering. Source: docs/runtime.md#handles.
 
 ### MEDIUM: Selectors that build a new object
 
@@ -363,5 +379,5 @@ They throw `PrismError` `INVALID_CONFIGURATION` "Reading flags by key needs a Pr
 ## Completion
 
 - Hovering `useFlag("…")` shows the declared keys and the schema type; an undeclared key is a compile error.
-- No component calls `flags.flag(...).get()` during render, mirrors a flag into `useState`, or starts or disposes the module runtime.
+- No component calls `flags.flag(...).get()` during render, mirrors a flag into `useState`, reacts to a hook value in an effect, or starts or disposes the module runtime.
 - Switching the context in the running app re-renders each flag-reading component at most twice (reset, then values).
