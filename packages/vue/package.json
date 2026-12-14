@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/prism-vue",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Vue bindings for typed Prism flag values, details, and status.",
   "type": "module",
   "license": "MIT",
@@ -44,7 +44,7 @@
     "tanstack-intent"
   ],
   "peerDependencies": {
-    "@priemskiyyy/prism": "^0.1.0",
+    "@priemskiyyy/prism": "^0.1.1",
     "vue": ">=3.5.0 <4"
   },
   "devDependencies": {

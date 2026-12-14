@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/prism-solid",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Solid bindings for typed Prism flag values, details, and status.",
   "type": "module",
   "license": "MIT",
@@ -44,7 +44,7 @@
     "tanstack-intent"
   ],
   "peerDependencies": {
-    "@priemskiyyy/prism": "^0.1.0",
+    "@priemskiyyy/prism": "^0.1.1",
     "solid-js": ">=1.8.0 <2"
   },
   "devDependencies": {

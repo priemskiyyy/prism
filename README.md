@@ -10,10 +10,9 @@ The initial npm preview uses the `next` dist-tag:
 pnpm add @priemskiyyy/prism@next @priemskiyyy/prism-react@next @priemskiyyy/prism-http@next zod
 ```
 
-The preview includes the core, React, Vue, Solid and Svelte bindings, and the
-HTTP and memory adapters. The other adapters and devtools are available as
-source while release verification continues. The API may change during the
-preview.
+The preview includes the core, the React, Vue, Solid and Svelte bindings, every
+adapter, the Simulcast integration, `prism-check` and the devtools. The API may
+change during the preview.
 
 ```ts
 import { Prism, flag } from "@priemskiyyy/prism";

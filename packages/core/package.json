@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/prism",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Typed reactive feature flags with deterministic lifecycle and adapter boundaries.",
   "type": "module",
   "license": "MIT",

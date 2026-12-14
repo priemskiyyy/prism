@@ -310,15 +310,15 @@
       ]
     },
     "source:README.md": {
-      "fingerprint": "e4a021e455b1cd0b20461e2ea4b1527ed17a78ecfa5e8bb726c57e6b115289e7",
+      "fingerprint": "bc830ae1d536578af9013c4bcb6d03ddc88d8acf23afba3c21c749a256c95cbe",
       "snapshot": {
-        "README.md": "ec37023c0b9debaf71c848a48be45eedaba6a5b04833e5b7e09f19c827be5f91"
+        "README.md": "5def795fd9c94205f7f857004146c9e95306bfbe8e87762d8f670fe5f75f1d7a"
       },
-      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "head": "d238d5956cd4c88aed4737495aa1205e60c095bb",
       "outcome": "no-change",
-      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
+      "reason": "Release preparation: versions and changelog only",
       "evidence": [
-        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
+        "Changed: README.md at d238d5956cd4c88aed4737495aa1205e60c095bb"
       ]
     },
     "source:docs/adapters/configcat.md": {
@@ -679,6 +679,18 @@
       "reason": "Snippet verifier tooling; it compiles the examples and changes no guidance",
       "evidence": [
         "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
+      ]
+    },
+    "source:CHANGELOG.md": {
+      "fingerprint": "8013677ff2470a9006d88cb75235491928e0911117534e2da7f56cf6a937d913",
+      "snapshot": {
+        "CHANGELOG.md": "f5ddd54a6f9d4b8e7e7a0f9006c0a46e23a0b68347c0935d97408dea20e3b2f6"
+      },
+      "head": "d238d5956cd4c88aed4737495aa1205e60c095bb",
+      "outcome": "no-change",
+      "reason": "Release preparation: versions and changelog only",
+      "evidence": [
+        "Changed: CHANGELOG.md at d238d5956cd4c88aed4737495aa1205e60c095bb"
       ]
     }
   }

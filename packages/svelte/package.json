@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/prism-svelte",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Typed Svelte stores for Prism flag values, details, and runtime status.",
   "type": "module",
   "license": "MIT",
@@ -45,7 +45,7 @@
     "tanstack-intent"
   ],
   "peerDependencies": {
-    "@priemskiyyy/prism": "^0.1.0",
+    "@priemskiyyy/prism": "^0.1.1",
     "svelte": ">=5.0.0 <6"
   },
   "devDependencies": {

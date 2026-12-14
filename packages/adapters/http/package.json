@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/prism-http",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Validated HTTP evaluation adapter for Prism feature flags.",
   "type": "module",
   "license": "MIT",
