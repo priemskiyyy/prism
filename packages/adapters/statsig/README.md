@@ -3,7 +3,10 @@
 Statsig gates and config, experiment and layer parameters as Prism flags.
 
 ```ts
+import { StatsigClient } from "@statsig/js-client";
 import { statsig } from "@priemskiyyy/prism-statsig";
+
+const client = new StatsigClient("client-key", { userID: "anonymous" });
 
 const adapter = statsig({
   client,
