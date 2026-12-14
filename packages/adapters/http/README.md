@@ -15,7 +15,7 @@ import { http } from "@priemskiyyy/prism-http";
 
 const adapter = http<{ targetingKey: string }>({
   request: async ({ context, keys, signal }) => {
-    const snapshot = await api.evaluateFlags({ context, keys }, { signal });
+    const snapshot = await api.fetchFlags({ context, keys }, { signal });
     return Object.fromEntries(
       snapshot.flags.map((flag) => [flag.key, { value: flag.value }]),
     );
