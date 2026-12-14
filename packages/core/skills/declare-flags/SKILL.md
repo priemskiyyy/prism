@@ -266,7 +266,9 @@ The fallback goes through the schema like a provider value, so the schema's outp
 
 Wrong:
 
-```ts no-check
+<!-- snippet: check -->
+
+```ts no-check expect-error=TS2345
 import { flag } from "@priemskiyyy/prism";
 import { z } from "zod";
 

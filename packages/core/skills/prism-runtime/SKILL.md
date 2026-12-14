@@ -58,13 +58,15 @@ const EvaluationsResponse = z.record(
   ]),
 );
 
+export const definitions = {
+  composer: flag(z.boolean(), { fallback: false, key: "new-composer" }),
+  uploads: flag(z.object({ maxFiles: z.number().int().min(1) }), {
+    fallback: { maxFiles: 1 },
+  }),
+};
+
 export const flags = new Prism({
-  flags: {
-    composer: flag(z.boolean(), { fallback: false, key: "new-composer" }),
-    uploads: flag(z.object({ maxFiles: z.number().int().min(1) }), {
-      fallback: { maxFiles: 1 },
-    }),
-  },
+  flags: definitions,
   adapter: http<AppContext>({
     request: async ({ context, keys, signal }) => {
       const response = await fetch("/api/flags", {

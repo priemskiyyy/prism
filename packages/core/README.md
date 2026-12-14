@@ -21,7 +21,9 @@ const flags = new Prism({
     uploadLimit: flag(z.number(), { fallback: 5 }),
   },
 });
-await flags.start({ context: { targetingKey: "user-1" } });
+await flags.start({
+  context: { userId: "user-1", workspaceId: "acme", plan: "free" },
+});
 flags.flag("composer").get();
 ```
 
