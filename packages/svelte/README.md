@@ -51,6 +51,8 @@ Keys autocomplete and keep their schema's type. `flagDetailsStore("composer")` a
 Handles work without context or a registration:
 
 ```ts
+import { flagStore, prismStatusStore } from "@priemskiyyy/prism-svelte";
+
 const enabled = flagStore(flags.flag("composer"));
 const status = prismStatusStore(flags);
 ```
