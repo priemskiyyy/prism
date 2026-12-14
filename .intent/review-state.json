@@ -3,298 +3,298 @@
   "baseline": "71dcef6d50aabbb2ca3cc5ec2aa941be51360475",
   "items": {
     "skill:packages/adapters/http/skills/http-adapter/SKILL.md": {
-      "fingerprint": "67b27b6695b1c24d97d6382bcb233b9d04e1dd9d341fd741753ef983699fabb3",
+      "fingerprint": "0574531a97213bb7e746168352b387ad60a6b4cc779c4e95be61a7b605d42393",
       "snapshot": {
-        "docs/adapters/http.md": "8c419a173fdb2c964ddf87016f33a1615aa58b672c3b589ae98af565fd3fcc39",
-        "packages/adapters/http/skills/http-adapter/SKILL.md": "c59ba01b92df39bc8520caa9610ba9c94a33c0cf6c3f2dd9163dd78db58f3ff0",
+        "docs/adapters/http.md": "b977b8636a44fbd6919f1e1c8832a8721e4b7b285fd39499df89c1c4959d433c",
+        "packages/adapters/http/skills/http-adapter/SKILL.md": "1ec98c14139c96f1f46d24564f6fcdabba2c61453037f5cb92395e4a0b522768",
         "packages/adapters/http/src/http.ts": "4918bff4b69082197a96ca872fbf85e70d15a4dbb90736cd7d5557dc16ae1d4c"
       },
-      "head": "3a90f3f40d91bfeab90f0a97f7dabea611a99b4e",
-      "outcome": "updated",
-      "reason": "Restructured for agent readers: task-language description with a Not for clause, a Rules list, action headings with one when sentence, fenced Wrong and Correct blocks for every CRITICAL and HIGH mistake, and checkable Completion items with a failure action.",
+      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "outcome": "no-change",
+      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
       "evidence": [
-        "Fact diff against HEAD shows every old fact kept; strict fence checker 128 fences 0 diagnostics; vue-tsc and svelte-check on the extracted components pass; intent validate passes."
+        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
       ]
     },
     "skill:packages/adapters/launchdarkly-web/skills/launchdarkly-adapter/SKILL.md": {
-      "fingerprint": "cf4db200aa9d0b793c989d73bfa4b22d0cd1bb0455d93750dc9986ecaf227309",
+      "fingerprint": "8d85862d7316f1fcfa5b843152454f6f969cc7509ed6c57ff8eb08bf7d52a20d",
       "snapshot": {
-        "docs/adapters/launchdarkly.md": "c1f1b065cf6d63b282b6b938a4c8f2eb8654cffa7dc48d64d849e818d8a2b1d9",
-        "packages/adapters/launchdarkly-web/skills/launchdarkly-adapter/SKILL.md": "b73439c2f7be958a19706f9905c0572677fcf2d1f48108f1dde35baba390baf8",
+        "docs/adapters/launchdarkly.md": "b364c47e8ef81155be28b517fbf34e8f1c95877db3f5ec2e4bc7d5e55a32772d",
+        "packages/adapters/launchdarkly-web/skills/launchdarkly-adapter/SKILL.md": "f5c6d7811f44d34e30e45eba422f416a30f600f6a86c24408d5bb5a23c807615",
         "packages/adapters/launchdarkly-web/src/launchdarkly.ts": "18989f6b49a5da3cf5e8abef05aaf8999a8d1fd0307f05e98c946f96bcb50481"
       },
-      "head": "3a90f3f40d91bfeab90f0a97f7dabea611a99b4e",
-      "outcome": "updated",
-      "reason": "Restructured for agent readers: task-language description with a Not for clause, a Rules list, action headings with one when sentence, fenced Wrong and Correct blocks for every CRITICAL and HIGH mistake, and checkable Completion items with a failure action.",
+      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "outcome": "no-change",
+      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
       "evidence": [
-        "Fact diff against HEAD shows every old fact kept; strict fence checker 128 fences 0 diagnostics; vue-tsc and svelte-check on the extracted components pass; intent validate passes."
+        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
       ]
     },
     "skill:packages/adapters/posthog/skills/posthog-adapter/SKILL.md": {
-      "fingerprint": "cf3bf704112d9cdbee5ef610f2fea71eec896b11962c4b901084e5d7b51acfe6",
+      "fingerprint": "502b2cf079f4d0eb1ab8930e8fb8c75af21da302612c69166a1f918166707189",
       "snapshot": {
-        "docs/adapters/posthog.md": "65bd813cc6fb64ec966c66a75f8b44c449ef82ef65b42769701fd5287c44f83d",
-        "packages/adapters/posthog/skills/posthog-adapter/SKILL.md": "00f4a2430560339d22ebc682a0c323f2ecdfa1fd2a670914471dfb9cfce37afc",
+        "docs/adapters/posthog.md": "816e4e48ff5c0fff82625e7b0e55a0b7865a34ab97b900c4b6cd42eb00127790",
+        "packages/adapters/posthog/skills/posthog-adapter/SKILL.md": "25ac81d3bf7832e662fa51b6b225550eb1904f85fc3d484fbced2e4783609124",
         "packages/adapters/posthog/src/posthog.ts": "d0910f6d1cd571c3614098d8e6fddaf0038cb09fc41471ea9e35210e283366d7"
       },
-      "head": "3a90f3f40d91bfeab90f0a97f7dabea611a99b4e",
-      "outcome": "updated",
-      "reason": "Restructured for agent readers: task-language description with a Not for clause, a Rules list, action headings with one when sentence, fenced Wrong and Correct blocks for every CRITICAL and HIGH mistake, and checkable Completion items with a failure action.",
+      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "outcome": "no-change",
+      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
       "evidence": [
-        "Fact diff against HEAD shows every old fact kept; strict fence checker 128 fences 0 diagnostics; vue-tsc and svelte-check on the extracted components pass; intent validate passes."
+        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
       ]
     },
     "skill:packages/check/skills/check-provider-flags/SKILL.md": {
-      "fingerprint": "a09ddcba7664cf09424ab38c4f366c73eb02dd2536761e39ba74ab339ef74f84",
+      "fingerprint": "8c4515822c6fc4d7886575e0fa63320fe3b730a64a5ec70ee9c51c2254422daa",
       "snapshot": {
-        "docs/testing.md": "78f75aa06d757707ab2c4540f72c8c4bd5cfd3d1dc41b7ff97d7db5f40b23131",
-        "packages/check/skills/check-provider-flags/SKILL.md": "6150a7bc5eabd5ed87bb12c368d4908fe38a8e3ebee75789b1ded3f60f443e40",
+        "docs/testing.md": "21ff3b8f506741e9bd65e78ba493e94d63113c8228fa52a5e732452106190e32",
+        "packages/check/skills/check-provider-flags/SKILL.md": "ba22be19560c3952f086fa3e29d4470bf293058df8ab8d0685307988e3399bff",
         "packages/check/src/index.ts": "6d4f4a9c421faa8c3c85edc4601d755cfbe1b705a15bd5c9364636ac2c361617"
       },
-      "head": "3a90f3f40d91bfeab90f0a97f7dabea611a99b4e",
-      "outcome": "updated",
-      "reason": "Restructured for agent readers: task-language description with a Not for clause, a Rules list, action headings with one when sentence, fenced Wrong and Correct blocks for every CRITICAL and HIGH mistake, and checkable Completion items with a failure action.",
+      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "outcome": "no-change",
+      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
       "evidence": [
-        "Fact diff against HEAD shows every old fact kept; strict fence checker 128 fences 0 diagnostics; vue-tsc and svelte-check on the extracted components pass; intent validate passes."
+        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
       ]
     },
     "skill:packages/core/skills/declare-flags/SKILL.md": {
-      "fingerprint": "4ec0ffe9409cd4d10c95883388c4f411428dc331832bddab19033bfffbc056c6",
+      "fingerprint": "e4579b2d6524e9ba974e2e689cf9aeac0f7c17ac06d343f06d0d6f7da6617e67",
       "snapshot": {
-        "docs/flags.md": "4adde17fbdcbfeaa54caff4c8010e9a47cd2c050da6f80b8a1316ee4b7300b66",
-        "docs/schemas.md": "6efa0e41096c92cb352ea6b543b7fde6310d0d24d2cfbd29a5c77d4802711fa3",
-        "docs/typescript.md": "9654e5e0c1ff19faadfb0657f1eed1a549515a12aac826b519c17f592be7d9a2",
-        "packages/core/skills/declare-flags/SKILL.md": "3d919a2da591ce166ad141fc5b2d3d7f6dfaf29c30d2bf608ea2f4e066263448",
+        "docs/flags.md": "5299dcb1ea08ca32e5d26b1fb473c58aedae615733711008b9abf625853728fd",
+        "docs/schemas.md": "618aa6497b2f05749ece7c67b182f1ee70132c79132d601b5640f8bf4e4ffd21",
+        "docs/typescript.md": "864630e6c5825ed13a8bcd957fd73e558676d86d7e961eb5538befd7320ea799",
+        "packages/core/skills/declare-flags/SKILL.md": "cca682f2ccc0407f08ce231ef2a7d15e1c26fff4bcc59ef1a8c45ee332858282",
         "packages/core/src/flag.ts": "92623725e103fd36e435f9f91153f5c128eb038f21aea9faf8e7974bc582a330"
       },
-      "head": "3a90f3f40d91bfeab90f0a97f7dabea611a99b4e",
+      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
       "outcome": "updated",
-      "reason": "Restructured for agent readers: task-language description with a Not for clause, a Rules list, action headings with one when sentence, fenced Wrong and Correct blocks for every CRITICAL and HIGH mistake, and checkable Completion items with a failure action.",
+      "reason": "The Wrong block with a Date schema is now compiled by verify-snippets and must fail with TS2345",
       "evidence": [
-        "Fact diff against HEAD shows every old fact kept; strict fence checker 128 fences 0 diagnostics; vue-tsc and svelte-check on the extracted components pass; intent validate passes."
+        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
       ]
     },
     "skill:packages/core/skills/migrate-to-prism/SKILL.md": {
-      "fingerprint": "6474ecc90d3b9042e605e49be6d6e7be93ee2b3b4b9b0ac460ecb17d72d49e95",
+      "fingerprint": "d35b0e45d9181c8bbdf86a4d7e3a61d2207920869c75722d21ebf8c1f8e95de6",
       "snapshot": {
-        "docs/adapters.md": "6fcccc0fb4de3398376c4dcccaa01459119bd85ab991a9c634b5f0d882841815",
-        "docs/adapters/launchdarkly.md": "c1f1b065cf6d63b282b6b938a4c8f2eb8654cffa7dc48d64d849e818d8a2b1d9",
-        "docs/adapters/posthog.md": "65bd813cc6fb64ec966c66a75f8b44c449ef82ef65b42769701fd5287c44f83d",
-        "docs/react.md": "e56190ff0b9409407c069dcfc672303c36c9fa432cd97060768468441e07ceac",
-        "packages/core/skills/migrate-to-prism/SKILL.md": "2f0c8ba8448446c8d1d50f099220c75a5a4ef859bcfa1518cfe32cf7af5c5052"
+        "docs/adapters.md": "3ae7c0e60a9ed961bf945830bd12af9f5d6d523226f1bdac4c1a996cb5470d77",
+        "docs/adapters/launchdarkly.md": "b364c47e8ef81155be28b517fbf34e8f1c95877db3f5ec2e4bc7d5e55a32772d",
+        "docs/adapters/posthog.md": "816e4e48ff5c0fff82625e7b0e55a0b7865a34ab97b900c4b6cd42eb00127790",
+        "docs/react.md": "f4f81434fb8258797d550b3373f504726b5b6ec8d9edc804a0826adc2dee7725",
+        "packages/core/skills/migrate-to-prism/SKILL.md": "7a11a6a894dfecc0c35dc09434efb680bdc1e8a6c432c9343c2864ad0e270188"
       },
-      "head": "3a90f3f40d91bfeab90f0a97f7dabea611a99b4e",
-      "outcome": "updated",
-      "reason": "Restructured for agent readers: task-language description with a Not for clause, a Rules list, action headings with one when sentence, fenced Wrong and Correct blocks for every CRITICAL and HIGH mistake, and checkable Completion items with a failure action.",
+      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "outcome": "no-change",
+      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
       "evidence": [
-        "Fact diff against HEAD shows every old fact kept; strict fence checker 128 fences 0 diagnostics; vue-tsc and svelte-check on the extracted components pass; intent validate passes."
+        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
       ]
     },
     "skill:packages/core/skills/prism-runtime/SKILL.md": {
-      "fingerprint": "8611f8b1a10d5aaa0716467ba7779d0138660a10862361ba566ae72c68bf4508",
+      "fingerprint": "ff9d14104b65c33320ce4861dcf4f77ca92f3db847d00b73cbe89b47f03b0d09",
       "snapshot": {
-        "docs/context.md": "d433296e8dc7b652efe7ab978b6128b5b470b54ddf819a68b21eb6461f4403e3",
-        "docs/details.md": "420d5640f301c93af9f63448d60d1d12052d64569c0876ae74b91f7facc3bf41",
-        "docs/errors.md": "7ceab5bb8c1f710133cfc058cc206939f0eac7c4f5a51186ec59abe34b7ccaf5",
-        "docs/overrides.md": "1d60e9e9908613449aeeb35ae77ab0089c7d82f904b21a83554d159edcc2934a",
-        "docs/runtime.md": "410b191a185ce01e42b21f131dc0206679d606fee3732aa83a4217ddc9094aa1",
-        "docs/server-rendering.md": "f9359b9310ec18acf71bd7fcddc569463fc6d01c673bcb165369c033c090d709",
-        "docs/updates.md": "048e2f1e2ac9f4717873b0c767f9cd8c1e2883492d3464bf900bb821943b737e",
-        "packages/core/skills/prism-runtime/SKILL.md": "4824be867ae050ac60aac84c92ef1ee9ed554429c288b327fbf92ef93c36c749",
-        "packages/core/skills/prism-runtime/references/errors.md": "0521299eabb24215a63de220c71b45598918762722d776ab31d2fc26032e7ac9",
+        "docs/context.md": "ab5e8f9527794d34591e56f7fc260f70fd41d42a79ea3a953ce1023b1882e519",
+        "docs/details.md": "e428bc694d8c396e8b654ef33ac106a0b825d595aef1ae653bfd070e65747556",
+        "docs/errors.md": "99a833bd00e0561c239f0c6c4a18c0f67573110fc85d654f1a19d055475852ca",
+        "docs/overrides.md": "1fb0917ee3c540b6e2766474155d5f58d231dcb15b414b333e4fc1faac45dcc8",
+        "docs/runtime.md": "211870cd82152ae0e93336ae86877667494b8a3fd4f7c34185e5bd2139800f73",
+        "docs/server-rendering.md": "cdfaeb2e9ee0d64364f41b8c50959998a91862ecf928193a90d63201233dfeb6",
+        "docs/updates.md": "e1bb196560222b1b9236020cacfc4a469cdb21eeb8192822a58e1c9db7f4421a",
+        "packages/core/skills/prism-runtime/SKILL.md": "f9fa0899872b5688fc58969803e893292bbb3e28e965757285793f9c365acc9d",
+        "packages/core/skills/prism-runtime/references/errors.md": "a570f7225f2e6498dbcce1d2adac79e0ffde3d6272dd0e5db4435e3fd7316db4",
         "packages/core/skills/prism-runtime/references/live-updates.md": "420b3ea9a750b51f340d4aed529208422d3217383d98355eaab176797d2b7b20",
         "packages/core/skills/prism-runtime/references/server-rendering.md": "b0fa5e1f2cff5a07580301341338a60c275166dc6f6985a01ea6faa1fd448637",
         "packages/core/src/Prism.ts": "3766094be11c0f715c99862ca8c6c694222170b338f473a236f6df7190bf973f"
       },
-      "head": "3a90f3f40d91bfeab90f0a97f7dabea611a99b4e",
+      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
       "outcome": "updated",
-      "reason": "Restructured for agent readers: task-language description with a Not for clause, a Rules list, action headings with one when sentence, fenced Wrong and Correct blocks for every CRITICAL and HIGH mistake, and checkable Completion items with a failure action.",
+      "reason": "Setup exports the definitions that later examples import from src/flags",
       "evidence": [
-        "Fact diff against HEAD shows every old fact kept; strict fence checker 128 fences 0 diagnostics; vue-tsc and svelte-check on the extracted components pass; intent validate passes."
+        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
       ]
     },
     "skill:packages/core/skills/test-flags/SKILL.md": {
-      "fingerprint": "6920e7cee4e90af770b3a9a524006d9046d0e984d93106236a1b31af6184ba1a",
+      "fingerprint": "bbc23f42a9fff73dcc5a1d221386bd8dd52acc29d710ebcdc1d4560d91671f31",
       "snapshot": {
-        "docs/adapters/memory.md": "ff845159a6b5e8193051359991325a328bff3461d87a92e74d044948d06a3e1f",
-        "docs/testing.md": "78f75aa06d757707ab2c4540f72c8c4bd5cfd3d1dc41b7ff97d7db5f40b23131",
+        "docs/adapters/memory.md": "a1f6bcb9c4005fe7c750bcf5ab8ae6475c71a52272d239347503e97d74772ed3",
+        "docs/testing.md": "21ff3b8f506741e9bd65e78ba493e94d63113c8228fa52a5e732452106190e32",
         "packages/adapters/memory/src/memory.ts": "51a882ef953307116949999da44efc62eb9143acef6a69a500daeca93fe59424",
-        "packages/core/skills/test-flags/SKILL.md": "5fa713e2355ebf024d0040732dc50c95eeee69c0ee08e857af288cd55c28423e",
+        "packages/core/skills/test-flags/SKILL.md": "53ce47cc2a630a5171dc366b5781196151dd40b0b8b644b8dcdcdc1ff9dd9a65",
         "packages/core/src/mock.ts": "5f51a7570384116c7b1a9a2e64dd2f11af5d63d65edf141fcadfbff10d8e7053"
       },
-      "head": "3a90f3f40d91bfeab90f0a97f7dabea611a99b4e",
-      "outcome": "updated",
-      "reason": "Restructured for agent readers: task-language description with a Not for clause, a Rules list, action headings with one when sentence, fenced Wrong and Correct blocks for every CRITICAL and HIGH mistake, and checkable Completion items with a failure action.",
+      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "outcome": "no-change",
+      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
       "evidence": [
-        "Fact diff against HEAD shows every old fact kept; strict fence checker 128 fences 0 diagnostics; vue-tsc and svelte-check on the extracted components pass; intent validate passes."
+        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
-      "fingerprint": "760b52b0bc8bbfa13929f8c1f835cdaea55ccccccf0153309cb467626a1390fc",
+      "fingerprint": "2a15464e2c19dd1dccdb2331968fcc1ea48623a507cf5c69425f2207b76e024a",
       "snapshot": {
         "docs/writing-an-adapter.md": "dc567871809d7772486f5e20a76d6eac5ef9d9fc8cb473b73f92a615de198858",
         "packages/adapters/launchdarkly-web/src/launchdarkly.ts": "18989f6b49a5da3cf5e8abef05aaf8999a8d1fd0307f05e98c946f96bcb50481",
-        "packages/core/skills/write-adapter/SKILL.md": "c655d58c499d3f078f5e8038b91dd78fd8f5d344b7620359ad013894d3459a2b",
+        "packages/core/skills/write-adapter/SKILL.md": "e1ae5dbff6f083a3fddb33dba44f5339dc942f9ab2ba17ee5432c1b983a0d711",
         "packages/core/src/createFlagAdapter.ts": "43d1cc05b5f327de75d06e259c366de71d76d152fd3871619281a4f23c0a2158",
         "packages/core/src/testing.ts": "30d5bb12a107dee63e97f510ab1c476eb79e27d58d7c1e18978e9b53e08387c3",
         "packages/core/src/types/FlagAdapter.ts": "52e085d610b20d44ba20c98d283b0e5ee7f6741986412c0a34b0fc6ddab7e65e"
       },
-      "head": "3a90f3f40d91bfeab90f0a97f7dabea611a99b4e",
+      "head": "2684fffc926a468bacfe27c646d3d82ad675545b",
       "outcome": "updated",
-      "reason": "Restructured for agent readers: task-language description with a Not for clause, a Rules list, action headings with one when sentence, fenced Wrong and Correct blocks for every CRITICAL and HIGH mistake, and checkable Completion items with a failure action.",
+      "reason": "Type-check every recommended example; name yes/no status checks; handle every status state in the retry example",
       "evidence": [
-        "Fact diff against HEAD shows every old fact kept; strict fence checker 128 fences 0 diagnostics; vue-tsc and svelte-check on the extracted components pass; intent validate passes."
+        "Changed: packages/core/skills/write-adapter/SKILL.md at 2684fffc926a468bacfe27c646d3d82ad675545b"
       ]
     },
     "skill:packages/devtools/skills/flag-devtools/SKILL.md": {
-      "fingerprint": "274ffbc6ff048eb01eca678a5056d45221dea6c91bc5efd0b48ca83d5741e3cf",
+      "fingerprint": "588a0c1057864c8ab205cb2c99daeee6ee94ab1aa7c0b66b9e13082b53f4ee74",
       "snapshot": {
-        "docs/devtools.md": "161dfe60cbaa4faba9836d04e85d6a3e82200f85b2335ad5b0ca8f6289df472d",
-        "packages/devtools/skills/flag-devtools/SKILL.md": "bdd34ea2c5f07ab0bd18c028d360ce3789663b6a8da471b80784a55da961aa8f",
+        "docs/devtools.md": "69325a8dde9b601bb5173f7714d5f092e12ba4fe21a8915be686618638daabe3",
+        "packages/devtools/skills/flag-devtools/SKILL.md": "b74f4187b69afcbcff427801809bc77b08b68141b5000a116521193ab602c7a9",
         "packages/devtools/src/index.ts": "93e97e04d4ecad14537801ba64c0c6f5aa17b8c7a6e30a51afd2be55b7e02519",
         "packages/devtools/src/react.tsx": "8df180522422f46456357ba0aec6c7fadce9dc2f25166e50527e24f3f72f1cd8"
       },
-      "head": "3a90f3f40d91bfeab90f0a97f7dabea611a99b4e",
-      "outcome": "updated",
-      "reason": "Restructured for agent readers: task-language description with a Not for clause, a Rules list, action headings with one when sentence, fenced Wrong and Correct blocks for every CRITICAL and HIGH mistake, and checkable Completion items with a failure action.",
+      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "outcome": "no-change",
+      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
       "evidence": [
-        "Fact diff against HEAD shows every old fact kept; strict fence checker 128 fences 0 diagnostics; vue-tsc and svelte-check on the extracted components pass; intent validate passes."
+        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
       ]
     },
     "skill:packages/react/skills/react-flags/SKILL.md": {
-      "fingerprint": "5aa605467648f22e700f8d2e44fbad9d3d9779cea34f4b1dcea5a82181cd10ff",
+      "fingerprint": "c7957d5c4ea29e1d49175e8e7b21e78f64f6f8e1117faac0840b7c23ed759f83",
       "snapshot": {
-        "docs/react-native.md": "bab96ca218dd0fc3fc8de45640f2440e89b7ac7543627684bc4454a9cb5d6da3",
-        "docs/react.md": "e56190ff0b9409407c069dcfc672303c36c9fa432cd97060768468441e07ceac",
-        "packages/react/skills/react-flags/SKILL.md": "7cd0a912a09d48ee2e3a8c3bceb05cc099dbcd70e1b425384cc0952088b2f8d5",
+        "docs/react-native.md": "df68ac7b91e0c79756a40ca34e1afb9fabe70542b837f9b86ca6b12825f0b308",
+        "docs/react.md": "f4f81434fb8258797d550b3373f504726b5b6ec8d9edc804a0826adc2dee7725",
+        "packages/react/skills/react-flags/SKILL.md": "91372a40e563654baa259d7391464ea34dfa391d8d20c9e3709d9aadd4e622ef",
         "packages/react/skills/react-flags/references/react-native.md": "83f1c8968bf08e61e3996e5683d6512f1aff113fe0fa2a1d6fa239397b591d72",
         "packages/react/skills/react-flags/references/swapping-runtimes.md": "487f7d4ad3a450baa3ea1efd86a8921c6bcc97024270c3e1616d89692ee6b36f",
         "packages/react/src/hooks/useFlag.ts": "b7d61c5eab0d7d94bbd5417b34879f3666bea9f65e8bb5506c2d89aa1bc4e54c",
         "packages/react/src/hooks/useFlags.ts": "6a8f14ad5c79fcda82b0b30847844a9534336b5df4d21996ec274346e0028e21",
         "packages/react/src/index.ts": "1785790b9f53c28184c0535dbf010ef28bfecbab0cc205c568d1495f17497f29"
       },
-      "head": "3a90f3f40d91bfeab90f0a97f7dabea611a99b4e",
-      "outcome": "updated",
-      "reason": "Restructured for agent readers: task-language description with a Not for clause, a Rules list, action headings with one when sentence, fenced Wrong and Correct blocks for every CRITICAL and HIGH mistake, and checkable Completion items with a failure action.",
+      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "outcome": "no-change",
+      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
       "evidence": [
-        "Fact diff against HEAD shows every old fact kept; strict fence checker 128 fences 0 diagnostics; vue-tsc and svelte-check on the extracted components pass; intent validate passes."
+        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
       ]
     },
     "skill:packages/solid/skills/solid-flags/SKILL.md": {
-      "fingerprint": "c7c16289be81de342549f9c571e6727482bfc34284744273c8df0aa8389ef50a",
+      "fingerprint": "3102d168d4d2717717c0ae5a51414892a707fa530cbf0526b081eb58ca72b113",
       "snapshot": {
-        "docs/solid.md": "51ce62f440a51d0bd36cbbb1bbb4b72904ec38cca5c8308619ed57b3fa5bd710",
-        "packages/solid/skills/solid-flags/SKILL.md": "f865cf77b6b295dbc5b46fb093796b5a139b6d5b380c3141bf8508871be56b38",
+        "docs/solid.md": "c4ff983402b04cd83a5fd8b721082a7b6887b2c046f5bd5da4c3deda6f0bbd8d",
+        "packages/solid/skills/solid-flags/SKILL.md": "790b2f22f573e72df8b0412746af6a093307e92ce830740a4ec61f81a5ba89a6",
         "packages/solid/src/index.ts": "b22f9d390f326564cafee84415a4e08cb63032bc71855d64ee0a159497806387"
       },
-      "head": "3a90f3f40d91bfeab90f0a97f7dabea611a99b4e",
-      "outcome": "updated",
-      "reason": "Restructured for agent readers: task-language description with a Not for clause, a Rules list, action headings with one when sentence, fenced Wrong and Correct blocks for every CRITICAL and HIGH mistake, and checkable Completion items with a failure action.",
+      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "outcome": "no-change",
+      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
       "evidence": [
-        "Fact diff against HEAD shows every old fact kept; strict fence checker 128 fences 0 diagnostics; vue-tsc and svelte-check on the extracted components pass; intent validate passes."
+        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
       ]
     },
     "skill:packages/svelte/skills/svelte-flags/SKILL.md": {
-      "fingerprint": "4f00a0bc563fb9a748d213c275aa0dd548bd15da21d4a56b8c227368b195d8ec",
+      "fingerprint": "5590b17f2146bb5866f4f55bafc6f924afa923f749012d1c343ced6ebf8bb143",
       "snapshot": {
-        "docs/svelte.md": "889808c5ad84221fea9dd3aca5417be5768ee0a818304a6fac0fabff428e0009",
-        "packages/svelte/skills/svelte-flags/SKILL.md": "72264c367e3dc67104ad098ee519ca8e08f60142e0d1a3fe460da7d7cad5c9bb",
+        "docs/svelte.md": "aabd3d70c9434aceedd3a9dec125b8abd4b9055cef73ece141cb55ad1d0f4cff",
+        "packages/svelte/skills/svelte-flags/SKILL.md": "f637809c4f9d56ef4ae64e0f4eb128a306dc771a55166886f3b57d4a23d4fa97",
         "packages/svelte/src/index.ts": "23f45eac41b24b2330173bb5948b251b0baa36626e572798f8e89ebce39fb019"
       },
-      "head": "3a90f3f40d91bfeab90f0a97f7dabea611a99b4e",
-      "outcome": "updated",
-      "reason": "Restructured for agent readers: task-language description with a Not for clause, a Rules list, action headings with one when sentence, fenced Wrong and Correct blocks for every CRITICAL and HIGH mistake, and checkable Completion items with a failure action.",
+      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "outcome": "no-change",
+      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
       "evidence": [
-        "Fact diff against HEAD shows every old fact kept; strict fence checker 128 fences 0 diagnostics; vue-tsc and svelte-check on the extracted components pass; intent validate passes."
+        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
       ]
     },
     "skill:packages/vue/skills/vue-flags/SKILL.md": {
-      "fingerprint": "8da837dee0ea941d800bb0ff4a777815d77f243beb8135691193225b559ac12b",
+      "fingerprint": "e8624909385f7012b8e64d9bcb43ddc29dcbe0ba673a63fe063ee2bf2f504cd5",
       "snapshot": {
-        "docs/vue.md": "8ac6336307e6901bb00f683ab50288bc7e92e6f06be056614d8537e1ae08678e",
-        "packages/vue/skills/vue-flags/SKILL.md": "b02c2f63557cabbc77c5860a76a14cdb3807f58e623056b0430298e98fc6a9ea",
+        "docs/vue.md": "3fdd8eab2fc38449a439a1adf5279ef20029d56d36b0f18015181521ce6bb416",
+        "packages/vue/skills/vue-flags/SKILL.md": "d05177230b27bc4666dac4084cf8d0bf2ff058db4f69d75f980cc44595855426",
         "packages/vue/src/index.ts": "4c7c2ec8268f62a32e045cc3578c9aee2cd79a8791829f688d6210509a720cf6"
       },
-      "head": "3a90f3f40d91bfeab90f0a97f7dabea611a99b4e",
-      "outcome": "updated",
-      "reason": "Restructured for agent readers: task-language description with a Not for clause, a Rules list, action headings with one when sentence, fenced Wrong and Correct blocks for every CRITICAL and HIGH mistake, and checkable Completion items with a failure action.",
+      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "outcome": "no-change",
+      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
       "evidence": [
-        "Fact diff against HEAD shows every old fact kept; strict fence checker 128 fences 0 diagnostics; vue-tsc and svelte-check on the extracted components pass; intent validate passes."
+        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "e9f2639386d371a9c77a492c8ee4b5e30abaa2d3a946c776d212f040bccea66c",
+      "fingerprint": "2ad5b8cc0359e580062b359cb03c061393d217fc0c00ab61574a6d1a2c49b12a",
       "snapshot": {
         "_artifacts/domain_map.yaml": "ec4e4219c374b72a7034bcfc2ec24542b41a3537a56a659cf5ef2c5fc15404a8",
         "_artifacts/skill_spec.md": "a117b9587c0ec78bfb1eb1f24db76b6d78a02178a69aa3190e4ab24d85a1651c",
         "_artifacts/skill_tree.yaml": "a5b883ace66e3cad91ba244be288518e9aa0bcffaa232e710485aa31dc81adce",
-        "docs/adapters.md": "6fcccc0fb4de3398376c4dcccaa01459119bd85ab991a9c634b5f0d882841815",
-        "docs/adapters/http.md": "8c419a173fdb2c964ddf87016f33a1615aa58b672c3b589ae98af565fd3fcc39",
-        "docs/adapters/launchdarkly.md": "c1f1b065cf6d63b282b6b938a4c8f2eb8654cffa7dc48d64d849e818d8a2b1d9",
-        "docs/adapters/memory.md": "ff845159a6b5e8193051359991325a328bff3461d87a92e74d044948d06a3e1f",
-        "docs/adapters/posthog.md": "65bd813cc6fb64ec966c66a75f8b44c449ef82ef65b42769701fd5287c44f83d",
-        "docs/context.md": "d433296e8dc7b652efe7ab978b6128b5b470b54ddf819a68b21eb6461f4403e3",
-        "docs/details.md": "420d5640f301c93af9f63448d60d1d12052d64569c0876ae74b91f7facc3bf41",
-        "docs/devtools.md": "161dfe60cbaa4faba9836d04e85d6a3e82200f85b2335ad5b0ca8f6289df472d",
-        "docs/errors.md": "7ceab5bb8c1f710133cfc058cc206939f0eac7c4f5a51186ec59abe34b7ccaf5",
-        "docs/flags.md": "4adde17fbdcbfeaa54caff4c8010e9a47cd2c050da6f80b8a1316ee4b7300b66",
-        "docs/overrides.md": "1d60e9e9908613449aeeb35ae77ab0089c7d82f904b21a83554d159edcc2934a",
-        "docs/react-native.md": "bab96ca218dd0fc3fc8de45640f2440e89b7ac7543627684bc4454a9cb5d6da3",
-        "docs/react.md": "e56190ff0b9409407c069dcfc672303c36c9fa432cd97060768468441e07ceac",
-        "docs/runtime.md": "410b191a185ce01e42b21f131dc0206679d606fee3732aa83a4217ddc9094aa1",
-        "docs/schemas.md": "6efa0e41096c92cb352ea6b543b7fde6310d0d24d2cfbd29a5c77d4802711fa3",
-        "docs/server-rendering.md": "f9359b9310ec18acf71bd7fcddc569463fc6d01c673bcb165369c033c090d709",
-        "docs/solid.md": "51ce62f440a51d0bd36cbbb1bbb4b72904ec38cca5c8308619ed57b3fa5bd710",
-        "docs/svelte.md": "889808c5ad84221fea9dd3aca5417be5768ee0a818304a6fac0fabff428e0009",
-        "docs/testing.md": "78f75aa06d757707ab2c4540f72c8c4bd5cfd3d1dc41b7ff97d7db5f40b23131",
-        "docs/typescript.md": "9654e5e0c1ff19faadfb0657f1eed1a549515a12aac826b519c17f592be7d9a2",
-        "docs/updates.md": "048e2f1e2ac9f4717873b0c767f9cd8c1e2883492d3464bf900bb821943b737e",
-        "docs/vue.md": "8ac6336307e6901bb00f683ab50288bc7e92e6f06be056614d8537e1ae08678e",
+        "docs/adapters.md": "3ae7c0e60a9ed961bf945830bd12af9f5d6d523226f1bdac4c1a996cb5470d77",
+        "docs/adapters/http.md": "b977b8636a44fbd6919f1e1c8832a8721e4b7b285fd39499df89c1c4959d433c",
+        "docs/adapters/launchdarkly.md": "b364c47e8ef81155be28b517fbf34e8f1c95877db3f5ec2e4bc7d5e55a32772d",
+        "docs/adapters/memory.md": "a1f6bcb9c4005fe7c750bcf5ab8ae6475c71a52272d239347503e97d74772ed3",
+        "docs/adapters/posthog.md": "816e4e48ff5c0fff82625e7b0e55a0b7865a34ab97b900c4b6cd42eb00127790",
+        "docs/context.md": "ab5e8f9527794d34591e56f7fc260f70fd41d42a79ea3a953ce1023b1882e519",
+        "docs/details.md": "e428bc694d8c396e8b654ef33ac106a0b825d595aef1ae653bfd070e65747556",
+        "docs/devtools.md": "69325a8dde9b601bb5173f7714d5f092e12ba4fe21a8915be686618638daabe3",
+        "docs/errors.md": "99a833bd00e0561c239f0c6c4a18c0f67573110fc85d654f1a19d055475852ca",
+        "docs/flags.md": "5299dcb1ea08ca32e5d26b1fb473c58aedae615733711008b9abf625853728fd",
+        "docs/overrides.md": "1fb0917ee3c540b6e2766474155d5f58d231dcb15b414b333e4fc1faac45dcc8",
+        "docs/react-native.md": "df68ac7b91e0c79756a40ca34e1afb9fabe70542b837f9b86ca6b12825f0b308",
+        "docs/react.md": "f4f81434fb8258797d550b3373f504726b5b6ec8d9edc804a0826adc2dee7725",
+        "docs/runtime.md": "211870cd82152ae0e93336ae86877667494b8a3fd4f7c34185e5bd2139800f73",
+        "docs/schemas.md": "618aa6497b2f05749ece7c67b182f1ee70132c79132d601b5640f8bf4e4ffd21",
+        "docs/server-rendering.md": "cdfaeb2e9ee0d64364f41b8c50959998a91862ecf928193a90d63201233dfeb6",
+        "docs/solid.md": "c4ff983402b04cd83a5fd8b721082a7b6887b2c046f5bd5da4c3deda6f0bbd8d",
+        "docs/svelte.md": "aabd3d70c9434aceedd3a9dec125b8abd4b9055cef73ece141cb55ad1d0f4cff",
+        "docs/testing.md": "21ff3b8f506741e9bd65e78ba493e94d63113c8228fa52a5e732452106190e32",
+        "docs/typescript.md": "864630e6c5825ed13a8bcd957fd73e558676d86d7e961eb5538befd7320ea799",
+        "docs/updates.md": "e1bb196560222b1b9236020cacfc4a469cdb21eeb8192822a58e1c9db7f4421a",
+        "docs/vue.md": "3fdd8eab2fc38449a439a1adf5279ef20029d56d36b0f18015181521ce6bb416",
         "docs/writing-an-adapter.md": "dc567871809d7772486f5e20a76d6eac5ef9d9fc8cb473b73f92a615de198858",
-        "packages/adapters/http/skills/http-adapter/SKILL.md": "c59ba01b92df39bc8520caa9610ba9c94a33c0cf6c3f2dd9163dd78db58f3ff0",
+        "packages/adapters/http/skills/http-adapter/SKILL.md": "1ec98c14139c96f1f46d24564f6fcdabba2c61453037f5cb92395e4a0b522768",
         "packages/adapters/http/src/http.ts": "4918bff4b69082197a96ca872fbf85e70d15a4dbb90736cd7d5557dc16ae1d4c",
-        "packages/adapters/launchdarkly-web/skills/launchdarkly-adapter/SKILL.md": "b73439c2f7be958a19706f9905c0572677fcf2d1f48108f1dde35baba390baf8",
+        "packages/adapters/launchdarkly-web/skills/launchdarkly-adapter/SKILL.md": "f5c6d7811f44d34e30e45eba422f416a30f600f6a86c24408d5bb5a23c807615",
         "packages/adapters/launchdarkly-web/src/launchdarkly.ts": "18989f6b49a5da3cf5e8abef05aaf8999a8d1fd0307f05e98c946f96bcb50481",
         "packages/adapters/memory/src/memory.ts": "51a882ef953307116949999da44efc62eb9143acef6a69a500daeca93fe59424",
-        "packages/adapters/posthog/skills/posthog-adapter/SKILL.md": "00f4a2430560339d22ebc682a0c323f2ecdfa1fd2a670914471dfb9cfce37afc",
+        "packages/adapters/posthog/skills/posthog-adapter/SKILL.md": "25ac81d3bf7832e662fa51b6b225550eb1904f85fc3d484fbced2e4783609124",
         "packages/adapters/posthog/src/posthog.ts": "d0910f6d1cd571c3614098d8e6fddaf0038cb09fc41471ea9e35210e283366d7",
-        "packages/check/skills/check-provider-flags/SKILL.md": "6150a7bc5eabd5ed87bb12c368d4908fe38a8e3ebee75789b1ded3f60f443e40",
+        "packages/check/skills/check-provider-flags/SKILL.md": "ba22be19560c3952f086fa3e29d4470bf293058df8ab8d0685307988e3399bff",
         "packages/check/src/index.ts": "6d4f4a9c421faa8c3c85edc4601d755cfbe1b705a15bd5c9364636ac2c361617",
-        "packages/core/skills/declare-flags/SKILL.md": "3d919a2da591ce166ad141fc5b2d3d7f6dfaf29c30d2bf608ea2f4e066263448",
-        "packages/core/skills/migrate-to-prism/SKILL.md": "2f0c8ba8448446c8d1d50f099220c75a5a4ef859bcfa1518cfe32cf7af5c5052",
-        "packages/core/skills/prism-runtime/SKILL.md": "4824be867ae050ac60aac84c92ef1ee9ed554429c288b327fbf92ef93c36c749",
-        "packages/core/skills/prism-runtime/references/errors.md": "0521299eabb24215a63de220c71b45598918762722d776ab31d2fc26032e7ac9",
+        "packages/core/skills/declare-flags/SKILL.md": "cca682f2ccc0407f08ce231ef2a7d15e1c26fff4bcc59ef1a8c45ee332858282",
+        "packages/core/skills/migrate-to-prism/SKILL.md": "7a11a6a894dfecc0c35dc09434efb680bdc1e8a6c432c9343c2864ad0e270188",
+        "packages/core/skills/prism-runtime/SKILL.md": "f9fa0899872b5688fc58969803e893292bbb3e28e965757285793f9c365acc9d",
+        "packages/core/skills/prism-runtime/references/errors.md": "a570f7225f2e6498dbcce1d2adac79e0ffde3d6272dd0e5db4435e3fd7316db4",
         "packages/core/skills/prism-runtime/references/live-updates.md": "420b3ea9a750b51f340d4aed529208422d3217383d98355eaab176797d2b7b20",
         "packages/core/skills/prism-runtime/references/server-rendering.md": "b0fa5e1f2cff5a07580301341338a60c275166dc6f6985a01ea6faa1fd448637",
-        "packages/core/skills/test-flags/SKILL.md": "5fa713e2355ebf024d0040732dc50c95eeee69c0ee08e857af288cd55c28423e",
-        "packages/core/skills/write-adapter/SKILL.md": "c655d58c499d3f078f5e8038b91dd78fd8f5d344b7620359ad013894d3459a2b",
+        "packages/core/skills/test-flags/SKILL.md": "53ce47cc2a630a5171dc366b5781196151dd40b0b8b644b8dcdcdc1ff9dd9a65",
+        "packages/core/skills/write-adapter/SKILL.md": "e1ae5dbff6f083a3fddb33dba44f5339dc942f9ab2ba17ee5432c1b983a0d711",
         "packages/core/src/Prism.ts": "3766094be11c0f715c99862ca8c6c694222170b338f473a236f6df7190bf973f",
         "packages/core/src/createFlagAdapter.ts": "43d1cc05b5f327de75d06e259c366de71d76d152fd3871619281a4f23c0a2158",
         "packages/core/src/flag.ts": "92623725e103fd36e435f9f91153f5c128eb038f21aea9faf8e7974bc582a330",
         "packages/core/src/mock.ts": "5f51a7570384116c7b1a9a2e64dd2f11af5d63d65edf141fcadfbff10d8e7053",
         "packages/core/src/testing.ts": "30d5bb12a107dee63e97f510ab1c476eb79e27d58d7c1e18978e9b53e08387c3",
         "packages/core/src/types/FlagAdapter.ts": "52e085d610b20d44ba20c98d283b0e5ee7f6741986412c0a34b0fc6ddab7e65e",
-        "packages/devtools/skills/flag-devtools/SKILL.md": "bdd34ea2c5f07ab0bd18c028d360ce3789663b6a8da471b80784a55da961aa8f",
+        "packages/devtools/skills/flag-devtools/SKILL.md": "b74f4187b69afcbcff427801809bc77b08b68141b5000a116521193ab602c7a9",
         "packages/devtools/src/index.ts": "93e97e04d4ecad14537801ba64c0c6f5aa17b8c7a6e30a51afd2be55b7e02519",
         "packages/devtools/src/react.tsx": "8df180522422f46456357ba0aec6c7fadce9dc2f25166e50527e24f3f72f1cd8",
-        "packages/react/skills/react-flags/SKILL.md": "7cd0a912a09d48ee2e3a8c3bceb05cc099dbcd70e1b425384cc0952088b2f8d5",
+        "packages/react/skills/react-flags/SKILL.md": "91372a40e563654baa259d7391464ea34dfa391d8d20c9e3709d9aadd4e622ef",
         "packages/react/skills/react-flags/references/react-native.md": "83f1c8968bf08e61e3996e5683d6512f1aff113fe0fa2a1d6fa239397b591d72",
         "packages/react/skills/react-flags/references/swapping-runtimes.md": "487f7d4ad3a450baa3ea1efd86a8921c6bcc97024270c3e1616d89692ee6b36f",
         "packages/react/src/hooks/useFlag.ts": "b7d61c5eab0d7d94bbd5417b34879f3666bea9f65e8bb5506c2d89aa1bc4e54c",
         "packages/react/src/hooks/useFlags.ts": "6a8f14ad5c79fcda82b0b30847844a9534336b5df4d21996ec274346e0028e21",
         "packages/react/src/index.ts": "1785790b9f53c28184c0535dbf010ef28bfecbab0cc205c568d1495f17497f29",
-        "packages/solid/skills/solid-flags/SKILL.md": "f865cf77b6b295dbc5b46fb093796b5a139b6d5b380c3141bf8508871be56b38",
+        "packages/solid/skills/solid-flags/SKILL.md": "790b2f22f573e72df8b0412746af6a093307e92ce830740a4ec61f81a5ba89a6",
         "packages/solid/src/index.ts": "b22f9d390f326564cafee84415a4e08cb63032bc71855d64ee0a159497806387",
-        "packages/svelte/skills/svelte-flags/SKILL.md": "72264c367e3dc67104ad098ee519ca8e08f60142e0d1a3fe460da7d7cad5c9bb",
+        "packages/svelte/skills/svelte-flags/SKILL.md": "f637809c4f9d56ef4ae64e0f4eb128a306dc771a55166886f3b57d4a23d4fa97",
         "packages/svelte/src/index.ts": "23f45eac41b24b2330173bb5948b251b0baa36626e572798f8e89ebce39fb019",
-        "packages/vue/skills/vue-flags/SKILL.md": "b02c2f63557cabbc77c5860a76a14cdb3807f58e623056b0430298e98fc6a9ea",
+        "packages/vue/skills/vue-flags/SKILL.md": "d05177230b27bc4666dac4084cf8d0bf2ff058db4f69d75f980cc44595855426",
         "packages/vue/src/index.ts": "4c7c2ec8268f62a32e045cc3578c9aee2cd79a8791829f688d6210509a720cf6"
       },
-      "head": "3a90f3f40d91bfeab90f0a97f7dabea611a99b4e",
-      "outcome": "updated",
-      "reason": "Synced skill_tree.yaml with the rewritten SKILL.md descriptions through intent maintainer sync, and declared the new reference files (prism-runtime live-updates, react-flags react-native and swapping-runtimes).",
+      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "outcome": "no-change",
+      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
       "evidence": [
-        "intent maintainer sync reports 0 files to sync; intent maintainer validate passes for 14 skill files."
+        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
       ]
     },
     "source:CONTRIBUTING.md": {
@@ -307,6 +307,378 @@
       "reason": "Contributor guide and check script only; no skill teaches them",
       "evidence": [
         "Changed: CONTRIBUTING.md at 09fa202f62f84ce384323b3502a81f7f3c9a78d1"
+      ]
+    },
+    "source:README.md": {
+      "fingerprint": "e4a021e455b1cd0b20461e2ea4b1527ed17a78ecfa5e8bb726c57e6b115289e7",
+      "snapshot": {
+        "README.md": "ec37023c0b9debaf71c848a48be45eedaba6a5b04833e5b7e09f19c827be5f91"
+      },
+      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "outcome": "no-change",
+      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
+      "evidence": [
+        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
+      ]
+    },
+    "source:docs/adapters/configcat.md": {
+      "fingerprint": "0d34f7e5b7853188201f6e7c94a1a970894ba3b374a316085c9aa8773b65158b",
+      "snapshot": {
+        "docs/adapters/configcat.md": "2e714956f7bedbdf43020dae48578809f095fd3a55d3180e7ea983a470a96dff"
+      },
+      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "outcome": "no-change",
+      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
+      "evidence": [
+        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
+      ]
+    },
+    "source:docs/adapters/growthbook.md": {
+      "fingerprint": "0cf616a25e9c4c4fd06d3ae8d5731d577c60765dab2aaef3ff3ac23917a77508",
+      "snapshot": {
+        "docs/adapters/growthbook.md": "43816036f5c5b5afbae77e9686c9d1177f8045b1a274b018dd191a65eb74097b"
+      },
+      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "outcome": "no-change",
+      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
+      "evidence": [
+        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
+      ]
+    },
+    "source:docs/adapters/openfeature.md": {
+      "fingerprint": "0ded24c6c8be164290ce301fbd132407e670e63386fe68ffde15d8a5bc5ce963",
+      "snapshot": {
+        "docs/adapters/openfeature.md": "bb026544898258b9520a26b199490b950d84a9227dcbfebda88ac7406a4220ec"
+      },
+      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "outcome": "no-change",
+      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
+      "evidence": [
+        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
+      ]
+    },
+    "source:docs/adapters/statsig.md": {
+      "fingerprint": "66df6fbddcbc8763b84f4dc5b134ffebc11d72b2e6494d72651cda9959669712",
+      "snapshot": {
+        "docs/adapters/statsig.md": "3ab5b9f966a9081afb5c176915466a937210efd00faf90b3b2f2de506ac34934"
+      },
+      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "outcome": "no-change",
+      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
+      "evidence": [
+        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
+      ]
+    },
+    "source:docs/adapters/unleash.md": {
+      "fingerprint": "244fd73cc51de07517de7a11655f0e822414906daaee21ee098b25600da9a2bc",
+      "snapshot": {
+        "docs/adapters/unleash.md": "8b58744d486973461f5280d803d5cf0cad7ee081f223e81c88825e830857c440"
+      },
+      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "outcome": "no-change",
+      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
+      "evidence": [
+        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
+      ]
+    },
+    "source:docs/api.md": {
+      "fingerprint": "ca452d09a046288aee185618563bc6c773ca91b40e1fa6ebe65256b1d616cc21",
+      "snapshot": {
+        "docs/api.md": "6d8d84c2c078f65a1fbe466ec9dc9559f6ea662af05871b549ee4b0f321849db"
+      },
+      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "outcome": "no-change",
+      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
+      "evidence": [
+        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
+      ]
+    },
+    "source:docs/getting-started.md": {
+      "fingerprint": "bf7ae67aa532904b71b7993c0b719aa7491c20284a89024de477d3a272fff1c8",
+      "snapshot": {
+        "docs/getting-started.md": "49318d2d90983d132d7f70ffbcb9dc224c34d0e0f51a4819c30e047237c3b3d1"
+      },
+      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "outcome": "no-change",
+      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
+      "evidence": [
+        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
+      ]
+    },
+    "source:docs/index.md": {
+      "fingerprint": "094b33eba7ef1b15f53ed3bec826210ca9be6f723c03ec607502c2a800ee430f",
+      "snapshot": {
+        "docs/index.md": "3fc7c882260880d0eac5d8bb269a0f08611e59ac7b4fe9734abfb8024544cdb3"
+      },
+      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "outcome": "no-change",
+      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
+      "evidence": [
+        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
+      ]
+    },
+    "source:docs/performance.md": {
+      "fingerprint": "e170e5ab4647c4f1a08ed47f187963228c7c87e9a3f9efac775a54de382c6e27",
+      "snapshot": {
+        "docs/performance.md": "3e54c262beb097266779d53a4f9dcd2a90402c8185888d61335a4aeffcd41d94"
+      },
+      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "outcome": "no-change",
+      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
+      "evidence": [
+        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
+      ]
+    },
+    "source:docs/recipes.md": {
+      "fingerprint": "c1c977b70bab9f84adadd1b744c8a1b5bb3206ee0f336e9176ce699ebb1cd761",
+      "snapshot": {
+        "docs/recipes.md": "a7cef4ad6ff5504d651582b468091b9ecbee1c833eed55ad4679b0cf8fe54c2a"
+      },
+      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "outcome": "no-change",
+      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
+      "evidence": [
+        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
+      ]
+    },
+    "source:packages/adapters/configcat/README.md": {
+      "fingerprint": "843ca8ed8671a89f2fb45b2faa10fb8f520b2043c7c09e6635aa8de395227675",
+      "snapshot": {
+        "packages/adapters/configcat/README.md": "dd5073f6129493839a2615c0b26a17ebddc3b50bd12c489c30d0f364e4df9231"
+      },
+      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "outcome": "no-change",
+      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
+      "evidence": [
+        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
+      ]
+    },
+    "source:packages/adapters/growthbook/README.md": {
+      "fingerprint": "e47a5b690e2846b2333a9cca81fae759a8646a71ae412b3169444fe7c9992c73",
+      "snapshot": {
+        "packages/adapters/growthbook/README.md": "eef7980573c71e68440d1ff4cc55761e2dbfc01bb2fc004d219f4479b7b4fd4f"
+      },
+      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "outcome": "no-change",
+      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
+      "evidence": [
+        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
+      ]
+    },
+    "source:packages/adapters/http/README.md": {
+      "fingerprint": "68a5d87f315f0e5054b2591f7344c81f9908dc7a776345ef98ffaf06b6c9f8ee",
+      "snapshot": {
+        "packages/adapters/http/README.md": "938875468a5c921ef851d0c026a7a16ff98818294e55697e4256d5a3adc1ef42"
+      },
+      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "outcome": "no-change",
+      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
+      "evidence": [
+        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
+      ]
+    },
+    "source:packages/adapters/launchdarkly-react-native/README.md": {
+      "fingerprint": "7d73b2761e9d256c1e9eef5b561ef2f3a6666a417767b4971483eb7015efc73c",
+      "snapshot": {
+        "packages/adapters/launchdarkly-react-native/README.md": "44856985cf14bb3c2186cbf6bddbea49b2e9d08a420f3e18cd49f5a9e1f3fc42"
+      },
+      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "outcome": "no-change",
+      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
+      "evidence": [
+        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
+      ]
+    },
+    "source:packages/adapters/launchdarkly-web/README.md": {
+      "fingerprint": "eaa4006fb81fabc92257fa0b6ae95702bb15ec5c131260a60b58db50987d7afc",
+      "snapshot": {
+        "packages/adapters/launchdarkly-web/README.md": "2ddc33584a1a99db0f4c98f1cb843f98923a0d1ce637361ca8bc7dac39a5addc"
+      },
+      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "outcome": "no-change",
+      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
+      "evidence": [
+        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
+      ]
+    },
+    "source:packages/adapters/memory/README.md": {
+      "fingerprint": "3ee7f8f759144fbe5661e7cb2e58cde46bafa0fb280f8b4ed92478b3d3aec067",
+      "snapshot": {
+        "packages/adapters/memory/README.md": "a0861ed28938393b055e3cce562b03d3ba8b3d31db51ff7786737bbcfaae48ee"
+      },
+      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "outcome": "no-change",
+      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
+      "evidence": [
+        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
+      ]
+    },
+    "source:packages/adapters/openfeature/README.md": {
+      "fingerprint": "6b22699c7a827e1bc26fd96427822e2e6dfb779c5879d8777e8aa3d1ae7ab316",
+      "snapshot": {
+        "packages/adapters/openfeature/README.md": "9421e57e13458b7f8fa5daeae637e65304a96d809112e926b89d2165100555b2"
+      },
+      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "outcome": "no-change",
+      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
+      "evidence": [
+        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
+      ]
+    },
+    "source:packages/adapters/posthog/README.md": {
+      "fingerprint": "e40545592d49389ec5e55be13cabe4ff93815f33146bed6fa09e036780cf5063",
+      "snapshot": {
+        "packages/adapters/posthog/README.md": "e2ad0f23e9d314e8f3723216b3d773e8ade8f4d1ca2768d986a612e76a8f5b73"
+      },
+      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "outcome": "no-change",
+      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
+      "evidence": [
+        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
+      ]
+    },
+    "source:packages/adapters/statsig/README.md": {
+      "fingerprint": "3efa9889316ad4b539731bc6b3f84490eead015779962f5ea8124f69b52c6125",
+      "snapshot": {
+        "packages/adapters/statsig/README.md": "ec269283e7afefb173154bcbd5d436ae024c0d41aedfae6e823352c7d3b57631"
+      },
+      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "outcome": "no-change",
+      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
+      "evidence": [
+        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
+      ]
+    },
+    "source:packages/adapters/unleash/README.md": {
+      "fingerprint": "65416bc35669fdb0a9dfda0f916f239c47a0337cdf7d5ac084d781874946a031",
+      "snapshot": {
+        "packages/adapters/unleash/README.md": "2d2ffc084548b447082c1d850e262addd81968080bedff151151e1ebd36a025c"
+      },
+      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "outcome": "no-change",
+      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
+      "evidence": [
+        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
+      ]
+    },
+    "source:packages/core/README.md": {
+      "fingerprint": "d3e4b578d62bcceb9c7772ff9e1627f26aad145c59cb155213130b2aa2e6de7b",
+      "snapshot": {
+        "packages/core/README.md": "772bf7355997288dcbb6e8c52915c32eb49d10f15d8a547bf624a78262d85c38"
+      },
+      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "outcome": "no-change",
+      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
+      "evidence": [
+        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
+      ]
+    },
+    "source:packages/devtools/README.md": {
+      "fingerprint": "3442b1b85ca7effab9537dd054dadfae8c721bb1464c8b41d6b441fa6442a5cc",
+      "snapshot": {
+        "packages/devtools/README.md": "a797e8300c3f73ce84acb38f29153646e644c6a586abc24dc80c8d34794d0102"
+      },
+      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "outcome": "no-change",
+      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
+      "evidence": [
+        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
+      ]
+    },
+    "source:packages/integrations/simulcast/README.md": {
+      "fingerprint": "45ea80e6238e5f7b1160735be6d9f93a7c0050b272e96951a418360c8be6f577",
+      "snapshot": {
+        "packages/integrations/simulcast/README.md": "6f656201d7111f394552c4be296a3e8807c45076fabffc43497af2fde81f561f"
+      },
+      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "outcome": "no-change",
+      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
+      "evidence": [
+        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
+      ]
+    },
+    "source:packages/react/README.md": {
+      "fingerprint": "820eedd36a2468093bf7c115c7fbd8507990c52dba5b12fb5b7b8189abd137c9",
+      "snapshot": {
+        "packages/react/README.md": "1ca8d116c40dd4655148194e324e779e767f3c1d6412bfc09d16edc67c6f1de5"
+      },
+      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "outcome": "no-change",
+      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
+      "evidence": [
+        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
+      ]
+    },
+    "source:packages/solid/README.md": {
+      "fingerprint": "db3b0687f97cd02960dd93c1b391e85b9f105bfab8c904813888a5f6526dee33",
+      "snapshot": {
+        "packages/solid/README.md": "a998f9de2b1c1a94904c0e33a6ec6257c464bbde77afdc80e7421bf2c5fb873e"
+      },
+      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "outcome": "no-change",
+      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
+      "evidence": [
+        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
+      ]
+    },
+    "source:packages/svelte/README.md": {
+      "fingerprint": "fe2aa628b0c51e320d088c4e4a2da9a9f55b7116b7f525b852c68990f86fd9a0",
+      "snapshot": {
+        "packages/svelte/README.md": "28979b17f0e64ae5a5219abecf1ea1cba155f386a4bcd8b492c038ead9b1bf96"
+      },
+      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "outcome": "no-change",
+      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
+      "evidence": [
+        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
+      ]
+    },
+    "source:packages/vue/README.md": {
+      "fingerprint": "b064961fc54fec7c0c62b31f5a657560a872651d0211efa99bd4fe3cdd514f44",
+      "snapshot": {
+        "packages/vue/README.md": "bd8fa61c2e50019619af29446ad5a3fc1812ee67f9f8273dfdb2caf9b3031d3e"
+      },
+      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "outcome": "no-change",
+      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
+      "evidence": [
+        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
+      ]
+    },
+    "source:scripts/snippets.ambient.d.ts": {
+      "fingerprint": "6a26e188edaefea166b6e40e821972a3a59b953cca18d6a3aa8bcbe090f7adf0",
+      "snapshot": {
+        "scripts/snippets.ambient.d.ts": "c4d8303aec7c15f1f79bdb4dca1126e85813856bdaff9cf005061f732912a1da"
+      },
+      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "outcome": "no-change",
+      "reason": "Snippet verifier tooling; it compiles the examples and changes no guidance",
+      "evidence": [
+        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
+      ]
+    },
+    "source:scripts/snippets.modules.d.ts": {
+      "fingerprint": "50bd1970f662b40cf113d25d5f1c2da50161171bf14085cc7c79618b0e8bc4b5",
+      "snapshot": {
+        "scripts/snippets.modules.d.ts": "00e1e5a950a4c8c8b8a261563c860048dc1f074d31ecfd38589c768c80321d87"
+      },
+      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "outcome": "no-change",
+      "reason": "Snippet verifier tooling; it compiles the examples and changes no guidance",
+      "evidence": [
+        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
+      ]
+    },
+    "source:scripts/verify-snippets.mjs": {
+      "fingerprint": "5202829277379f28d5706507947ba36218660171ffe5ba8782a3b649249272a2",
+      "snapshot": {
+        "scripts/verify-snippets.mjs": "8a60befe53ed45ba0e650bff22ae11777d8061992e46732f3d195481bd405fbb"
+      },
+      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "outcome": "no-change",
+      "reason": "Snippet verifier tooling; it compiles the examples and changes no guidance",
+      "evidence": [
+        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
       ]
     }
   }
