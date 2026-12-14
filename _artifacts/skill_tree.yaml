@@ -205,11 +205,13 @@ skills:
     domain: framework-bindings
     package: packages/svelte
     path: skills/svelte-flags/SKILL.md
-    description: "Use when reading Prism feature flags in Svelte 5 with
-      @priemskiyyy/prism-svelte: setPrism and getPrism, the Register
-      augmentation, flagStore, flagsStore and flagDetailsStore with keys,
-      handles and selectors, prismStatusStore, keys from props and keyed blocks
-      per context."
+    description: "Use when reading feature flags in Svelte 5 components with
+      @priemskiyyy/prism-svelte: setting the runtime for a component tree,
+      typing flag keys, rendering a flag or one field of it with $store syntax,
+      showing a loading state while flags load, taking a flag key from a prop,
+      switching the user or workspace, or showing a retry button. Not for
+      creating or starting the runtime (prism-runtime) or testing components
+      (test-flags)."
     sources:
       - src/index.ts
       - priemskiyyy/prism:docs/svelte.md
