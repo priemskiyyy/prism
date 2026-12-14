@@ -114,30 +114,47 @@ Values keep their references while equal, so a `computed` over one field re-runs
 
 ### Keys from props stay reactive
 
-```ts
+```vue
+<!-- src/FlagBadge.vue -->
+<script setup lang="ts">
 import { useFlagDetails } from "@priemskiyyy/prism-vue";
 import type { RegisteredKey } from "@priemskiyyy/prism-vue";
 
-export const useFlagBadge = (props: { flagKey: RegisteredKey }) =>
-  useFlagDetails(() => props.flagKey);
+type FlagBadgeProps = { flagKey: RegisteredKey };
+
+const props = defineProps<FlagBadgeProps>();
+const details = useFlagDetails(() => props.flagKey);
+</script>
+
+<template>
+  <span>{{ props.flagKey }}: {{ details.resolution }}</span>
+</template>
 ```
 
 A key can be a literal, a ref or a getter. Passing `props.flagKey` directly would bind the key once; the getter follows the prop.
 
 ### Switch the context
 
-```ts
+```vue
+<!-- src/WorkspaceSwitcher.vue -->
+<script setup lang="ts">
 import { usePrism } from "@priemskiyyy/prism-vue";
 
 type Session = { userId: string; workspaceId: string };
 
-export const useWorkspaceSwitch = (session: Session) => {
-  const flags = usePrism();
+type WorkspaceSwitcherProps = { session: Session };
 
-  return (workspaceId: string) => {
-    flags.value.context({ ...session, workspaceId }).catch(reportError);
-  };
+const props = defineProps<WorkspaceSwitcherProps>();
+const flags = usePrism();
+
+const switchTo = (workspaceId: string) => {
+  flags.value.context({ ...props.session, workspaceId }).catch(reportError);
 };
+</script>
+
+<template>
+  <button type="button" @click="switchTo('globex')">Globex</button>
+</template>
 ```
 
 Pass the whole context. Every flag resets to its fallback and reads again.
