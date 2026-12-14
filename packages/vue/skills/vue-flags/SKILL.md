@@ -113,11 +113,11 @@ const composer = useFlag("composer");
 const uploads = useFlag("uploads");
 const maxFiles = computed(() => uploads.value.maxFiles);
 const details = useFlagDetails("composer");
-const resolution = computed(() => details.value.resolution);
+const isPending = computed(() => details.value.resolution === "pending");
 </script>
 
 <template>
-  <p v-if="resolution === 'pending'">Loading…</p>
+  <p v-if="isPending">Loading…</p>
   <p v-else-if="composer">New composer, {{ maxFiles }} files</p>
   <p v-else>Classic composer</p>
 </template>
@@ -203,9 +203,11 @@ Use the status composable to render from the runtime's status.
 
 ```vue
 <script setup lang="ts">
+import { computed } from "vue";
 import { usePrism, usePrismStatus } from "@priemskiyyy/prism-vue";
 
 const status = usePrismStatus();
+const isFailed = computed(() => status.value.state === "error");
 const flags = usePrism();
 
 const retry = () => {
@@ -214,9 +216,7 @@ const retry = () => {
 </script>
 
 <template>
-  <button v-if="status.state === 'error'" type="button" @click="retry">
-    Retry
-  </button>
+  <button v-if="isFailed" type="button" @click="retry">Retry</button>
 </template>
 ```
 
@@ -308,13 +308,18 @@ Composables use injection and lifecycle hooks. Calling `useFlag` in an event han
 
 Wrong:
 
-```ts no-check
+```ts
+import type { ComputedRef } from "vue";
+import { useFlag } from "@priemskiyyy/prism-vue";
+
 const composer = useFlag("composer") as ComputedRef<boolean>;
 ```
 
 Correct:
 
-```ts no-check
+```ts
+import type { flags } from "src/flags";
+
 declare module "@priemskiyyy/prism-vue" {
   interface Register {
     prism: typeof flags;
