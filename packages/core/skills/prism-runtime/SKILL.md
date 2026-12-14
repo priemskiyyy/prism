@@ -380,8 +380,14 @@ export const watchComposer = (apply: (enabled: boolean) => void) => {
 
 Wrong:
 
-```ts no-check
-flags.context({ userId, workspaceId, requestedAt: Date.now() });
+```ts
+import { flags } from "src/flags";
+
+export const switchWorkspace = (userId: string, workspaceId: string) => {
+  const context = { userId, workspaceId, requestedAt: Date.now() };
+
+  return flags.context(context);
+};
 ```
 
 Correct:

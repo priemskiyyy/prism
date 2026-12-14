@@ -32,7 +32,7 @@ Every error from a read, an identify, a command or a schema is a `PrismError`. I
 | `EVALUATION_FAILED`     | Adapters, the runtime                         | The provider failed to evaluate; also what any unknown thrown value becomes                       |
 | `VALIDATION`            | The runtime, `override`, OpenFeature, Unleash | A value failed its schema, a payload could not be parsed, or a context is not JSON (`NaN`)        |
 
-Narrow with `error instanceof PrismError`, then branch on `error.code`. Never branch on the message.
+Narrow with `error instanceof PrismError`, then branch on `error.code` for the codes you handle, and report or rethrow the rest. Never branch on the message.
 
 ## Retrying with backoff
 
@@ -46,23 +46,31 @@ export const retryWithBackoff = () => {
   let attempt = 0;
   let timer: ReturnType<typeof setTimeout> | undefined;
 
-  const retry = (status: PrismStatus) => {
-    if (status.state === "ready") {
+  const reactions = {
+    idle: () => {},
+    loading: () => {},
+    ready: () => {
       attempt = 0;
+    },
+    error: ({ refreshing }: PrismStatus) => {
+      if (refreshing) {
+        return;
+      }
 
-      return;
-    }
+      const delay = Math.min(1_000 * 2 ** attempt, 60_000);
 
-    if (status.state !== "error" || status.refreshing) {
-      return;
-    }
+      attempt += 1;
+      timer = setTimeout(() => {
+        flags.refresh().catch(() => {});
+      }, delay);
+    },
+    disposed: () => {
+      clearTimeout(timer);
+    },
+  } satisfies Record<PrismStatus["state"], (status: PrismStatus) => void>;
 
-    const delay = Math.min(1_000 * 2 ** attempt, 60_000);
-
-    attempt += 1;
-    timer = setTimeout(() => {
-      flags.refresh().catch(() => {});
-    }, delay);
+  const retry = (status: PrismStatus) => {
+    reactions[status.state](status);
   };
 
   retry(flags.status.get());
@@ -76,6 +84,7 @@ export const retryWithBackoff = () => {
 };
 ```
 
+- Every state has a reaction. `idle` and `loading` wait for the read in progress, an `error` schedules the next attempt unless a read is running, and `disposed` cancels a scheduled one.
 - The `catch` is empty on purpose. A failed attempt publishes its error as a new status, which schedules the next attempt with twice the delay.
 - A successful read resets the counter.
 - `subscribe` does not replay, so the current status is checked first, in case a read already failed.

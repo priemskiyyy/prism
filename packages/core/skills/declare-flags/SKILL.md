@@ -236,8 +236,13 @@ The value is already typed from the schema and never `undefined`. A cast hides a
 
 Wrong:
 
-```ts no-check
-flag(z.string().transform(Number), { fallback: 3 });
+```ts
+import { flag } from "@priemskiyyy/prism";
+import { z } from "zod";
+
+export const limits = {
+  maxFiles: flag(z.string().transform(Number), { fallback: 3 }),
+};
 ```
 
 Correct:
@@ -262,13 +267,14 @@ The fallback goes through the schema like a provider value, so the schema's outp
 Wrong:
 
 ```ts no-check
+import { flag } from "@priemskiyyy/prism";
+import { z } from "zod";
+
 export const launch = {
   launchAt: flag(z.date(), { fallback: new Date(0) }),
   plan: flag(
-    z.string().refine(async (plan) => isKnownPlan(plan)),
-    {
-      fallback: "free",
-    },
+    z.string().refine(async (plan) => (await fetch(`/api/plans/${plan}`)).ok),
+    { fallback: "free" },
   ),
 };
 ```

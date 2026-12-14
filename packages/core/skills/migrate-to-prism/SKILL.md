@@ -84,7 +84,7 @@ Use this for components that read through `useFlags` or `useLDClient`.
 
 Before:
 
-```tsx no-check
+```tsx
 import { useFlags, useLDClient } from "launchdarkly-react-client-sdk";
 
 export const Composer = () => {
@@ -131,7 +131,7 @@ Use this for components that read through `useFeatureFlagEnabled`, `useFeatureFl
 
 Before:
 
-```tsx no-check
+```tsx
 import { useFeatureFlagEnabled, useFeatureFlagPayload } from "posthog-js/react";
 
 export const Uploads = () => {
@@ -165,6 +165,7 @@ export const Uploads = () => {
 Use this to plan the order of the migration: the application keeps creating, starting and closing the SDK client; only reads move.
 
 ```ts
+// src/launchdarkly.ts
 import { createClient } from "@launchdarkly/js-client-sdk";
 import { Prism } from "@priemskiyyy/prism";
 import { launchdarkly } from "@priemskiyyy/prism-launchdarkly-web";
@@ -258,7 +259,9 @@ export const createFlags = (adapters: {
 
 Wrong:
 
-```ts no-check
+```ts
+import { client } from "src/launchdarkly";
+
 client.variation("new-composer", true);
 client.variation("new-composer", false);
 ```

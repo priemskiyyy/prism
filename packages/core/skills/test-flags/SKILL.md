@@ -176,10 +176,13 @@ import { definitions } from "src/flags";
 import type { AppContext } from "src/flags";
 
 const Inbox = () => {
-  const resolution = useFlagDetails("layout", (details) => details.resolution);
+  const isPending = useFlagDetails(
+    "layout",
+    (details) => details.resolution === "pending",
+  );
   const layout = useFlag("layout");
 
-  if (resolution === "pending") {
+  if (isPending) {
     return <p role="status">Loading</p>;
   }
 
@@ -266,7 +269,9 @@ test("the upload limit follows the flag", () => {
 
 Wrong:
 
-```ts no-check
+```ts
+import { vi } from "vitest";
+
 vi.mock("@priemskiyyy/prism-react", () => ({ useFlag: () => true }));
 ```
 

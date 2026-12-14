@@ -254,22 +254,40 @@ testFlagAdapter({
 
 Wrong:
 
-```ts no-check
-open: async () => {
-  const client = createClient(clientKey);
-  await client.start();
+```ts
+import { createFlagAdapter } from "@priemskiyyy/prism";
+import type { FlagAdapter } from "@priemskiyyy/prism";
+import { createClient } from "@acme/sdk";
+import type { AcmeUser } from "@acme/sdk";
+import { readValues } from "src/readValues";
 
-  return {
-    identify: (context) => client.setUser(user(context)),
-    read: ({ flags }) => readValues(client, flags),
-    dispose: () => client.close(),
-  };
-},
+type AcmeOptions<C> = { clientKey: string; user: (context: C) => AcmeUser };
+
+export const acme = <C>({ clientKey, user }: AcmeOptions<C>): FlagAdapter<C> =>
+  createFlagAdapter({
+    name: "acme",
+    open: () => {
+      const client = createClient(clientKey);
+
+      return {
+        identify: (context) => client.setUser(user(context)),
+        read: ({ flags }) => readValues(client, flags),
+        dispose: () => client.close(),
+      };
+    },
+  });
 ```
 
 Correct:
 
-```ts no-check
+```ts
+import { createFlagAdapter } from "@priemskiyyy/prism";
+import type { FlagAdapter } from "@priemskiyyy/prism";
+import type { AcmeClient, AcmeUser } from "@acme/sdk";
+import { readValues } from "src/readValues";
+
+type AcmeOptions<C> = { client: AcmeClient; user: (context: C) => AcmeUser };
+
 export const acme = <C>({ client, user }: AcmeOptions<C>): FlagAdapter<C> =>
   createFlagAdapter({
     name: "acme",
@@ -287,7 +305,7 @@ export const acme = <C>({ client, user }: AcmeOptions<C>): FlagAdapter<C> =>
   });
 ```
 
-Take an application-owned `client` instead. The application configures streaming or polling, starts the client, and closes it after awaiting `flags.dispose()`. An adapter that creates or closes clients breaks runtime swaps and tests, and closes a client other code still uses. Source: docs/writing-an-adapter.md#contract, docs/adapters.md.
+`@acme/sdk` stands for the provider's SDK, and `readValues` is the read from Setup, shown in Returning the fallback. Take an application-owned `client` instead. The application configures streaming or polling, starts the client, and closes it after awaiting `flags.dispose()`. An adapter that creates or closes clients breaks runtime swaps and tests, and closes a client other code still uses. Source: docs/writing-an-adapter.md#contract, docs/adapters.md.
 
 ### HIGH: Pushing values on change
 
@@ -300,36 +318,69 @@ open: () => {
 
 Correct:
 
-```ts no-check
-open: ({ invalidate }) => {
-  client.on("change", invalidate);
+```ts
+import { createFlagAdapter } from "@priemskiyyy/prism";
+import type { FlagAdapter } from "@priemskiyyy/prism";
+import type { AcmeClient, AcmeUser } from "@acme/sdk";
+import { readValues } from "src/readValues";
+
+type AcmeOptions<C> = { client: AcmeClient; user: (context: C) => AcmeUser };
+
+export const acme = <C>({ client, user }: AcmeOptions<C>): FlagAdapter<C> =>
+  createFlagAdapter({
+    name: "acme",
+    open: ({ invalidate }) => {
+      client.on("change", invalidate);
+
+      return {
+        identify: (context) => client.setUser(user(context)),
+        read: ({ flags }) => readValues(client, flags),
+        dispose: () => {
+          client.off("change", invalidate);
+        },
+      };
+    },
+  });
 ```
 
-Calling `read` yourself is the same mistake. Call `invalidate`: the core schedules one deduplicated read that respects identify ordering and stale-context checks. An invalidation that arrives while `identify` runs joins the read waiting for it. Source: docs/writing-an-adapter.md#contract.
+`applyValues` stands for any way of handing values to the runtime yourself; the contract has none. Calling `read` yourself is the same mistake. Call `invalidate`: the core schedules one deduplicated read that respects identify ordering and stale-context checks. An invalidation that arrives while `identify` runs joins the read waiting for it. Source: docs/writing-an-adapter.md#contract.
 
 ### HIGH: Returning the fallback or validating in the adapter
 
 Wrong:
 
-```ts no-check
-read: ({ flags }) =>
-  Object.fromEntries(
-    flags.map(({ key, fallback }) => [
+```ts
+import type { DeclaredFlag, Evaluation } from "@priemskiyyy/prism";
+import type { AcmeClient } from "@acme/sdk";
+
+export const readValues = (client: AcmeClient, flags: DeclaredFlag[]) => {
+  const values = new Map(Object.entries(client.allValues()));
+
+  return Object.fromEntries(
+    flags.map(({ key, fallback }): [string, Evaluation] => [
       key,
       { value: values.has(key) ? values.get(key) : fallback },
     ]),
-  ),
+  );
+};
 ```
 
 Correct:
 
-```ts no-check
-read: ({ flags }) =>
-  Object.fromEntries(
-    flags.flatMap(({ key }) =>
+```ts
+// src/readValues.ts
+import type { DeclaredFlag, Evaluation } from "@priemskiyyy/prism";
+import type { AcmeClient } from "@acme/sdk";
+
+export const readValues = (client: AcmeClient, flags: DeclaredFlag[]) => {
+  const values = new Map(Object.entries(client.allValues()));
+
+  return Object.fromEntries(
+    flags.flatMap(({ key }): [string, Evaluation][] =>
       values.has(key) ? [[key, { value: values.get(key) }]] : [],
     ),
-  ),
+  );
+};
 ```
 
 A filled-in fallback reports the resolution `resolved` instead of `missing`, which hides keys missing from the provider. Parsing values against your own expectations is the same mistake. Return raw provider data and omit unknown keys; the core validates every value against its schema and applies the fallback. Source: docs/adapters.md#rules-every-adapter-follows.
@@ -338,23 +389,50 @@ A filled-in fallback reports the resolution `resolved` instead of `missing`, whi
 
 Wrong:
 
-```ts no-check
-if ("failure" in result) {
-  throw new PrismError({ code: "EVALUATION_FAILED", message: result.failure });
-}
+```ts
+import { PrismError } from "@priemskiyyy/prism";
+import type { Evaluation } from "@priemskiyyy/prism";
+
+type Result = { value: unknown } | { failure: string };
+
+export const evaluation = (
+  key: string,
+  result: Result,
+): [string, Evaluation][] => {
+  if ("failure" in result) {
+    throw new PrismError({
+      code: "EVALUATION_FAILED",
+      message: result.failure,
+    });
+  }
+
+  return [[key, { value: result.value }]];
+};
 ```
 
 Correct:
 
-```ts no-check
-if ("failure" in result) {
-  const error = new PrismError({
-    code: "EVALUATION_FAILED",
-    message: result.failure,
-  });
+```ts
+import { PrismError } from "@priemskiyyy/prism";
+import type { Evaluation } from "@priemskiyyy/prism";
 
-  return [[key, { error }]];
-}
+type Result = { value: unknown } | { failure: string };
+
+export const evaluation = (
+  key: string,
+  result: Result,
+): [string, Evaluation][] => {
+  if ("failure" in result) {
+    const error = new PrismError({
+      code: "EVALUATION_FAILED",
+      message: result.failure,
+    });
+
+    return [[key, { error }]];
+  }
+
+  return [[key, { value: result.value }]];
+};
 ```
 
 A thrown error fails the whole read, so every flag keeps its old value and the status becomes `error`. Use `{ error }` for a per-key failure. Source: docs/writing-an-adapter.md#contract.
