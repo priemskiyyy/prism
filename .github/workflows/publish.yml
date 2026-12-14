@@ -1,0 +1,75 @@
+name: publish
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+env:
+  # verify:release parses each changelog entry's date literally, so it must
+  # not depend on where a runner thinks it is.
+  TZ: UTC
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      package: ${{ steps.release.outputs.package }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      # The release tag is `<package>-v<version>`; the script resolves and validates the package.
+      - id: release
+        run: node scripts/verify-release.mjs
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          RELEASE_PRERELEASE: ${{ github.event.release.prerelease }}
+      - run: pnpm install --frozen-lockfile
+      # Builds, lints and tests everything, then packs each package into a
+      # consumer check and stages the tested tarballs in .artifacts/release.
+      - run: pnpm check
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release
+          path: .artifacts/release/
+          if-no-files-found: error
+          retention-days: 14
+  publish:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      # Trusted publishing needs npm 11.5.1 or newer; the bundled npm is not
+      # guaranteed to be, and an older one would look for a token this
+      # workflow deliberately does not have.
+      - name: Ensure npm supports trusted publishing
+        run: npm install --global npm@11
+      - uses: actions/download-artifact@v4
+        with:
+          name: release
+          path: release
+      # Publishes the exact tarball the verify job packed and checked, not a rebuild.
+      - name: Publish the verified package
+        working-directory: release/${{ needs.verify.outputs.package }}
+        env:
+          NPM_TAG: ${{ github.event.release.prerelease && 'next' || 'latest' }}
+        run: |
+          sha256sum --check SHA256SUMS
+          npm publish ./*.tgz --access public --provenance --tag "$NPM_TAG"
