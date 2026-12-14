@@ -113,10 +113,11 @@ export const Composer = () => {
   const uploads = useFlag("uploads");
   const maxFiles = createMemo(() => uploads().maxFiles);
   const details = useFlagDetails("composer");
+  const isPending = createMemo(() => details().resolution === "pending");
 
   return (
     <Switch fallback={<p>Classic composer</p>}>
-      <Match when={details().resolution === "pending"}>
+      <Match when={isPending()}>
         <p>Loading…</p>
       </Match>
       <Match when={modern()}>
@@ -211,11 +212,12 @@ Use the status primitive to render from the runtime's status.
 
 ```tsx
 /** @jsxImportSource solid-js */
-import { Show } from "solid-js";
+import { Show, createMemo } from "solid-js";
 import { usePrism, usePrismStatus } from "@priemskiyyy/prism-solid";
 
 export const FlagsRetry = () => {
   const status = usePrismStatus();
+  const isFailed = createMemo(() => status().state === "error");
   const flags = usePrism();
 
   const retry = () => {
@@ -223,7 +225,7 @@ export const FlagsRetry = () => {
   };
 
   return (
-    <Show when={status().state === "error"}>
+    <Show when={isFailed()}>
       <button type="button" onClick={retry}>
         Retry
       </button>
@@ -351,13 +353,23 @@ Destructuring props, or calling an accessor at the top of a component, reads onc
 
 Wrong:
 
-```tsx no-check
-const modern = useFlag("composer") as Accessor<boolean>;
+```tsx
+/** @jsxImportSource solid-js */
+import type { Accessor } from "solid-js";
+import { useFlag } from "@priemskiyyy/prism-solid";
+
+export const Composer = () => {
+  const modern = useFlag("composer") as Accessor<boolean>;
+
+  return <p>{modern() ? "New" : "Classic"}</p>;
+};
 ```
 
 Correct:
 
-```ts no-check
+```ts
+import type { flags } from "src/flags";
+
 declare module "@priemskiyyy/prism-solid" {
   interface Register {
     prism: typeof flags;
