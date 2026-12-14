@@ -704,6 +704,54 @@
       "evidence": [
         "Changed: docs/installation.md at 2f2237e8deb79cad67be0325b9d94fe01ff05439"
       ]
+    },
+    "source:.github/workflows/publish.yml": {
+      "fingerprint": "2a7b1ed897679bfb7e8f8f71a039b3672fe17338f9b93506c05b51f4d7a4050a",
+      "snapshot": {
+        ".github/workflows/publish.yml": "c87ff072e890c54136aabbad54cda7ba3450a61c93a31260bcaddc5620fc0154"
+      },
+      "head": "75cfaacbfa39c681c20a13ce78b32dab038567fe",
+      "outcome": "no-change",
+      "reason": "Release tooling and its documentation. No skill covers releasing.",
+      "evidence": [
+        "Changed: .github/workflows/publish.yml at 75cfaacbfa39c681c20a13ce78b32dab038567fe"
+      ]
+    },
+    "source:RELEASING.md": {
+      "fingerprint": "e65bb62a0cbd25c85b85d925960a298468448f250891c3ca76754cd19a2e9993",
+      "snapshot": {
+        "RELEASING.md": "2b148f43b21f06538adcd1aea69495ba544f59adcc1c19fe6d4748c7b705848a"
+      },
+      "head": "75cfaacbfa39c681c20a13ce78b32dab038567fe",
+      "outcome": "no-change",
+      "reason": "Release tooling and its documentation. No skill covers releasing.",
+      "evidence": [
+        "Changed: RELEASING.md at 75cfaacbfa39c681c20a13ce78b32dab038567fe"
+      ]
+    },
+    "source:scripts/verify-packages.mjs": {
+      "fingerprint": "f89dd9c63023eca44e4d49c9255a0e9d94954b5a16f345e3f7889fba361020b7",
+      "snapshot": {
+        "scripts/verify-packages.mjs": "a8536ca5f491feb0d26acf74fddffe0f0ebe15e4e37fe2b0120f4b8de8b1497f"
+      },
+      "head": "75cfaacbfa39c681c20a13ce78b32dab038567fe",
+      "outcome": "no-change",
+      "reason": "Release tooling and its documentation. No skill covers releasing.",
+      "evidence": [
+        "Changed: scripts/verify-packages.mjs at 75cfaacbfa39c681c20a13ce78b32dab038567fe"
+      ]
+    },
+    "source:scripts/verify-release.mjs": {
+      "fingerprint": "c8fef76d563a4937983757901e78f34671685510a933ec16811dacc22d464e39",
+      "snapshot": {
+        "scripts/verify-release.mjs": "a260b021be676eba0e6b8037729db766a26c30347b8e72e639a67560fd5029d6"
+      },
+      "head": "75cfaacbfa39c681c20a13ce78b32dab038567fe",
+      "outcome": "no-change",
+      "reason": "Release tooling and its documentation. No skill covers releasing.",
+      "evidence": [
+        "Changed: scripts/verify-release.mjs at 75cfaacbfa39c681c20a13ce78b32dab038567fe"
+      ]
     }
   }
 }
