@@ -184,11 +184,13 @@ skills:
     domain: framework-bindings
     package: packages/solid
     path: skills/solid-flags/SKILL.md
-    description: "Use when reading Prism feature flags in Solid with
-      @priemskiyyy/prism-solid: PrismProvider, the Register augmentation,
-      useFlag and useFlagDetails with keys, accessors or handles, useFlags,
-      usePrismStatus, usePrism for context switches, createMemo selections and
-      keyed resets per context."
+    description: "Use when reading feature flags in Solid components with
+      @priemskiyyy/prism-solid: setting up the provider and typed flag keys,
+      rendering a flag or a value derived from it, showing a loading state while
+      flags load, taking a flag key from a prop, switching the user or workspace
+      from a component, resetting local state per workspace, or showing a retry
+      button. Not for creating or starting the runtime (prism-runtime) or
+      testing components (test-flags)."
     sources:
       - src/index.ts
       - priemskiyyy/prism:docs/solid.md

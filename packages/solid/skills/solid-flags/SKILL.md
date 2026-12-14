@@ -1,10 +1,12 @@
 ---
 name: solid-flags
-description: "Use when reading Prism feature flags in Solid with
-  @priemskiyyy/prism-solid: PrismProvider, the Register augmentation,
-  useFlag and useFlagDetails with keys, accessors or handles, useFlags,
-  usePrismStatus, usePrism for context switches, createMemo selections and
-  keyed resets per context."
+description: "Use when reading feature flags in Solid components with
+  @priemskiyyy/prism-solid: setting up the provider and typed flag keys,
+  rendering a flag or a value derived from it, showing a loading state while
+  flags load, taking a flag key from a prop, switching the user or workspace
+  from a component, resetting local state per workspace, or showing a retry
+  button. Not for creating or starting the runtime (prism-runtime) or
+  testing components (test-flags)."
 metadata:
   purpose: "Teach Solid components to read Prism flags through the primitives, which return accessors bound to the owner's lifetime, instead of copying handle values into signals."
   type: framework
@@ -22,6 +24,14 @@ requires:
 # Prism in Solid
 
 Read declare-flags and prism-runtime first. The runtime is created, started and disposed outside components; the primitives observe it. Requires Solid 1.8+. Every primitive returns an `Accessor` and must run under a reactive owner, such as a component.
+
+## Rules
+
+- Start the runtime at the entry and wrap the app in `PrismProvider` (Setup).
+- Call primitives in the component body, and call accessors where they render (Read flags and derive with `createMemo`).
+- Pass a key that comes from a prop as an accessor, `() => props.flagKey`, and never destructure props (Keys from props stay reactive).
+- Render three or more branches with `<Switch>` and `<Match>` (Read flags and derive with `createMemo`).
+- React to a status or value change with `subscribe` at the entry, never with `createEffect` (Reacting to a value with an effect).
 
 ## Setup
 
@@ -75,7 +85,9 @@ if (root !== null) {
 }
 ```
 
-`PrismProvider` only provides the runtime; it never starts or disposes it. The examples carry `/** @jsxImportSource solid-js */` so they type-check outside a Solid project; a Solid project sets `"jsxImportSource": "solid-js"` in its tsconfig and needs no pragma. The `Register` block types key-based primitives; declaration merging needs `interface`.
+- `PrismProvider` only provides the runtime. It never starts or disposes it.
+- The examples carry `/** @jsxImportSource solid-js */` so they type-check outside a Solid project. A Solid project sets `"jsxImportSource": "solid-js"` in its tsconfig and needs no pragma.
+- The `Register` block types key-based primitives. Declaration merging needs `interface`.
 
 | Primitive        | Returns                                     |
 | ---------------- | ------------------------------------------- |
@@ -88,6 +100,8 @@ if (root !== null) {
 ## Core Patterns
 
 ### Read flags and derive with `createMemo`
+
+Use this in any component that renders flags.
 
 ```tsx
 /** @jsxImportSource solid-js */
@@ -113,9 +127,12 @@ export const Composer = () => {
 };
 ```
 
-Call accessors inside JSX or memos so Solid tracks them. Values keep their references while equal, so a memo over one field notifies only when that field changes.
+- Call accessors inside JSX or memos so Solid tracks them.
+- Values keep their references while equal, so a memo over one field notifies only when that field changes.
 
 ### Keys from props stay reactive
+
+Use an accessor when the flag key comes from a prop.
 
 ```tsx
 /** @jsxImportSource solid-js */
@@ -131,9 +148,12 @@ export const FlagBadge = (props: FlagBadgeProps) => {
 };
 ```
 
-A key can be a literal or an accessor. Passing `props.flagKey` directly reads the prop once; the accessor follows it.
+- A key can be a literal or an accessor.
+- Passing `props.flagKey` directly reads the prop once; the accessor follows it.
 
 ### Switch the context
+
+Use this in the handler of a workspace or account switcher.
 
 ```tsx
 /** @jsxImportSource solid-js */
@@ -158,15 +178,62 @@ export const WorkspaceButton = (props: WorkspaceButtonProps) => {
 };
 ```
 
-Pass the whole context. Every flag resets to its fallback and reads again. A context switch resets flags, not component state: key a subtree on the workspace when its local state belongs to one workspace, with `<Show when={workspaceId()} keyed>{(id) => <WorkspaceView workspaceId={id} />}</Show>`.
+- Pass the whole context. Every flag resets to its fallback and reads again.
+- A context switch resets flags, not component state. When a subtree's local state belongs to one workspace, key it on the workspace: `<Show when={workspaceId()} keyed>{(id) => <WorkspaceView workspaceId={id} />}</Show>`.
 
-### Every flag at once
+### Read every flag at once
 
-`useFlags()` returns an accessor of every flag: `flags().composer`. It notifies when any flag changes; wrap a read in `createMemo` to notify only when that flag does, or use `useFlag`.
+Use `useFlags` only when a component needs most of the flags.
 
-### Status and other runtimes
+```tsx
+/** @jsxImportSource solid-js */
+import { Show, createMemo } from "solid-js";
+import { useFlags } from "@priemskiyyy/prism-solid";
 
-`usePrismStatus()` returns `{ state, refreshing, error? }`; `usePrismStatus(() => otherFlags)` reads another runtime. Handles work without the provider: `useFlag(flags.flag("composer"))`.
+export const Toolbar = () => {
+  const flags = useFlags();
+  const composer = createMemo(() => flags().composer);
+
+  return (
+    <Show when={composer()}>
+      <p>Attach up to {flags().uploads.maxFiles} files</p>
+    </Show>
+  );
+};
+```
+
+- `useFlags()` returns an accessor of every flag, read as `flags().composer`.
+- It notifies when any flag changes. Wrap a read in `createMemo` to notify only when that flag does, or use `useFlag`.
+
+### Show a retry button when flags fail to load
+
+Use the status primitive to render from the runtime's status.
+
+```tsx
+/** @jsxImportSource solid-js */
+import { Show } from "solid-js";
+import { usePrism, usePrismStatus } from "@priemskiyyy/prism-solid";
+
+export const FlagsRetry = () => {
+  const status = usePrismStatus();
+  const flags = usePrism();
+
+  const retry = () => {
+    flags().refresh().catch(reportError);
+  };
+
+  return (
+    <Show when={status().state === "error"}>
+      <button type="button" onClick={retry}>
+        Retry
+      </button>
+    </Show>
+  );
+};
+```
+
+- `usePrismStatus()` returns `{ state, refreshing, error? }`. `usePrismStatus(() => otherFlags)` reads another runtime.
+- Handles work without the provider: `useFlag(flags.flag("composer"))`.
 
 ## Common Mistakes
 
@@ -201,26 +268,116 @@ export const Composer = () => {
 };
 ```
 
-The primitive subscribes under the owner, cleans up with it and reads the snapshot without subscribing during server rendering. Source: docs/solid.md.
+The primitive subscribes under the owner and cleans up with it. During server rendering it reads the snapshot without subscribing. Source: docs/solid.md.
+
+### HIGH: Reacting to a value with an effect
+
+Wrong:
+
+```tsx
+/** @jsxImportSource solid-js */
+import { createEffect } from "solid-js";
+import { usePrismStatus } from "@priemskiyyy/prism-solid";
+
+export const FlagsErrorReporter = () => {
+  const status = usePrismStatus();
+
+  createEffect(() => {
+    const { error } = status();
+
+    if (error !== undefined) {
+      reportError(error);
+    }
+  });
+
+  return null;
+};
+```
+
+Correct:
+
+```ts
+import { flags } from "src/flags";
+
+flags.status.subscribe((status) => {
+  if (status.error !== undefined) {
+    reportError(status.error);
+  }
+});
+```
+
+The effect runs once per mounted component and stops when that component unmounts. App-wide reactions, such as retries, logging and analytics, subscribe once at the entry with `flags.status.subscribe` or a handle's `subscribe`. Primitives are for rendering. Source: docs/runtime.md#handles.
 
 ### HIGH: Destructuring props or reading accessors once
 
-`const { flagKey } = props` or `const value = useFlag("composer")()` at the top of a component reads once and never updates. Keep accessors as functions and call them where they render. Source: docs/solid.md#reading-flags.
+Wrong:
+
+```tsx
+/** @jsxImportSource solid-js */
+import { useFlag, useFlagDetails } from "@priemskiyyy/prism-solid";
+import type { RegisteredKey } from "@priemskiyyy/prism-solid";
+
+type ComposerBadgeProps = { flagKey: RegisteredKey };
+
+export const ComposerBadge = (props: ComposerBadgeProps) => {
+  const { flagKey } = props;
+  const modern = useFlag("composer")();
+  const details = useFlagDetails(flagKey);
+
+  return <span>{modern ? details().resolution : "Classic"}</span>;
+};
+```
+
+Correct:
+
+```tsx
+/** @jsxImportSource solid-js */
+import { useFlag, useFlagDetails } from "@priemskiyyy/prism-solid";
+import type { RegisteredKey } from "@priemskiyyy/prism-solid";
+
+type ComposerBadgeProps = { flagKey: RegisteredKey };
+
+export const ComposerBadge = (props: ComposerBadgeProps) => {
+  const modern = useFlag("composer");
+  const details = useFlagDetails(() => props.flagKey);
+
+  return <span>{modern() ? details().resolution : "Classic"}</span>;
+};
+```
+
+Destructuring props, or calling an accessor at the top of a component, reads once and never updates. Keep accessors as functions and call them where they render. Source: docs/solid.md#reading-flags.
 
 ### HIGH: No `Register` augmentation
 
-Without it, key-based primitives accept any string and return `JsonValue`. Add the `declare module "@priemskiyyy/prism-solid"` block. Source: docs/typescript.md.
+Wrong:
+
+```tsx no-check
+const modern = useFlag("composer") as Accessor<boolean>;
+```
+
+Correct:
+
+```ts no-check
+declare module "@priemskiyyy/prism-solid" {
+  interface Register {
+    prism: typeof flags;
+  }
+}
+```
+
+Without it, key-based primitives accept any string and return `JsonValue`. Add the block in a file the program includes. Source: docs/typescript.md.
 
 ### MEDIUM: Primitives outside an owner
 
-Calling `useFlag` in an event handler or a `setTimeout` has no reactive owner, and the primitive throws "Prism primitives must run within a reactive owner." Call primitives in the component body; read handles at the moment of a decision elsewhere. Source: docs/solid.md.
+Calling `useFlag` in an event handler or a `setTimeout` has no reactive owner, and the primitive throws "Prism primitives must run within a reactive owner." Call primitives in the component body; elsewhere, read handles at the moment of a decision. Source: docs/solid.md.
 
 ### MEDIUM: Key-based reads without a provider
 
-Outside `PrismProvider`, `useFlag("composer")` throws `PrismError` `INVALID_CONFIGURATION`. Wrap the tree, including in tests, or pass a handle. Source: docs/solid.md#status-and-the-instance.
+Outside `PrismProvider`, `useFlag("composer")` throws. The error is a `PrismError` with the code `INVALID_CONFIGURATION`. Wrap the tree, including in tests, or pass a handle. Source: docs/solid.md#status-and-the-instance.
 
 ## Completion
 
-- `tsc --noEmit` passes and `useFlag("…")` autocompletes declared keys.
-- No component copies flag values into signals or starts or disposes the module runtime.
-- A context switch shows fallbacks or skeletons for the new context, then the new values.
+- `tsc --noEmit` passes, and `useFlag("…")` autocompletes declared keys. If it accepts any string, add the `Register` block or include its file in the program.
+- Search components for `createSignal(flags.flag(`, destructured `props`, and accessors called on the line that creates them: there are none. Replace each with a primitive read where it renders.
+- Search for `flags.start` and `flags.dispose`: they appear only at the entry. Move any call made from a component there.
+- Switch the context in the running app: it shows fallbacks or skeletons for the new context, then the new values. If old values stay on screen, a component copied a value into a signal.
