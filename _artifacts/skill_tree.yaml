@@ -134,11 +134,13 @@ skills:
     package: packages/react
     path: skills/react-flags/SKILL.md
     description:
-      "Use when reading Prism feature flags in React or React Native with
-      @priemskiyyy/prism-react: PrismProvider, the Register augmentation,
-      useFlag with keys, handles and selectors, useFlags, useFlagDetails for
-      loading states and variants, usePrismStatus, usePrism for context
-      switches, swapping runtimes, Strict Mode and server rendering."
+      "Use when reading feature flags in React or React Native components
+      with @priemskiyyy/prism-react: setting up the provider and typed flag
+      keys, rendering a flag or one field of it, showing a skeleton while flags
+      load, switching the user or workspace from a component, showing a retry
+      button, recording an experiment exposure, or swapping the runtime without
+      remounting. Not for creating or starting the runtime (prism-runtime) or
+      testing components (test-flags)."
     sources:
       - src/index.ts
       - src/hooks/useFlag.ts
@@ -153,6 +155,9 @@ skills:
       hooks, which subscribe tear-free and re-render only for what a component
       reads, instead of mirroring flags into state or reading handles during
       render.
+    references:
+      - references/react-native.md
+      - references/swapping-runtimes.md
   - name: vue-flags
     slug: vue-flags
     domain: framework-bindings

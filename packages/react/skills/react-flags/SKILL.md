@@ -1,10 +1,12 @@
 ---
 name: react-flags
-description: "Use when reading Prism feature flags in React or React Native
-  with @priemskiyyy/prism-react: PrismProvider, the Register augmentation,
-  useFlag with keys, handles and selectors, useFlags, useFlagDetails for
-  loading states and variants, usePrismStatus, usePrism for context switches,
-  swapping runtimes, Strict Mode and server rendering."
+description: "Use when reading feature flags in React or React Native
+  components with @priemskiyyy/prism-react: setting up the provider and
+  typed flag keys, rendering a flag or one field of it, showing a skeleton
+  while flags load, switching the user or workspace from a component,
+  showing a retry button, recording an experiment exposure, or swapping the
+  runtime without remounting. Not for creating or starting the runtime
+  (prism-runtime) or testing components (test-flags)."
 metadata:
   purpose: "Teach React and React Native components to read Prism flags through the hooks, which subscribe tear-free and re-render only for what a component reads, instead of mirroring flags into state or reading handles during render."
   type: framework
@@ -25,6 +27,14 @@ requires:
 # Prism in React and React Native
 
 Read declare-flags and prism-runtime first: this skill only covers the component side. The runtime is created, started and disposed outside React; the hooks observe it.
+
+## Rules
+
+- Start the runtime at the entry and wrap the tree in `PrismProvider`; the provider never starts or disposes it (Setup).
+- Render a flag with `useFlag(key)`, or with `useFlag(key, selector)` for the part you render (Read one flag, or the part of it you render).
+- Show a skeleton only where the flag's resolution is `pending` (Show a skeleton only where the fallback would flash).
+- Act on a flag change by subscribing to the handle in one effect, never with an effect that watches a hook value (Record an exposure where the user sees the variation).
+- Switch the context and swap runtimes in event handlers, never in effects (Switch the context from a component, and [swapping runtimes](references/swapping-runtimes.md)).
 
 ## Setup
 
@@ -75,19 +85,25 @@ if (root !== null) {
 }
 ```
 
-The `Register` block makes key-based hooks autocomplete declared keys and return each flag's schema type; write it once, in a file the TypeScript program includes. Declaration merging needs `interface`, so a lint rule that bans interfaces needs an exception on that line. `PrismProvider` only puts the runtime in context: it never starts, stops or disposes it. Requires React 18.2+ (React 19 included); React Native and Expo use the same package.
+- The `Register` block makes key-based hooks autocomplete declared keys and return each flag's schema type. Write it once, in a file the TypeScript program includes.
+- Declaration merging needs `interface`, so a lint rule that bans interfaces needs an exception on that line.
+- `PrismProvider` only puts the runtime in context. It never starts, stops or disposes it.
+- Requires React 18.2+, React 19 included. React Native and Expo use the same package.
+- A handle, as in `useFlag(flags.flag("composer"))`, carries its own types and needs no provider. Use one for a second runtime, or for a widget rendered outside the provider's tree.
 
-| Hook             | Returns                                   | Needs the provider    |
-| ---------------- | ----------------------------------------- | --------------------- |
-| `useFlag`        | a flag's value, or a selection of it      | for keys, not handles |
-| `useFlags`       | every flag by declaration key             | yes                   |
-| `useFlagDetails` | `{ value, resolution, variant?, error? }` | for keys, not handles |
-| `usePrismStatus` | `{ state, refreshing, error? }`           | without an argument   |
-| `usePrism`       | the runtime                               | yes                   |
+| Hook             | Returns                                   | Needs the provider             |
+| ---------------- | ----------------------------------------- | ------------------------------ |
+| `useFlag`        | a flag's value, or a selection of it      | Yes for a key, no for a handle |
+| `useFlags`       | every flag by declaration key             | Yes                            |
+| `useFlagDetails` | `{ value, resolution, variant?, error? }` | Yes for a key, no for a handle |
+| `usePrismStatus` | `{ state, refreshing, error? }`           | Yes, unless you pass a runtime |
+| `usePrism`       | the runtime                               | Yes                            |
 
 ## Core Patterns
 
 ### Read one flag, or the part of it you render
+
+Use this in any component that renders a flag.
 
 ```tsx
 import { useFlag } from "@priemskiyyy/prism-react";
@@ -100,9 +116,13 @@ export const Composer = () => {
 };
 ```
 
-`useFlag` re-renders when the value changes. With a selector it re-renders only when the selection changes, compared with `Object.is`; values keep their references while equal, so selecting a field or an object branch is cheap.
+- `useFlag` re-renders when the value changes.
+- With a selector it re-renders only when the selection changes, compared with `Object.is`.
+- Values keep their references while equal, so selecting a field or an object branch is cheap.
 
 ### Read several flags with `useFlags`
+
+Use this when one component reads several flags.
 
 ```tsx
 import { useFlags } from "@priemskiyyy/prism-react";
@@ -118,9 +138,14 @@ export const Toolbar = () => {
 };
 ```
 
-The component re-renders only when a flag it read changes: reading `composer` subscribes it to `composer`, and a change to `layout` does not render it. A flag read once stays subscribed while mounted, so conditional reads are safe. The object can be passed to children; their reads subscribe the component that called `useFlags`, and every read returns the current value. Keys are declaration keys, never provider keys.
+- The component re-renders only when a flag it read changes. Reading `composer` subscribes it to `composer`, and a change to `layout` does not render it.
+- A flag read once stays subscribed while mounted, so conditional reads are safe.
+- The object can be passed to children. Their reads subscribe the component that called `useFlags`, and every read returns the current value.
+- Keys are declaration keys, never provider keys.
 
 ### Show a skeleton only where the fallback would flash
+
+Use this only where showing the fallback first and the real value a moment later would look broken.
 
 ```tsx
 import { useFlag, useFlagDetails } from "@priemskiyyy/prism-react";
@@ -137,9 +162,20 @@ export const Inbox = () => {
 };
 ```
 
-Most flags need no loading state, because the fallback is a valid value. `pending` lasts until the first read for the current context, including after a context switch. Resolutions: `pending`, `resolved`, `missing` (provider has no such key), `error` (provider error or schema rejection, value is the fallback), `override`.
+- Most flags need no loading state, because the fallback is a valid value.
+- `pending` lasts until the first read for the current context, including after a context switch.
+
+| Resolution | Means                                                             |
+| ---------- | ----------------------------------------------------------------- |
+| `pending`  | No read has landed for the current context yet                    |
+| `resolved` | The provider's value passed the schema                            |
+| `missing`  | The provider has no such key                                      |
+| `error`    | A provider error or a schema rejection; the value is the fallback |
+| `override` | A local override is installed                                     |
 
 ### Switch the context from a component
+
+Use this in the handler of a workspace or account switcher.
 
 ```tsx
 import { usePrism } from "@priemskiyyy/prism-react";
@@ -163,9 +199,13 @@ export const WorkspaceSwitcher = ({ session }: WorkspaceSwitcherProps) => {
 };
 ```
 
-Pass the whole context. Every flag resets to its fallback and reads again, and the hooks render the reset and the new values as two batches, never one render per flag. Local state that belongs to the old workspace still needs a `key` on its subtree.
+- Pass the whole context. Every flag resets to its fallback and reads again.
+- The hooks render the reset and the new values as two batches, never one render per flag.
+- Local state that belongs to the old workspace still needs a `key` on its subtree.
 
-### React to the runtime's status
+### Show a retry button when flags fail to load
+
+Use this to let the user retry; rendering from the status is a hook's job.
 
 ```tsx
 import { usePrism, usePrismStatus } from "@priemskiyyy/prism-react";
@@ -186,9 +226,12 @@ export const FlagsRetry = () => {
 };
 ```
 
-`usePrismStatus(otherFlags)` reads a runtime you pass instead of the provided one.
+- `usePrismStatus(otherFlags)` reads a runtime you pass instead of the provided one.
+- Retrying automatically is not a component's job: subscribe at the entry instead (Reacting to a value with an effect).
 
 ### Take a flag key as a prop
+
+Use this for generic components, such as a badge that shows any flag.
 
 ```tsx
 import { useFlagDetails } from "@priemskiyyy/prism-react";
@@ -203,24 +246,12 @@ export const FlagBadge = ({ flagKey }: FlagBadgeProps) => {
 };
 ```
 
-`RegisteredKey`, `RegisteredValue<K>`, `RegisteredValues`, `RegisteredFlags`, `RegisteredContext` and `RegisteredPrism` derive from the registration.
-
-### Read a runtime that is not the provided one
-
-```tsx
-import { useFlag } from "@priemskiyyy/prism-react";
-import { flags } from "src/flags";
-
-export const Banner = () => {
-  const composer = useFlag(flags.flag("composer"));
-
-  return composer ? <p>Try the new composer</p> : null;
-};
-```
-
-Handles carry their own types and need no provider, which suits a second runtime or a widget rendered outside the tree.
+- These types all derive from the registration: `RegisteredKey`, `RegisteredValue<K>` and `RegisteredValues`.
+- So do `RegisteredFlags`, `RegisteredContext` and `RegisteredPrism`.
 
 ### Record an exposure where the user sees the variation
+
+Use this for an experiment that needs an exposure event when the variation is on screen.
 
 ```tsx
 import { useEffect } from "react";
@@ -250,70 +281,10 @@ export const LayoutExposure = () => {
 };
 ```
 
-Reads through LaunchDarkly, PostHog, Statsig and Unleash record no exposure, so a flag declared but never rendered stays out of experiment results. Subscribe to the handle's `details` instead of watching hook values in an effect: the listener runs once per change, without waiting for a render. `subscribe` does not replay, so record the current details first. Track the value as well as `variant`: LaunchDarkly reports no variant, and a value that changes while resolved is a new exposure. Import the tracker rather than taking it as a prop, so the effect runs again only when the runtime changes; with a tracker from props or context, React 19.2 projects wrap `recordExposure` in `useEffectEvent`. Branch rendering on the typed value, not on `variant`.
-
-### Swap the runtime without remounting
-
-```tsx
-import { useState } from "react";
-import type { ReactNode } from "react";
-import { PrismProvider } from "@priemskiyyy/prism-react";
-import type { RegisteredPrism } from "@priemskiyyy/prism-react";
-
-type Environment = "production" | "staging";
-
-type FlagsRootProps = {
-  initialRuntime: RegisteredPrism;
-  createRuntime: (environment: Environment) => RegisteredPrism;
-  children: ReactNode;
-};
-
-export const FlagsRoot = ({
-  initialRuntime,
-  createRuntime,
-  children,
-}: FlagsRootProps) => {
-  const [runtime, setRuntime] = useState(initialRuntime);
-
-  const switchToStaging = () => {
-    const staging = createRuntime("staging");
-
-    staging
-      .start({ context: { userId: "user-1", workspaceId: "acme" } })
-      .catch(reportError);
-    runtime.dispose().catch(reportError);
-    setRuntime(staging);
-  };
-
-  return (
-    <PrismProvider flags={runtime}>
-      <button type="button" onClick={switchToStaging}>
-        Staging flags
-      </button>
-      {children}
-    </PrismProvider>
-  );
-};
-```
-
-Giving the provider another runtime moves every hook to it. Start the new runtime and dispose the old one in the handler that replaces it, not in an effect: Strict Mode runs effects and their cleanups twice, and `start` on a disposed runtime rejects with `DISPOSED`. The first runtime starts at the entry, as in Setup, and comes in as `initialRuntime`. Give both runtimes the same definitions so the registered types stay true.
-
-### React Native
-
-Use the same hooks. Refresh when the app returns to the foreground, either in the runtime's `updates` option or at the entry:
-
-```ts
-import { AppState } from "react-native";
-import { flags } from "src/flags";
-
-AppState.addEventListener("change", (state) => {
-  if (state === "active") {
-    flags.refresh().catch(reportError);
-  }
-});
-```
-
-For pull to refresh, `await flags.refresh()` from `usePrism()`; it resolves when values that started after the pull are on screen.
+- Reads through LaunchDarkly, PostHog, Statsig and Unleash record no exposure, so a flag declared but never rendered stays out of experiment results.
+- Subscribe to the handle's `details` instead of watching hook values in an effect: the listener runs once per change, without waiting for a render. `subscribe` does not replay, so record the current details first.
+- Track the value as well as `variant`. LaunchDarkly reports no variant, and a value that changes while resolved is a new exposure. Branch rendering on the typed value, not on `variant`.
+- Import the tracker rather than taking it as a prop, so the effect runs again only when the runtime changes. With a tracker from props or context, React 19.2 projects wrap `recordExposure` in `useEffectEvent`.
 
 ## Common Mistakes
 
@@ -346,27 +317,154 @@ export const Composer = () => {
 };
 ```
 
-The state copy misses a change between render and effect, tears under concurrent rendering and duplicates what the hook already does with `useSyncExternalStore`. Source: docs/react.md#rendering-behavior.
-
-### HIGH: Reading a handle during render
-
-`const modern = flags.flag("composer").get()` in a component body renders the current value once and never updates. Use `useFlag("composer")`, or `useFlag(flags.flag("composer"))` for a handle. `get()` belongs in event handlers, routers and API clients. Source: docs/runtime.md#reading-outside-components.
-
-### HIGH: No `Register` augmentation
-
-Without it `useFlag` accepts any string and returns `JsonValue`, which tempts casts like `useFlag("composer") as boolean`. Add the `declare module "@priemskiyyy/prism-react"` block (for a per-request runtime, register `Prism<typeof definitions, AppContext>`) and make sure the file is part of the program. Source: docs/typescript.md#registering-your-prism.
-
-### HIGH: Starting or disposing in a shared component
-
-`useEffect(() => { flags.start(...); return () => flags.dispose(); }, [])` in `App` disposes the module runtime when `App` unmounts, and Strict Mode's effect replay then calls `start` on the disposed runtime, which rejects with `DISPOSED`. Start a module-level runtime at the entry, where the first context is known; a component that swaps runtimes starts the new one and disposes the old one in the handler that replaces it (Swap the runtime). Source: docs/react.md.
-
-### HIGH: Spreading the `useFlags` object
-
-`{...useFlags()}`, `Object.values(useFlags())` or `JSON.stringify(useFlags())` read every flag, so the component re-renders on any change. Destructure the flags you use. Source: docs/react.md#useflags.
+The state copy misses a change between render and effect, and tears under concurrent rendering. It duplicates what the hook already does with `useSyncExternalStore`. Source: docs/react.md#rendering-behavior.
 
 ### HIGH: Reacting to a value with an effect
 
-`const state = usePrismStatus((status) => status.state)` followed by `useEffect(() => { if (state === "error") retry(); }, [state])` acts a render late, fires on mount, runs once per mounted copy and stops when the component unmounts. Subscribe instead: app-wide reactions (retries, logging, analytics) call `flags.status.subscribe` or `handle.subscribe` once at the entry; a component reaction subscribes to the handle in one effect, as in Record an exposure. Hooks are for rendering. Source: docs/runtime.md#handles.
+Wrong:
+
+```tsx
+import { useEffect } from "react";
+import { usePrismStatus } from "@priemskiyyy/prism-react";
+
+export const FlagsErrorReporter = () => {
+  const error = usePrismStatus((status) => status.error);
+
+  useEffect(() => {
+    if (error !== undefined) {
+      reportError(error);
+    }
+  }, [error]);
+
+  return null;
+};
+```
+
+Correct:
+
+```ts
+import { flags } from "src/flags";
+
+flags.status.subscribe((status) => {
+  if (status.error !== undefined) {
+    reportError(status.error);
+  }
+});
+```
+
+The effect acts a render late, fires on mount, runs once per mounted copy and stops when the component unmounts. App-wide reactions, such as retries, logging and analytics, call `flags.status.subscribe` or `handle.subscribe` once at the entry. A component reaction subscribes to the handle in one effect, as in Record an exposure where the user sees the variation. Hooks are for rendering. Source: docs/runtime.md#handles.
+
+### HIGH: Reading a handle during render
+
+Wrong:
+
+```tsx
+import { flags } from "src/flags";
+
+export const Composer = () => {
+  const modern = flags.flag("composer").get();
+
+  return modern ? <p>New</p> : <p>Classic</p>;
+};
+```
+
+Correct:
+
+```tsx
+import { useFlag } from "@priemskiyyy/prism-react";
+import { flags } from "src/flags";
+
+export const Composer = () => {
+  const modern = useFlag(flags.flag("composer"));
+
+  return modern ? <p>New</p> : <p>Classic</p>;
+};
+```
+
+`get()` in a component body renders the current value once and never updates. Use `useFlag("composer")`, or `useFlag(handle)` for a handle. `get()` belongs in event handlers, routers and API clients. Source: docs/runtime.md#reading-outside-components.
+
+### HIGH: No `Register` augmentation
+
+Wrong:
+
+```tsx no-check
+const modern = useFlag("composer") as boolean;
+```
+
+Correct:
+
+```ts no-check
+declare module "@priemskiyyy/prism-react" {
+  interface Register {
+    prism: typeof flags;
+  }
+}
+```
+
+Without the augmentation, `useFlag` accepts any string and returns `JsonValue`, which tempts casts. Add the block in a file that is part of the program. For a per-request runtime, register the type `Prism<typeof definitions, AppContext>` instead of an instance. Source: docs/typescript.md#registering-your-prism.
+
+### HIGH: Starting or disposing in a shared component
+
+Wrong:
+
+```tsx
+import { useEffect } from "react";
+import { flags } from "src/flags";
+
+export const App = () => {
+  useEffect(() => {
+    flags
+      .start({ context: { userId: "user-1", workspaceId: "acme" } })
+      .catch(reportError);
+
+    return () => {
+      flags.dispose().catch(reportError);
+    };
+  }, []);
+
+  return <main />;
+};
+```
+
+Correct:
+
+```ts
+import { flags } from "src/flags";
+
+flags
+  .start({ context: { userId: "user-1", workspaceId: "acme" } })
+  .catch(reportError);
+```
+
+The cleanup disposes the module runtime when `App` unmounts. Strict Mode's effect replay then calls `start` on the disposed runtime, which rejects with `DISPOSED`. Start a module-level runtime at the entry, where the first context is known. A component that swaps runtimes starts the new one and disposes the old one in the handler that replaces it ([swapping runtimes](references/swapping-runtimes.md)). Source: docs/react.md.
+
+### HIGH: Spreading the `useFlags` object
+
+Wrong:
+
+```tsx
+import { useFlags } from "@priemskiyyy/prism-react";
+
+export const Toolbar = () => {
+  const flags = { ...useFlags() };
+
+  return flags.composer ? <p>Up to {flags.uploads.maxFiles} files</p> : null;
+};
+```
+
+Correct:
+
+```tsx
+import { useFlags } from "@priemskiyyy/prism-react";
+
+export const Toolbar = () => {
+  const { composer, uploads } = useFlags();
+
+  return composer ? <p>Up to {uploads.maxFiles} files</p> : null;
+};
+```
+
+Spreading the object reads every flag, so the component re-renders on any change. `Object.values(useFlags())` and `JSON.stringify(useFlags())` do the same. Destructure the flags you use. Source: docs/react.md#useflags.
 
 ### MEDIUM: Selectors that build a new object
 
@@ -378,6 +476,12 @@ They throw `PrismError` `INVALID_CONFIGURATION` "Reading flags by key needs a Pr
 
 ## Completion
 
-- Hovering `useFlag("…")` shows the declared keys and the schema type; an undeclared key is a compile error.
-- No component calls `flags.flag(...).get()` during render, mirrors a flag into `useState`, reacts to a hook value in an effect, or starts or disposes the module runtime.
-- Switching the context in the running app re-renders each flag-reading component at most twice (reset, then values).
+- Hover `useFlag("…")`: it shows the declared keys and the schema type, and an undeclared key is a compile error. If it accepts any string, add the `Register` block or include its file in the program.
+- Search components for handle `.get()` calls, `useState` seeded from a flag, and `useEffect` blocks that depend on a Prism hook value: there are none. Replace each with a hook, or with a details subscription for a reaction.
+- Search for `flags.start` and `flags.dispose`: they appear only at the entry and in runtime swap handlers. Move any other call there.
+- Switch the context in the running app with the React DevTools profiler open: each flag-reading component re-renders at most twice, once for the reset and once for the values. More renders point at a selector that builds a new object or a spread `useFlags` object.
+
+## References
+
+- Read [swapping runtimes](references/swapping-runtimes.md) before giving the provider another runtime, such as when moving a running app to another provider or environment.
+- Read [React Native](references/react-native.md) when the app runs on React Native or Expo, to refresh on foreground and pull to refresh.
