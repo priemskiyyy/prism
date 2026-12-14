@@ -150,30 +150,31 @@ Prism's LaunchDarkly, PostHog, Statsig and Unleash reads record no evaluation ev
 
 ```tsx
 import { useEffect } from "react";
-import { useFlag, useFlagDetails } from "@priemskiyyy/prism-react";
+import { usePrism } from "@priemskiyyy/prism-react";
+import { exposeInboxLayout } from "src/experiments";
 
-export const LayoutExposure = ({
-  expose,
-}: {
-  expose: (layout: "classic" | "split") => void;
-}) => {
-  const layout = useFlag("inboxLayout");
-  const resolution = useFlagDetails(
-    "inboxLayout",
-    (details) => details.resolution,
-  );
+export const LayoutExposure = () => {
+  const details = usePrism().flag("inboxLayout").details;
 
   useEffect(() => {
-    if (resolution === "resolved") {
-      expose(layout);
-    }
-  }, [resolution, layout, expose]);
+    const recordExposure = () => {
+      if (details.get().resolution !== "resolved") {
+        return;
+      }
+
+      exposeInboxLayout();
+    };
+
+    recordExposure();
+
+    return details.subscribe(recordExposure);
+  }, [details]);
 
   return null;
 };
 ```
 
-Pass `() => client.variation("inbox-layout", "classic")` for LaunchDarkly or `() => posthog.getFeatureFlag("inbox-layout")` for PostHog as `expose`. The effect runs again when the value changes, because the user then sees a new variation.
+`exposeInboxLayout` makes the SDK's tracking call: `client.variation("inbox-layout", "classic")` for LaunchDarkly, `posthog.getFeatureFlag("inbox-layout")` for PostHog. The listener runs again when the value changes, because the user then sees a new variation. `subscribe` does not replay, so the effect records the current details first. Import the call rather than taking it as a prop, so the effect runs again only when the runtime changes; with a callback from props or context, React 19.2 projects wrap `recordExposure` in `useEffectEvent`.
 
 ### Switch providers behind a flag
 

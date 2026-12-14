@@ -38,13 +38,14 @@ Narrow with `error instanceof PrismError` and branch on `error.code`, never on t
 Provider change events and `updates` already trigger the next read. For a provider that goes quiet, retry from the status:
 
 ```ts
+import type { PrismStatus } from "@priemskiyyy/prism";
 import { flags } from "src/flags";
 
 export const retryWithBackoff = () => {
   let attempt = 0;
   let timer: ReturnType<typeof setTimeout> | undefined;
 
-  const unsubscribe = flags.status.subscribe((status) => {
+  const retry = (status: PrismStatus) => {
     if (status.state === "ready") {
       attempt = 0;
 
@@ -61,7 +62,11 @@ export const retryWithBackoff = () => {
     timer = setTimeout(() => {
       flags.refresh().catch(() => {});
     }, delay);
-  });
+  };
+
+  retry(flags.status.get());
+
+  const unsubscribe = flags.status.subscribe(retry);
 
   return () => {
     clearTimeout(timer);
@@ -70,7 +75,7 @@ export const retryWithBackoff = () => {
 };
 ```
 
-Each failed attempt publishes a new error status, which schedules the next attempt with twice the delay; a successful read resets the counter. The returned function cancels a scheduled retry and stops listening.
+The `catch` is empty on purpose: a failed attempt publishes its error as a new status, which schedules the next attempt with twice the delay; a successful read resets the counter. `subscribe` does not replay, so the current status is checked first, in case a read already failed. The returned function cancels a scheduled retry and stops listening.
 
 ## Timeouts
 

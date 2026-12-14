@@ -48,7 +48,7 @@ import type { AppContext } from "src/flags";
 
 type Definitions = typeof definitions;
 
-const HYDRATED_KEYS: FlagKey<Definitions>[] = ["composer", "uploads"];
+const HYDRATED_KEYS = ["composer", "uploads"] satisfies FlagKey<Definitions>[];
 
 export const snapshot = (server: Prism<Definitions, AppContext>) =>
   server.values.get();

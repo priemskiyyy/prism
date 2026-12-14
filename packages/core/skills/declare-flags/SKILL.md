@@ -137,8 +137,8 @@ const definitions = {
 type Key = FlagKey<typeof definitions>;
 type Theme = InferFlag<(typeof definitions)["theme"]>;
 
-const themeKey: Key = "theme";
-const darkTheme: Theme = "dark";
+const themeKey = "theme" satisfies Key;
+const darkTheme = "dark" satisfies Theme;
 ```
 
 In components, the bindings' registered types (`RegisteredKey`, `RegisteredValue<K>`) do the same; see the framework skills.
@@ -149,13 +149,14 @@ Values are JSON: strings, finite numbers, booleans, `null`, arrays and plain obj
 
 ```ts
 import { flag } from "@priemskiyyy/prism";
+import type { InferFlag } from "@priemskiyyy/prism";
 import { z } from "zod";
 
 export const sale = {
   saleEndsAt: flag(z.iso.datetime().nullable(), { fallback: null }),
 };
 
-export const saleEnd = (value: string | null) =>
+export const saleEnd = (value: InferFlag<typeof sale.saleEndsAt>) =>
   value === null ? undefined : new Date(value);
 ```
 
@@ -208,13 +209,15 @@ Correct:
 
 ```ts
 import { flag } from "@priemskiyyy/prism";
+import type { InferFlag } from "@priemskiyyy/prism";
 import { z } from "zod";
 
 export const limits = {
   maxFiles: flag(z.string().regex(/^\d+$/), { fallback: "3" }),
 };
 
-export const maxFiles = (value: string) => Number.parseInt(value, 10);
+export const maxFiles = (value: InferFlag<typeof limits.maxFiles>) =>
+  Number.parseInt(value, 10);
 ```
 
 The fallback goes through the schema like a provider value, so the schema's output must pass the schema again. `"20" → 20` does not, and `flag` throws `INVALID_CONFIGURATION` when the module loads. Normalizations that keep the type (`trim`, `toLowerCase`, `default`) are fine. Source: docs/schemas.md#transforms-and-defaults.

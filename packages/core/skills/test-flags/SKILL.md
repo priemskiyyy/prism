@@ -43,7 +43,7 @@ import { definitions } from "src/flags";
 import type { AppContext } from "src/flags";
 
 const Composer = () =>
-  useFlag("composer") ? <p>New composer</p> : <p>Classic</p>;
+  useFlag("composer") ? <h1>New composer</h1> : <h1>Classic composer</h1>;
 
 const runtimes = new Set<Prism<typeof definitions, AppContext>>();
 
@@ -72,7 +72,7 @@ afterEach(async () => {
 test("shows the new composer when the flag is on", async () => {
   await renderWithFlags({ "new-composer": true });
 
-  expect(screen.getByText("New composer")).toBeTruthy();
+  expect(screen.getByRole("heading").textContent).toBe("New composer");
 });
 ```
 
@@ -161,10 +161,10 @@ const Inbox = () => {
   const layout = useFlag("layout");
 
   if (resolution === "pending") {
-    return <p>Loading</p>;
+    return <p role="status">Loading</p>;
   }
 
-  return <p>{layout} inbox</p>;
+  return <h1>{layout} inbox</h1>;
 };
 
 test("shows a skeleton until the flags are known", async () => {
@@ -179,13 +179,13 @@ test("shows a skeleton until the flags are known", async () => {
       <Inbox />
     </PrismProvider>,
   );
-  expect(screen.getByText("Loading")).toBeTruthy();
+  expect(screen.getByRole("status").textContent).toBe("Loading");
 
   await vi.waitFor(() => expect(adapter.controller.reads).toHaveLength(1));
   adapter.controller.reads[0]?.resolve({ layout: { value: "split" } });
   await started;
 
-  expect(await screen.findByText("split inbox")).toBeTruthy();
+  expect((await screen.findByRole("heading")).textContent).toBe("split inbox");
   await flags.dispose();
 });
 

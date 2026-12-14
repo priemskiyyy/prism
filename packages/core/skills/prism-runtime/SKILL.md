@@ -41,6 +41,14 @@ import { z } from "zod";
 
 export type AppContext = { userId: string; workspaceId: string };
 
+const EvaluationsResponse = z.record(
+  z.string(),
+  z.union([
+    z.object({ value: z.json(), variant: z.string().optional() }),
+    z.object({ error: z.string() }),
+  ]),
+);
+
 export const flags = new Prism({
   flags: {
     composer: flag(z.boolean(), { fallback: false, key: "new-composer" }),
@@ -57,7 +65,7 @@ export const flags = new Prism({
         signal,
       });
 
-      return response.json();
+      return EvaluationsResponse.parse(await response.json());
     },
   }),
 });
@@ -72,7 +80,7 @@ flags
   .catch(reportError);
 ```
 
-Constructing opens nothing and reads nothing. `start` opens the adapter, identifies the context and reads every flag; until that read lands, every flag holds its fallback. The context type comes from the adapter, so `start` and `context` accept only that shape. Create one runtime per browser or mobile app, at module scope; one per request on a server.
+Constructing opens nothing and reads nothing. `start` opens the adapter, identifies the context and reads every flag; until that read lands, every flag holds its fallback. The context type comes from the adapter, so `start` and `context` accept only that shape. The response is untrusted, so parse it before returning it; the http-adapter skill maps failed responses to error codes. Create one runtime per browser or mobile app, at module scope; one per request on a server.
 
 | Option    | Meaning                                                                      |
 | --------- | ---------------------------------------------------------------------------- |
@@ -201,13 +209,10 @@ import { flags } from "src/flags";
 
 const release = flags.flag("composer").override(true);
 
-flags.flag("composer").details.get().resolution;
-// "override"
-
 release();
 ```
 
-The override passes through the schema (a rejected value throws `VALIDATION` and changes nothing), lives only in this runtime, works before `start`, and is cleared by a context switch. Releasing an override that a newer one replaced does nothing. Keep URL-driven overrides out of production builds or behind an allow list; they bypass targeting.
+Until `release()`, the flag reads `true` with the resolution `override`. The override passes through the schema (a rejected value throws `VALIDATION` and changes nothing), lives only in this runtime, works before `start`, and is cleared by a context switch. Releasing an override that a newer one replaced does nothing. Keep URL-driven overrides out of production builds or behind an allow list; they bypass targeting.
 
 ### Handle failures without breaking the page
 
@@ -255,10 +260,12 @@ Wrong:
 ```ts
 import { flags } from "src/flags";
 
-let enabled = flags.flag("composer").get();
+const showComposer = (enabled: boolean) => {
+  document.body.toggleAttribute("data-composer", enabled);
+};
 
 setInterval(() => {
-  enabled = flags.flag("composer").get();
+  showComposer(flags.flag("composer").get());
 }, 1_000);
 ```
 
@@ -267,14 +274,18 @@ Correct:
 ```ts
 import { flags } from "src/flags";
 
-let enabled = flags.flag("composer").get();
+const composer = flags.flag("composer");
 
-const stop = flags.flag("composer").subscribe((value) => {
-  enabled = value;
-});
+const showComposer = (enabled: boolean) => {
+  document.body.toggleAttribute("data-composer", enabled);
+};
+
+showComposer(composer.get());
+
+const stop = composer.subscribe(showComposer);
 ```
 
-Polling misses changes between ticks and runs forever; the subscription runs exactly once per change and stops with `stop()`. The same applies to mirroring a flag into framework state with an effect: use the binding's hook or store. Source: docs/runtime.md#handles.
+Polling misses changes between ticks and runs forever; the subscription runs exactly once per change and stops with `stop()`. It does not replay, so apply the current value first. The same holds in components: render through the binding's hook or store instead of mirroring a flag into state, and subscribe to the handle or the status instead of acting on a hook value in an effect. Source: docs/runtime.md#handles.
 
 ### HIGH: Expecting `subscribe` to replay
 
