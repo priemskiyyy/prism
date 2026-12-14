@@ -102,10 +102,13 @@ Use this in any component that renders flags.
 
   const modern = flagStore("composer");
   const maxFiles = flagStore("uploads", (uploads) => uploads.maxFiles);
-  const composer = flagDetailsStore("composer");
+  const isPending = flagDetailsStore(
+    "composer",
+    (details) => details.resolution === "pending",
+  );
 </script>
 
-{#if $composer.resolution === "pending"}
+{#if $isPending}
   <p>Loading…</p>
 {:else if $modern}
   <p>New composer, {$maxFiles} files</p>
@@ -172,11 +175,11 @@ Use the status store to render from the runtime's status.
 <script lang="ts">
   import { getPrism, prismStatusStore } from "@priemskiyyy/prism-svelte";
 
-  const status = prismStatusStore();
+  const isFailed = prismStatusStore((status) => status.state === "error");
   const flags = getPrism();
 </script>
 
-{#if $status.state === "error"}
+{#if $isFailed}
   <button onclick={() => flags.refresh().catch(reportError)}>Retry</button>
 {/if}
 ```
@@ -218,19 +221,25 @@ Use this in the handler of a workspace or account switcher.
 
 Wrong:
 
-```svelte no-check
+```svelte
 <script lang="ts">
   import { flags } from "src/flags";
 
   let modern = $state(flags.flag("composer").get());
 
-  $effect(() => flags.flag("composer").subscribe((value) => (modern = value)));
+  $effect(() =>
+    flags.flag("composer").subscribe((value) => {
+      modern = value;
+    }),
+  );
 </script>
+
+<p>{modern ? "New" : "Classic"}</p>
 ```
 
 Correct:
 
-```svelte no-check
+```svelte
 <script lang="ts">
   import { flagStore } from "@priemskiyyy/prism-svelte";
 
@@ -301,13 +310,22 @@ A key-based store reads the runtime from the context `setPrism` set. That contex
 
 Wrong:
 
-```ts no-check
-const modern = flagStore("composer") as Readable<boolean>;
+```svelte
+<script lang="ts">
+  import type { Readable } from "svelte/store";
+  import { flagStore } from "@priemskiyyy/prism-svelte";
+
+  const modern = flagStore("composer") as Readable<boolean>;
+</script>
+
+<p>{$modern ? "New" : "Classic"}</p>
 ```
 
 Correct:
 
-```ts no-check
+```ts
+import type { flags } from "src/flags";
+
 declare module "@priemskiyyy/prism-svelte" {
   interface Register {
     prism: typeof flags;
