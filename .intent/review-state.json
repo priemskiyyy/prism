@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "baseline": "71dcef6d50aabbb2ca3cc5ec2aa941be51360475",
+  "baseline": "11337f516f176190da70c32a2faefee11bb3f9a6",
   "items": {
     "skill:packages/adapters/http/skills/http-adapter/SKILL.md": {
       "fingerprint": "0773e26c0529c6a33398daae99bb65d8f06e827cb5bbf6ce95b794df83faee5f",
@@ -9,7 +9,7 @@
         "packages/adapters/http/skills/http-adapter/SKILL.md": "fde37e5fe0955fafab8c483d393ad3bc8bcd4e1efec115a1ef753ec54312f5a7",
         "packages/adapters/http/src/http.ts": "4918bff4b69082197a96ca872fbf85e70d15a4dbb90736cd7d5557dc16ae1d4c"
       },
-      "head": "d9123ba4c8c8d8f7218bd353c448b642550ca4f4",
+      "head": "9dac36f1386b2b3227e9e33957db541e5740b6b9",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -67,7 +67,7 @@
         "packages/core/skills/declare-flags/SKILL.md": "1c90b6fdc224dc0145fe5c403fa9e743debabda88b2d84c3dbabef92174b5f02",
         "packages/core/src/flag.ts": "92623725e103fd36e435f9f91153f5c128eb038f21aea9faf8e7974bc582a330"
       },
-      "head": "d9123ba4c8c8d8f7218bd353c448b642550ca4f4",
+      "head": "9dac36f1386b2b3227e9e33957db541e5740b6b9",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -83,7 +83,7 @@
         "docs/react.md": "378b81fa161e9a1fbf6d5db4b593ed1c69886f911e0c6da2ad4b98bee58372ad",
         "packages/core/skills/migrate-to-prism/SKILL.md": "d9d4e018c11e9c4c6455eccd2cd907b37eeffdc0e58f6d9d92067d0f74819388"
       },
-      "head": "d9123ba4c8c8d8f7218bd353c448b642550ca4f4",
+      "head": "9dac36f1386b2b3227e9e33957db541e5740b6b9",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -106,7 +106,7 @@
         "packages/core/skills/prism-runtime/references/server-rendering.md": "b0fa5e1f2cff5a07580301341338a60c275166dc6f6985a01ea6faa1fd448637",
         "packages/core/src/Prism.ts": "3766094be11c0f715c99862ca8c6c694222170b338f473a236f6df7190bf973f"
       },
-      "head": "d9123ba4c8c8d8f7218bd353c448b642550ca4f4",
+      "head": "9dac36f1386b2b3227e9e33957db541e5740b6b9",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -122,7 +122,7 @@
         "packages/core/skills/test-flags/SKILL.md": "0c387205bc8a08c86fef4cc2f8ca27a6f80602829cca3f3482b8f59b8f0c0257",
         "packages/core/src/mock.ts": "5f51a7570384116c7b1a9a2e64dd2f11af5d63d65edf141fcadfbff10d8e7053"
       },
-      "head": "d9123ba4c8c8d8f7218bd353c448b642550ca4f4",
+      "head": "9dac36f1386b2b3227e9e33957db541e5740b6b9",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -139,7 +139,7 @@
         "packages/core/src/testing.ts": "30d5bb12a107dee63e97f510ab1c476eb79e27d58d7c1e18978e9b53e08387c3",
         "packages/core/src/types/FlagAdapter.ts": "52e085d610b20d44ba20c98d283b0e5ee7f6741986412c0a34b0fc6ddab7e65e"
       },
-      "head": "d9123ba4c8c8d8f7218bd353c448b642550ca4f4",
+      "head": "9dac36f1386b2b3227e9e33957db541e5740b6b9",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -173,7 +173,7 @@
         "packages/react/src/hooks/useFlags.ts": "6a8f14ad5c79fcda82b0b30847844a9534336b5df4d21996ec274346e0028e21",
         "packages/react/src/index.ts": "1785790b9f53c28184c0535dbf010ef28bfecbab0cc205c568d1495f17497f29"
       },
-      "head": "d9123ba4c8c8d8f7218bd353c448b642550ca4f4",
+      "head": "9dac36f1386b2b3227e9e33957db541e5740b6b9",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -187,7 +187,7 @@
         "packages/solid/skills/solid-flags/SKILL.md": "9b7ada65a7f4eedbf96490e42fbaee52c7416bfb37e9ea77a271fc301937e351",
         "packages/solid/src/index.ts": "b22f9d390f326564cafee84415a4e08cb63032bc71855d64ee0a159497806387"
       },
-      "head": "d9123ba4c8c8d8f7218bd353c448b642550ca4f4",
+      "head": "9dac36f1386b2b3227e9e33957db541e5740b6b9",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -201,7 +201,7 @@
         "packages/svelte/skills/svelte-flags/SKILL.md": "41fe6783103fdc3c570a28a785daf586a26455984e8dd447c6ce71a075bc8865",
         "packages/svelte/src/index.ts": "23f45eac41b24b2330173bb5948b251b0baa36626e572798f8e89ebce39fb019"
       },
-      "head": "d9123ba4c8c8d8f7218bd353c448b642550ca4f4",
+      "head": "9dac36f1386b2b3227e9e33957db541e5740b6b9",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -215,7 +215,7 @@
         "packages/vue/skills/vue-flags/SKILL.md": "1427c9f46c7e0b163cea1d05276d5058ec840f0b2996c848ecc6b635fc582660",
         "packages/vue/src/index.ts": "4c7c2ec8268f62a32e045cc3578c9aee2cd79a8791829f688d6210509a720cf6"
       },
-      "head": "d9123ba4c8c8d8f7218bd353c448b642550ca4f4",
+      "head": "9dac36f1386b2b3227e9e33957db541e5740b6b9",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -290,7 +290,7 @@
         "packages/vue/skills/vue-flags/SKILL.md": "1427c9f46c7e0b163cea1d05276d5058ec840f0b2996c848ecc6b635fc582660",
         "packages/vue/src/index.ts": "4c7c2ec8268f62a32e045cc3578c9aee2cd79a8791829f688d6210509a720cf6"
       },
-      "head": "d9123ba4c8c8d8f7218bd353c448b642550ca4f4",
+      "head": "9dac36f1386b2b3227e9e33957db541e5740b6b9",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -314,7 +314,7 @@
       "snapshot": {
         "README.md": "bdd864f19267d3e24941f0e47cf604b1434d924a11d11edcfb36136027138892"
       },
-      "head": "2f2237e8deb79cad67be0325b9d94fe01ff05439",
+      "head": "e4637e74d7bdc696d0c54ae5e2d02d81392b5274",
       "outcome": "no-change",
       "reason": "Install commands only: the packages install from the default dist-tag",
       "evidence": [
@@ -398,7 +398,7 @@
       "snapshot": {
         "docs/getting-started.md": "0590688a60f856ed7c69ce7ed52e8d480733b67e80baed12adafee8140c6d327"
       },
-      "head": "2f2237e8deb79cad67be0325b9d94fe01ff05439",
+      "head": "e4637e74d7bdc696d0c54ae5e2d02d81392b5274",
       "outcome": "no-change",
       "reason": "Install commands only: the packages install from the default dist-tag",
       "evidence": [
@@ -410,7 +410,7 @@
       "snapshot": {
         "docs/index.md": "238a6044f9cb36a0eab3e2b0cba2a323120535485833f340e9b487ae4d5afcb6"
       },
-      "head": "2f2237e8deb79cad67be0325b9d94fe01ff05439",
+      "head": "e4637e74d7bdc696d0c54ae5e2d02d81392b5274",
       "outcome": "no-change",
       "reason": "Install commands only: the packages install from the default dist-tag",
       "evidence": [
@@ -470,7 +470,7 @@
       "snapshot": {
         "packages/adapters/http/README.md": "47ddf9422b2e0c4e7c6d4e207eb47e739dce8cd89a5ac7e70edab32c49072884"
       },
-      "head": "2f2237e8deb79cad67be0325b9d94fe01ff05439",
+      "head": "e4637e74d7bdc696d0c54ae5e2d02d81392b5274",
       "outcome": "no-change",
       "reason": "Install commands only: the packages install from the default dist-tag",
       "evidence": [
@@ -506,7 +506,7 @@
       "snapshot": {
         "packages/adapters/memory/README.md": "5cc53ec7ce9c8af2b26681f2a2cf7776825427aa1f5ce56c6c8256bc79e5ccfc"
       },
-      "head": "2f2237e8deb79cad67be0325b9d94fe01ff05439",
+      "head": "e4637e74d7bdc696d0c54ae5e2d02d81392b5274",
       "outcome": "no-change",
       "reason": "Install commands only: the packages install from the default dist-tag",
       "evidence": [
@@ -566,7 +566,7 @@
       "snapshot": {
         "packages/core/README.md": "40989194677d1d51de76187c3e87c751dda20175f7e47fa52c1bfd73e58f8574"
       },
-      "head": "2f2237e8deb79cad67be0325b9d94fe01ff05439",
+      "head": "e4637e74d7bdc696d0c54ae5e2d02d81392b5274",
       "outcome": "no-change",
       "reason": "Install commands only: the packages install from the default dist-tag",
       "evidence": [
@@ -602,7 +602,7 @@
       "snapshot": {
         "packages/react/README.md": "73b1f740410e1020b4bee8d933eee6bb64889289287f205b30f4aa5ed390c6e2"
       },
-      "head": "2f2237e8deb79cad67be0325b9d94fe01ff05439",
+      "head": "e4637e74d7bdc696d0c54ae5e2d02d81392b5274",
       "outcome": "no-change",
       "reason": "Install commands only: the packages install from the default dist-tag",
       "evidence": [
@@ -614,7 +614,7 @@
       "snapshot": {
         "packages/solid/README.md": "693efe481f5caa3c6389f85fc51fa811eef7646c4c1a20903d371b7c39f0aa5b"
       },
-      "head": "2f2237e8deb79cad67be0325b9d94fe01ff05439",
+      "head": "e4637e74d7bdc696d0c54ae5e2d02d81392b5274",
       "outcome": "no-change",
       "reason": "Install commands only: the packages install from the default dist-tag",
       "evidence": [
@@ -626,7 +626,7 @@
       "snapshot": {
         "packages/svelte/README.md": "4d755871c61bd215303116fb021529d8fd20f69100f7aac9da6a6ea5df36d1e6"
       },
-      "head": "2f2237e8deb79cad67be0325b9d94fe01ff05439",
+      "head": "e4637e74d7bdc696d0c54ae5e2d02d81392b5274",
       "outcome": "no-change",
       "reason": "Install commands only: the packages install from the default dist-tag",
       "evidence": [
@@ -638,7 +638,7 @@
       "snapshot": {
         "packages/vue/README.md": "9f955c61b907410107d801a9764d2e5d08cbcaf62b154c636420bc941131565c"
       },
-      "head": "2f2237e8deb79cad67be0325b9d94fe01ff05439",
+      "head": "e4637e74d7bdc696d0c54ae5e2d02d81392b5274",
       "outcome": "no-change",
       "reason": "Install commands only: the packages install from the default dist-tag",
       "evidence": [
@@ -686,7 +686,7 @@
       "snapshot": {
         "CHANGELOG.md": "f5ddd54a6f9d4b8e7e7a0f9006c0a46e23a0b68347c0935d97408dea20e3b2f6"
       },
-      "head": "d238d5956cd4c88aed4737495aa1205e60c095bb",
+      "head": "d6f5660331ffc9dc55d43e80f34a893168f8358a",
       "outcome": "no-change",
       "reason": "Release preparation: versions and changelog only",
       "evidence": [
@@ -698,7 +698,7 @@
       "snapshot": {
         "docs/installation.md": "7b3d5319718ab19d1bb12b398153b2288048ae005eeda6bdf1114c47a484a0ff"
       },
-      "head": "2f2237e8deb79cad67be0325b9d94fe01ff05439",
+      "head": "e4637e74d7bdc696d0c54ae5e2d02d81392b5274",
       "outcome": "no-change",
       "reason": "Install commands only: the packages install from the default dist-tag",
       "evidence": [
