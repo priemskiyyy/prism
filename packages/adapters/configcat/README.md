@@ -3,7 +3,10 @@
 ConfigCat settings as Prism flags.
 
 ```ts
+import * as configcatSdk from "@configcat/sdk";
 import { configcat } from "@priemskiyyy/prism-configcat";
+
+const client = configcatSdk.getClient("your-sdk-key");
 
 const adapter = configcat({
   client,
