@@ -21,7 +21,10 @@ const flags = new Prism({
     label: flag(z.string(), { fallback: "" }),
   },
   adapter: memory({
-    values: (context) => ({ enabled: true, label: context.user }),
+    values: (context: { user: string }) => ({
+      enabled: true,
+      label: context.user,
+    }),
   }),
 });
 await flags.start({ context: { user: "a" } });
