@@ -86,7 +86,7 @@ const retryWithBackoff = () => {
 const stopRetrying = retryWithBackoff();
 ```
 
-Each failed attempt publishes a new error status, which schedules the next attempt with twice the delay, and a successful read resets the counter.
+The `catch` is empty on purpose: each failed attempt publishes its error as a new status, which schedules the next attempt with twice the delay, and a successful read resets the counter.
 
 Show the user something only when it matters. Stale flag values are rarely worth an error banner; a failure that blocks a purchase may be.
 

@@ -76,7 +76,9 @@ const resolution = computed(() => details.value.resolution);
 A key can be a literal, a ref or a getter, so a component whose key is a prop stays reactive:
 
 ```ts
-const props = defineProps<{ flagKey: RegisteredKey }>();
+type FlagBadgeProps = { flagKey: RegisteredKey };
+
+const props = defineProps<FlagBadgeProps>();
 const details = useFlagDetails(() => props.flagKey);
 ```
 

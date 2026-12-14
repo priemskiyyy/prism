@@ -128,11 +128,14 @@ Returns the provided Prism, for `context`, `refresh` and handles. It throws a `P
 Replacing the Prism on the provider is how an application moves between providers or environments without remounting:
 
 ```tsx
-const [runtime, setRuntime] = useState(() => createRuntime("production"));
+const [runtime, setRuntime] = useState(initialRuntime);
 
-const useStaging = () => {
+const switchToStaging = () => {
+  const staging = createRuntime("staging");
+
+  staging.start({ context }).catch(reportError);
   runtime.dispose().catch(reportError);
-  setRuntime(createRuntime("staging"));
+  setRuntime(staging);
 };
 
 return (
@@ -142,4 +145,4 @@ return (
 );
 ```
 
-Start the new runtime in an effect, and give both the same definitions so the registered types stay true.
+Start the new runtime and dispose the old one in the handler that replaces it, never in an effect: Strict Mode runs effects and their cleanups twice, and `start` on a disposed runtime rejects with `DISPOSED`. The first runtime starts at the entry and comes in as `initialRuntime`. Give both the same definitions so the registered types stay true.

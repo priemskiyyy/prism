@@ -76,12 +76,22 @@ The React Native adapter has no `hash` option, because mobile keys do not use se
 `allFlags()` sends no evaluation events, so reads never count a user as exposed, and flags you declared but did not render stay out of experiment results. Call a variation method where the user sees the flag to record the exposure:
 
 ```ts
-const composer = useFlag("composer");
+const details = usePrism().flag("composer").details;
 
 useEffect(() => {
-  client.variation("new-composer", false);
-}, []);
+  const recordExposure = () => {
+    if (details.get().resolution === "resolved") {
+      client.variation("new-composer", false);
+    }
+  };
+
+  recordExposure();
+
+  return details.subscribe(recordExposure);
+}, [details]);
 ```
+
+The listener records the exposure once the flag is resolved and again when its value changes. `subscribe` does not replay, so the current details are checked first.
 
 ## Lifecycle
 

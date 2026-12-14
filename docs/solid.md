@@ -72,7 +72,9 @@ export const Composer = () => {
 A key can be a literal or an accessor, so a component whose key is a prop stays reactive:
 
 ```tsx
-const FlagBadge = (props: { flagKey: RegisteredKey }) => {
+type FlagBadgeProps = { flagKey: RegisteredKey };
+
+const FlagBadge = (props: FlagBadgeProps) => {
   const details = useFlagDetails(() => props.flagKey);
 
   return <span>{details().resolution}</span>;

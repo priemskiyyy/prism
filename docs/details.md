@@ -83,16 +83,23 @@ A flag in the `error` resolution has a `PrismError` whose `key` is the flag's ke
 A read evaluates every declared flag, so whether it counts as an exposure depends on the SDK. The LaunchDarkly, Statsig, PostHog and Unleash adapters read without recording anything. GrowthBook, ConfigCat and OpenFeature evaluate through their normal path, so their tracking callbacks and hooks run on every read. Each adapter page says exactly what a read records. When your analytics need an exposure, record it where the user actually sees the variation:
 
 ```tsx
-const details = useFlagDetails("checkout");
+const details = usePrism().flag("checkout").details;
 
 useEffect(() => {
-  if (details.resolution !== "resolved") {
-    return;
-  }
+  const trackExposure = () => {
+    const { resolution, variant } = details.get();
 
-  analytics.track("experiment_viewed", {
-    flag: "checkout",
-    variant: details.variant,
-  });
-}, [details.resolution, details.variant]);
+    if (resolution !== "resolved") {
+      return;
+    }
+
+    analytics.track("experiment_viewed", { flag: "checkout", variant });
+  };
+
+  trackExposure();
+
+  return details.subscribe(trackExposure);
+}, [details]);
 ```
+
+The effect subscribes to the flag's details instead of reacting to hook values, so the exposure is recorded once per change without waiting for a render. `subscribe` does not replay, so it records the current details first.

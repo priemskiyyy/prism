@@ -82,7 +82,9 @@ A store is bound to its key when it is created. For a key that comes from a prop
   import { flagDetailsStore, getPrism } from "@priemskiyyy/prism-svelte";
   import type { RegisteredKey } from "@priemskiyyy/prism-svelte";
 
-  let { flagKey }: { flagKey: RegisteredKey } = $props();
+  type FlagBadgeProps = { flagKey: RegisteredKey };
+
+  let { flagKey }: FlagBadgeProps = $props();
 
   const flags = getPrism();
   const details = $derived(flagDetailsStore(flags.flag(flagKey)));

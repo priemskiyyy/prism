@@ -44,7 +44,7 @@ const renderWithFlags = async (values: Record<string, JsonValue>) => {
 test("shows the new composer when the flag is on", async () => {
   const flags = await renderWithFlags({ composer: true });
 
-  expect(screen.getByText("New composer")).toBeTruthy();
+  expect(screen.getByRole("heading").textContent).toBe("New composer");
   await flags.dispose();
 });
 ```
@@ -82,13 +82,13 @@ test("shows a skeleton until the flags are known", async () => {
       <Inbox />
     </PrismProvider>,
   );
-  expect(screen.getByTestId("inbox-skeleton")).toBeTruthy();
+  expect(screen.getByRole("status").textContent).toBe("Loading");
 
   await vi.waitFor(() => expect(adapter.controller.reads).toHaveLength(1));
   adapter.controller.reads[0]?.resolve({ "inbox-layout": { value: "split" } });
   await started;
 
-  expect(await screen.findByTestId("split-inbox")).toBeTruthy();
+  expect((await screen.findByRole("heading")).textContent).toBe("Split inbox");
 });
 ```
 
