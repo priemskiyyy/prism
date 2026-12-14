@@ -4,13 +4,13 @@ An inspector for a running Prism: every flag's value, resolution, variant and er
 
 ```tsx
 import { PrismDevtools } from "@priemskiyyy/prism-devtools/react";
-import { flagDefinitions, flags } from "src/flags/flags";
+import { definitions, flags } from "src/flags/flags";
 
 export function Application() {
   return (
     <>
       <Inbox />
-      <PrismDevtools flags={flags} definitions={flagDefinitions} />
+      <PrismDevtools flags={flags} definitions={definitions} />
     </>
   );
 }
@@ -21,10 +21,7 @@ Without React, mount it into any element:
 ```ts
 import { PrismDevtools } from "@priemskiyyy/prism-devtools";
 
-const devtools = new PrismDevtools({
-  flags,
-  definitions: flagDefinitions,
-});
+const devtools = new PrismDevtools({ flags, definitions });
 
 devtools.mount(document.body);
 ```
@@ -35,9 +32,9 @@ In an app that already uses TanStack Devtools, add it as a plugin. It renders th
 import { TanStackDevtools } from "@tanstack/react-devtools";
 import { prismDevtoolsPlugin } from "@priemskiyyy/prism-devtools/react";
 
-<TanStackDevtools
-  plugins={[prismDevtoolsPlugin({ flags, definitions: flagDefinitions })]}
-/>;
+export const Devtools = () => (
+  <TanStackDevtools plugins={[prismDevtoolsPlugin({ flags, definitions })]} />
+);
 ```
 
 `prismDevtoolsPlugin` from the main entry does the same for `TanStackDevtoolsCore`, and `PrismDevtoolsPanel` mounts the inspector into an element of your own without the launcher.
