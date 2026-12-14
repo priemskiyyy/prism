@@ -41,6 +41,8 @@ Keys autocomplete, and every value keeps the type its schema declared. `useFlagD
 Handles work without a provider or a registration, because they carry their own types:
 
 ```tsx
+import { useFlag, usePrismStatus } from "@priemskiyyy/prism-react";
+
 const enabled = useFlag(flags.flag("composer"));
 const state = usePrismStatus(flags, (status) => status.state);
 ```
