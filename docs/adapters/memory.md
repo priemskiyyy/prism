@@ -38,14 +38,19 @@ export const flags = new Prism({
 The adapter has no change events. Change what `values` returns, then call `refresh()`:
 
 ```ts
+import { Prism } from "@priemskiyyy/prism";
 import type { JsonValue } from "@priemskiyyy/prism";
+import { memory } from "@priemskiyyy/prism-memory";
 
 const overrides = new Map<string, JsonValue>();
 
-const adapter = memory<AppContext>({
-  values: (context) => ({
-    ...defaultsFor(context),
-    ...Object.fromEntries(overrides),
+export const flags = new Prism({
+  flags: definitions,
+  adapter: memory<AppContext>({
+    values: (context) => ({
+      composer: context.plan === "pro",
+      ...Object.fromEntries(overrides),
+    }),
   }),
 });
 

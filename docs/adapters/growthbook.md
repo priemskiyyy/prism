@@ -15,8 +15,12 @@ import { growthbook } from "@priemskiyyy/prism-growthbook";
 
 const client = new GrowthBook({
   apiHost: "https://cdn.growthbook.io",
-  clientKey,
-  trackingCallback: (experiment, result) => analytics.track(experiment, result),
+  clientKey: "sdk-abc123",
+  trackingCallback: (experiment, result) =>
+    analytics.track("experiment_viewed", {
+      experiment: experiment.key,
+      variation: result.key,
+    }),
 });
 
 await client.init({ streaming: true });

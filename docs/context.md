@@ -23,6 +23,9 @@ await flags.context({
 The context type comes from the adapter. `http<AppContext>(...)`, `memory<AppContext>(...)` and the `context` mapper of an SDK adapter all fix it, so `start` and `context` accept exactly that shape:
 
 ```ts
+import { launchdarkly } from "@priemskiyyy/prism-launchdarkly-web";
+import { client } from "src/launchdarkly";
+
 type AppContext = { userId: string; workspaceId: string; plan: Plan };
 
 const adapter = launchdarkly<AppContext>({

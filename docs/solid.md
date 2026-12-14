@@ -23,6 +23,8 @@ Requires Solid 1.8 or newer. Every primitive returns an `Accessor` and must run 
 
 ```tsx
 // src/flags.ts
+import { Prism } from "@priemskiyyy/prism";
+
 export const flags = new Prism({ flags: definitions, adapter });
 
 declare module "@priemskiyyy/prism-solid" {
@@ -40,14 +42,18 @@ import { flags } from "./flags";
 
 flags.start({ context: await getSession() }).catch(reportError);
 
-render(
-  () => (
-    <PrismProvider flags={flags}>
-      <App />
-    </PrismProvider>
-  ),
-  root,
-);
+const root = document.getElementById("root");
+
+if (root !== null) {
+  render(
+    () => (
+      <PrismProvider flags={flags}>
+        <App />
+      </PrismProvider>
+    ),
+    root,
+  );
+}
 ```
 
 ## Reading flags
@@ -72,9 +78,12 @@ export const Composer = () => {
 A key can be a literal or an accessor, so a component whose key is a prop stays reactive:
 
 ```tsx
+import { useFlagDetails } from "@priemskiyyy/prism-solid";
+import type { RegisteredKey } from "@priemskiyyy/prism-solid";
+
 type FlagBadgeProps = { flagKey: RegisteredKey };
 
-const FlagBadge = (props: FlagBadgeProps) => {
+export const FlagBadge = (props: FlagBadgeProps) => {
   const details = useFlagDetails(() => props.flagKey);
 
   return <span>{details().resolution}</span>;
@@ -88,6 +97,8 @@ Derive selections with `createMemo`. Values keep their references while they are
 ## Status and the instance
 
 ```tsx
+import { usePrism, usePrismStatus } from "@priemskiyyy/prism-solid";
+
 const status = usePrismStatus();
 const flags = usePrism();
 
@@ -105,9 +116,16 @@ const switchWorkspace = (workspaceId: string) => {
 A context switch resets flags, not your components. When local state depends on the workspace, key the subtree on it, the way React uses `key`:
 
 ```tsx
-<Show when={workspaceId()} keyed>
-  {(id) => <WorkspaceView workspaceId={id} />}
-</Show>
+import { Show } from "solid-js";
+import type { Accessor } from "solid-js";
+
+export const Workspace = (props: {
+  workspaceId: Accessor<string | undefined>;
+}) => (
+  <Show when={props.workspaceId()} keyed>
+    {(id) => <WorkspaceView workspaceId={id} />}
+  </Show>
+);
 ```
 
 The Solid Courier example uses this pattern for the inbox filter and the draft reply.

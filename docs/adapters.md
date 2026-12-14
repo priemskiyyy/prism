@@ -38,9 +38,14 @@ Flagsmith, DevCycle, flagd, GO Feature Flag and any OFREP server have OpenFeatur
 Some providers do not map one flag to one value. A Statsig experiment has many parameters, and a PostHog or Unleash flag has an enabled state, a variant and a payload. Their adapters take `resources`, which say what each of your keys reads:
 
 ```ts
-statsig({
+import { StatsigClient } from "@statsig/js-client";
+import { statsig } from "@priemskiyyy/prism-statsig";
+
+const client = new StatsigClient("client-key", { userID: "anonymous" });
+
+const adapter = statsig({
   client,
-  user: ({ userId }) => ({ userID: userId }),
+  user: ({ userId }: AppContext) => ({ userID: userId }),
   resources: {
     composer: { type: "gate", name: "new_composer" },
     maxFiles: { type: "experiment", name: "uploads", parameter: "max_files" },

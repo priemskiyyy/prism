@@ -16,7 +16,7 @@ pnpm add -D @priemskiyyy/prism-devtools
 
 ```tsx
 import { PrismDevtools } from "@priemskiyyy/prism-devtools/react";
-import { definitions, flags } from "./flags";
+import { definitions, flags } from "src/flags/flags";
 
 export const App = () => (
   <>
@@ -49,7 +49,7 @@ If the app already uses [TanStack Devtools](https://tanstack.com/devtools), add 
 ```tsx
 import { TanStackDevtools } from "@tanstack/react-devtools";
 import { prismDevtoolsPlugin } from "@priemskiyyy/prism-devtools/react";
-import { definitions, flags } from "./flags";
+import { definitions, flags } from "src/flags/flags";
 
 export const Devtools = () => (
   <TanStackDevtools plugins={[prismDevtoolsPlugin({ flags, definitions })]} />

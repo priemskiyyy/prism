@@ -40,20 +40,22 @@ declare module "@priemskiyyy/prism-react" {
 ```tsx
 import { PrismProvider, useFlag } from "@priemskiyyy/prism-react";
 
-flags.start({ context: { userId: "user-42", plan: "business" } });
-
-root.render(
-  <PrismProvider flags={flags}>
-    <Composer />
-  </PrismProvider>,
-);
-
 const Composer = () => {
   const modern = useFlag("composer");
   const maxFiles = useFlag("uploads", (uploads) => uploads.maxFiles);
 
   return modern ? <RichEditor maxFiles={maxFiles} /> : <PlainEditor />;
 };
+
+flags.start({
+  context: { userId: "user-42", workspaceId: "acme", plan: "business" },
+});
+
+root.render(
+  <PrismProvider flags={flags}>
+    <Composer />
+  </PrismProvider>,
+);
 ```
 
 `useFlag("composer")` is a `boolean`, and a key you did not declare does not compile. Every flag holds its fallback until the provider answers, and keeps it when the provider has nothing or sends a value the schema rejects. A read validates every flag, installs them all and only then notifies, so a context switch is one render. Values are frozen and keep their references while they are equal.

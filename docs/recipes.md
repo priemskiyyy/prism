@@ -11,13 +11,20 @@ Short answers to common tasks. Each one uses only the public API.
 A flag whose fallback keeps the product working, so an outage of the flag service never takes the feature down with it:
 
 ```ts
+import { flag } from "@priemskiyyy/prism";
+import { z } from "zod";
+
 const payments = flag(z.boolean(), { fallback: true, key: "payments-enabled" });
 ```
 
 ```tsx
-const enabled = useFlag("payments");
+import { useFlag } from "@priemskiyyy/prism-react";
 
-return enabled ? <Checkout /> : <PaymentsPaused />;
+export const Payments = () => {
+  const enabled = useFlag("payments");
+
+  return enabled ? <Checkout /> : <PaymentsPaused />;
+};
 ```
 
 Turning the flag off in the provider pauses checkout on the next read, which is instant with a streaming SDK or [live updates](updates.md).
@@ -27,6 +34,9 @@ Turning the flag off in the provider pauses checkout on the next read, which is 
 A nullable object carries the message along with the switch:
 
 ```ts
+import { flag } from "@priemskiyyy/prism";
+import { z } from "zod";
+
 const maintenance = flag(
   z
     .object({
@@ -39,11 +49,15 @@ const maintenance = flag(
 ```
 
 ```tsx
-const notice = useFlag("maintenance");
+import { useFlag } from "@priemskiyyy/prism-react";
 
-return notice === null ? null : (
-  <Banner tone={notice.severity}>{notice.message}</Banner>
-);
+export const MaintenanceBanner = () => {
+  const notice = useFlag("maintenance");
+
+  return notice === null ? null : (
+    <Banner tone={notice.severity}>{notice.message}</Banner>
+  );
+};
 ```
 
 ## Remote configuration
@@ -51,6 +65,9 @@ return notice === null ? null : (
 A flag can hold any JSON your schema accepts, which makes it a typed remote config value:
 
 ```ts
+import { flag } from "@priemskiyyy/prism";
+import { z } from "zod";
+
 const limits = flag(
   z.object({
     maxFiles: z.number().int().min(1).max(50),
@@ -74,12 +91,14 @@ The schema's bounds protect you from a typo in the dashboard: a `maxFiles` of 50
 Put the workspace and its plan in the context and let the provider target on them. Switching workspace switches every limit in one read:
 
 ```ts
-await flags.context({
-  userId,
-  workspaceId,
-  plan: workspace.plan,
-  role: membership.role,
-});
+export const switchWorkspace = async (membership: Membership) => {
+  await flags.context({
+    userId: session.userId,
+    workspaceId: membership.workspace.id,
+    plan: membership.workspace.plan,
+    role: membership.role,
+  });
+};
 ```
 
 The Courier [examples](examples.md) are built this way: channels, limits and the assistant all follow the workspace.
@@ -107,7 +126,7 @@ router.beforeEach(async (to) => {
 Most pages should render with fallbacks and update. For the few that must not, await the read:
 
 ```ts
-await flags.start({ context });
+await flags.start({ context: await getSession() });
 renderApplication();
 ```
 
@@ -118,6 +137,9 @@ Or wait inside the tree, by showing a skeleton while the resolution is `pending`
 Point development at another adapter, or at the same adapter with another environment. Everything else stays the same:
 
 ```ts
+import { http } from "@priemskiyyy/prism-http";
+import { memory } from "@priemskiyyy/prism-memory";
+
 const adapter = import.meta.env.DEV
   ? memory({ values: () => developmentValues })
   : http({ request: api.evaluateFlags });

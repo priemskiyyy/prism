@@ -28,7 +28,9 @@ Whether the SDK streams, polls or waits for a page load is the SDK's configurati
 `updates` connects anything else that knows about changes: a WebSocket, server-sent events, a push notification, a timer.
 
 ```ts
-const flags = new Prism({
+import { Prism } from "@priemskiyyy/prism";
+
+export const flags = new Prism({
   flags: definitions,
   adapter,
   updates: (context, refresh) => {
@@ -81,6 +83,8 @@ A publication that `decode` accepts refreshes the flags. So does every return to
 
 A timer is an `updates` function too:
 
+<!-- snippet: fragment -->
+
 ```ts
 updates: (_context, refresh) => {
   const timer = setInterval(refresh, 60_000);
@@ -95,6 +99,8 @@ Browser tabs and mobile apps spend a long time in the background. Refreshing whe
 
 ::: code-group
 
+<!-- snippet: fragment -->
+
 ```ts [Browser]
 updates: (_context, refresh) => {
   const onVisible = () => {
@@ -108,6 +114,8 @@ updates: (_context, refresh) => {
   return () => document.removeEventListener("visibilitychange", onVisible);
 },
 ```
+
+<!-- snippet: fragment -->
 
 ```ts [React Native]
 import { AppState } from "react-native";
@@ -129,6 +137,8 @@ updates: (_context, refresh) => {
 
 Combine sources in one function; each returns its own cleanup:
 
+<!-- snippet: fragment -->
+
 ```ts
 updates: (context, refresh) => {
   const stops = [
@@ -149,9 +159,11 @@ updates: (context, refresh) => {
 `flags.refresh()` reads now and resolves once a read that started after the call has been applied. Await it after an action that you know changes flags, such as a plan upgrade:
 
 ```ts
-await api.upgradePlan(workspaceId);
-await flags.refresh();
-navigate("/billing/success");
+export const upgrade = async (workspaceId: string) => {
+  await api.upgradePlan(workspaceId);
+  await flags.refresh();
+  navigate("/billing/success");
+};
 ```
 
 When the context itself changes, call `context(next)` instead; it resets and reads in one step.

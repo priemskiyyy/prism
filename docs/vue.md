@@ -23,6 +23,8 @@ Requires Vue 3.5 or newer. Every composable returns a `ComputedRef` and must be 
 
 ```ts
 // src/flags.ts
+import { Prism } from "@priemskiyyy/prism";
+
 export const flags = new Prism({ flags: definitions, adapter });
 
 declare module "@priemskiyyy/prism-vue" {
@@ -49,6 +51,9 @@ import { flags } from "./flags";
 Start the runtime in `main.ts`, where you mount the application:
 
 ```ts
+import { createApp } from "vue";
+import App from "src/App.vue";
+
 flags.start({ context: await getSession() }).catch(reportError);
 createApp(App).mount("#app");
 ```
@@ -76,6 +81,9 @@ const resolution = computed(() => details.value.resolution);
 A key can be a literal, a ref or a getter, so a component whose key is a prop stays reactive:
 
 ```ts
+import { useFlagDetails } from "@priemskiyyy/prism-vue";
+import type { RegisteredKey } from "@priemskiyyy/prism-vue";
+
 type FlagBadgeProps = { flagKey: RegisteredKey };
 
 const props = defineProps<FlagBadgeProps>();
@@ -91,6 +99,8 @@ Handles work without the provider: `useFlag(flags.flag("composer"))`, or `useFla
 ## Status and the instance
 
 ```ts
+import { usePrism, usePrismStatus } from "@priemskiyyy/prism-vue";
+
 const status = usePrismStatus();
 const flags = usePrism();
 

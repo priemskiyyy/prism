@@ -16,13 +16,13 @@ pnpm add @priemskiyyy/prism@next @priemskiyyy/prism-react@next @priemskiyyy/pris
 // src/flags/flags.ts
 import { Prism } from "@priemskiyyy/prism";
 import { http } from "@priemskiyyy/prism-http";
-import { definitions } from "./definitions";
+import { definitions } from "src/flags/definitions";
 
 export const flags = new Prism({
   flags: definitions,
   adapter: http({
     request: ({ context, keys, signal }) =>
-      api.evaluateFlags({ context, keys }, { signal }),
+      api.evaluateFlags({ context, keys, signal }),
   }),
 });
 ```

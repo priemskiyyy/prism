@@ -23,7 +23,7 @@ export const uploads = flag(
 );
 ```
 
-```ts [Valibot]
+```ts [Valibot] no-check
 import { flag } from "@priemskiyyy/prism";
 import * as v from "valibot";
 
@@ -36,7 +36,7 @@ export const uploads = flag(
 );
 ```
 
-```ts [ArkType]
+```ts [ArkType] no-check
 import { flag } from "@priemskiyyy/prism";
 import { type } from "arktype";
 
@@ -46,7 +46,7 @@ export const uploads = flag(
 );
 ```
 
-```ts [Effect]
+```ts [Effect] no-check
 import { flag } from "@priemskiyyy/prism";
 import { Schema } from "effect";
 
@@ -106,6 +106,9 @@ The original issue list is on `error.cause`. Other flags from the same read are 
 The value a flag holds is the schema's output, so defaults, trims and normalizations apply to provider values:
 
 ```ts
+import { flag } from "@priemskiyyy/prism";
+import { z } from "zod";
+
 const theme = flag(
   z
     .string()
@@ -125,7 +128,13 @@ const limits = flag(z.object({ maxFiles: z.number().int().default(3) }), {
 The fallback goes through the schema as well, exactly like a provider value. That makes one rule important: **the schema's output must also pass the schema.** A normalization such as `toLowerCase` or a default passes its own output, so it works. A transform that changes the type does not: a schema that parses the string `"20"` into the number `20` rejects the number fallback `20`, and `flag` throws `INVALID_CONFIGURATION`. Declare such a flag with the type the provider sends and convert where you read it:
 
 ```ts
-const maxFiles = flag(z.string().regex(/^\d+$/), { fallback: "3" });
+import { flag } from "@priemskiyyy/prism";
+import { useFlag } from "@priemskiyyy/prism-react";
+import { z } from "zod";
+
+export const definitions = {
+  maxFiles: flag(z.string().regex(/^\d+$/), { fallback: "3" }),
+};
 
 const limit = Number.parseInt(useFlag("maxFiles"), 10);
 ```

@@ -12,7 +12,7 @@ pnpm add @priemskiyyy/prism-posthog posthog-js
 import posthogJs from "posthog-js";
 import { posthog } from "@priemskiyyy/prism-posthog";
 
-posthogJs.init(projectKey, { api_host: "https://eu.i.posthog.com" });
+posthogJs.init("phc_project_key", { api_host: "https://eu.i.posthog.com" });
 
 const adapter = posthog({
   client: posthogJs,
@@ -48,8 +48,16 @@ PostHog evaluates flags for the user it has identified, and the SDK owns that id
 Identify before you switch the context:
 
 ```ts
-posthogJs.identify(user.id);
-await flags.context({ userId: user.id, plan: user.plan });
+import posthogJs from "posthog-js";
+
+export const signIn = async (user: User) => {
+  posthogJs.identify(user.id);
+  await flags.context({
+    userId: user.id,
+    workspaceId: user.workspaceId,
+    plan: user.plan,
+  });
+};
 ```
 
 On sign-out, call `posthogJs.reset()` and switch to the anonymous context the same way. To switch from one signed-in user to another, call `reset()` before `identify`, so flags read their fallbacks until the new user's flags arrive instead of showing the previous user's.

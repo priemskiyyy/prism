@@ -139,7 +139,7 @@ router.beforeEach((to) => {
 To wait until the flags for the current context are known, await the promise of the command that started the read:
 
 ```ts
-await flags.start({ context });
+await flags.start({ context: await getSession() });
 renderApplication();
 ```
 

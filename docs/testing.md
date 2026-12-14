@@ -20,9 +20,11 @@ Create a runtime per test with the memory adapter and render under the provider:
 
 ```tsx
 import { Prism } from "@priemskiyyy/prism";
+import type { JsonValue } from "@priemskiyyy/prism";
 import { memory } from "@priemskiyyy/prism-memory";
 import { PrismProvider } from "@priemskiyyy/prism-react";
 import { render, screen } from "@testing-library/react";
+import { expect, test } from "vitest";
 import { definitions } from "src/flags/definitions";
 
 const renderWithFlags = async (values: Record<string, JsonValue>) => {
@@ -53,7 +55,10 @@ Values still go through the schemas, so a test with a value the provider could n
 
 ## One value for one test
 
-```ts
+```tsx
+import { render, screen } from "@testing-library/react";
+import { expect, test } from "vitest";
+
 test("the classic composer hides the toolbar", async () => {
   const release = flags.flag("composer").override(false);
 
@@ -69,8 +74,12 @@ Overrides work before `start`, so a component test does not even need a read.
 
 `createMockAdapter` hands you every read and identify to settle when you choose:
 
-```ts
+```tsx
+import { Prism } from "@priemskiyyy/prism";
 import { createMockAdapter } from "@priemskiyyy/prism/mock";
+import { PrismProvider } from "@priemskiyyy/prism-react";
+import { render, screen } from "@testing-library/react";
+import { expect, test, vi } from "vitest";
 
 test("shows a skeleton until the flags are known", async () => {
   const adapter = createMockAdapter({ manualReads: true });
@@ -101,6 +110,8 @@ test("shows a skeleton until the flags are known", async () => {
 
 `adapter.controller` records what happened: `reads` and `identifies` with their requests and `resolve`/`reject` functions, the `opens`, `disposals` and `observers` counts, and `invalidate()` to simulate a provider change event. Reject a read with a `PrismError` to test error states:
 
+<!-- snippet: fragment -->
+
 ```ts
 adapter.controller.reads[0]?.reject(new PrismError({ code: "NETWORK" }));
 ```
@@ -111,6 +122,7 @@ adapter.controller.reads[0]?.reject(new PrismError({ code: "NETWORK" }));
 
 ```ts
 import { testFlagAdapter } from "@priemskiyyy/prism/testing";
+import { expect } from "vitest";
 
 testFlagAdapter({
   name: "my-provider",
@@ -162,15 +174,19 @@ For PostHog, pass the same `resources` you gave the adapter, so each flag is che
 
 ```ts
 import { checkFlags, postHogFlags } from "@priemskiyyy/prism-check";
+import { expect, test } from "vitest";
+import { definitions } from "src/flags/definitions";
 import { resources } from "src/flags/posthog";
 
-const providerFlags = await postHogFlags({
-  apiKey: process.env.POSTHOG_PERSONAL_API_KEY ?? "",
-  projectId: "12345",
-  resources,
-});
+test("PostHog serves every declared flag", async () => {
+  const providerFlags = await postHogFlags({
+    apiKey: process.env.POSTHOG_PERSONAL_API_KEY ?? "",
+    projectId: "12345",
+    resources,
+  });
 
-expect(checkFlags(definitions, providerFlags)).toEqual([]);
+  expect(checkFlags(definitions, providerFlags)).toEqual([]);
+});
 ```
 
 `checkFlags` returns one problem per finding, in declaration order:

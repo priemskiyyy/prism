@@ -9,11 +9,13 @@ Prism never trades a working page for an error. A failed read keeps every curren
 ```ts
 import { PrismError } from "@priemskiyyy/prism";
 
-if (error instanceof PrismError) {
-  error.code; // "NETWORK"
-  error.key; // the flag key, when the error belongs to one flag
-  error.cause; // what the adapter or the SDK threw
-}
+export const inspect = (error: unknown) => {
+  if (error instanceof PrismError) {
+    error.code; // "NETWORK"
+    error.key; // the flag key, when the error belongs to one flag
+    error.cause; // what the adapter or the SDK threw
+  }
+};
 ```
 
 ## Where errors appear
@@ -52,7 +54,9 @@ Your own API client decides which of `NETWORK`, `AUTHENTICATION`, `FORBIDDEN`, `
 A read that takes longer than `timeout` milliseconds, 10 000 by default, fails with `TIMEOUT` and its signal is aborted. The runtime stops waiting even when an adapter ignores the signal, so a hung request cannot keep the status in `loading` forever.
 
 ```ts
-new Prism({ flags, adapter, timeout: 3_000 });
+import { Prism } from "@priemskiyyy/prism";
+
+export const flags = new Prism({ flags: definitions, adapter, timeout: 3_000 });
 ```
 
 ## Recovering
@@ -104,6 +108,8 @@ Show the user something only when it matters. Stale flag values are rarely worth
 ## Reporting
 
 ```ts
+import type { FlagKey } from "@priemskiyyy/prism";
+
 flags.status.subscribe((status) => {
   if (status.error !== undefined) {
     logger.warn("Feature flags could not be read", {
@@ -121,7 +127,7 @@ const watch = (key: FlagKey<typeof definitions>) =>
   });
 
 watch("uploads");
-watch("channels");
+watch("layout");
 ```
 
 A flag in the `error` resolution after a deploy usually means the provider serves a shape the new schema does not accept. Its message names the flag, the failed check and the path.

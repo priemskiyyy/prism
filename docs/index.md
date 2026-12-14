@@ -55,7 +55,7 @@ import { flags } from "./flags";
 
 flags.start({ context: { userId: "user-42", plan: "business" } });
 
-createRoot(root).render(
+root.render(
   <PrismProvider flags={flags}>
     <Inbox />
   </PrismProvider>,
@@ -88,16 +88,17 @@ import { http } from "@priemskiyyy/prism-http";
 
 const adapter = http({
   request: ({ context, keys, signal }) =>
-    api.evaluateFlags({ context, keys }, { signal }),
+    api.evaluateFlags({ context, keys, signal }),
 });
 ```
 
 ```ts [LaunchDarkly]
 import { launchdarkly } from "@priemskiyyy/prism-launchdarkly-web";
+import { client } from "src/launchdarkly";
 
 const adapter = launchdarkly({
   client,
-  context: ({ userId }) => ({ kind: "user", key: userId }),
+  context: ({ userId }: AppContext) => ({ kind: "user", key: userId }),
 });
 ```
 
@@ -107,16 +108,17 @@ import { openFeature } from "@priemskiyyy/prism-openfeature-web";
 
 const adapter = openFeature({
   client: OpenFeature.getClient("flags"),
-  context: ({ userId, plan }) => ({ targetingKey: userId, plan }),
+  context: ({ userId, plan }: AppContext) => ({ targetingKey: userId, plan }),
 });
 ```
 
 ```ts [GrowthBook]
 import { growthbook } from "@priemskiyyy/prism-growthbook";
+import { client } from "src/growthbook";
 
 const adapter = growthbook({
   client,
-  attributes: ({ userId, plan }) => ({ id: userId, plan }),
+  attributes: ({ userId, plan }: AppContext) => ({ id: userId, plan }),
 });
 ```
 

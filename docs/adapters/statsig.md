@@ -12,7 +12,7 @@ pnpm add @priemskiyyy/prism-statsig @statsig/js-client
 import { StatsigClient } from "@statsig/js-client";
 import { statsig } from "@priemskiyyy/prism-statsig";
 
-const client = new StatsigClient(clientKey, { userID: "anonymous" });
+const client = new StatsigClient("client-key", { userID: "anonymous" });
 
 await client.initializeAsync();
 
@@ -59,8 +59,12 @@ Each parameter is its own flag with its own schema, so an experiment with three 
 Check the gate or read the experiment through the client where the user sees it:
 
 ```ts
-client.checkGate("new_composer");
-client.getExperiment("uploads").get("max_files", 3);
+import type { StatsigClient } from "@statsig/js-client";
+
+export const recordExposures = (client: StatsigClient) => {
+  client.checkGate("new_composer");
+  client.getExperiment("uploads").get("max_files", 3);
+};
 ```
 
 ## Lifecycle

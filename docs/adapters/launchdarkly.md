@@ -21,7 +21,10 @@ pnpm add @priemskiyyy/prism-launchdarkly-web @launchdarkly/js-client-sdk
 import { createClient } from "@launchdarkly/js-client-sdk";
 import { launchdarkly } from "@priemskiyyy/prism-launchdarkly-web";
 
-const client = createClient(clientSideId, { kind: "user", key: "anonymous" });
+const client = createClient("client-side-id", {
+  kind: "user",
+  key: "anonymous",
+});
 
 await client.start();
 
@@ -55,7 +58,7 @@ import {
 } from "@launchdarkly/react-native-client-sdk";
 import { launchdarkly } from "@priemskiyyy/prism-launchdarkly-react-native";
 
-const client = new ReactNativeLDClient(mobileKey, AutoEnvAttributes.Enabled);
+const client = new ReactNativeLDClient("mobile-key", AutoEnvAttributes.Enabled);
 
 const adapter = launchdarkly({
   client,
@@ -75,20 +78,28 @@ The React Native adapter has no `hash` option, because mobile keys do not use se
 
 `allFlags()` sends no evaluation events, so reads never count a user as exposed, and flags you declared but did not render stay out of experiment results. Call a variation method where the user sees the flag to record the exposure:
 
-```ts
-const details = usePrism().flag("composer").details;
+```tsx
+import { useEffect } from "react";
+import { usePrism } from "@priemskiyyy/prism-react";
+import { client } from "src/launchdarkly";
 
-useEffect(() => {
-  const recordExposure = () => {
-    if (details.get().resolution === "resolved") {
-      client.variation("new-composer", false);
-    }
-  };
+export const ComposerExposure = () => {
+  const details = usePrism().flag("composer").details;
 
-  recordExposure();
+  useEffect(() => {
+    const recordExposure = () => {
+      if (details.get().resolution === "resolved") {
+        client.variation("new-composer", false);
+      }
+    };
 
-  return details.subscribe(recordExposure);
-}, [details]);
+    recordExposure();
+
+    return details.subscribe(recordExposure);
+  }, [details]);
+
+  return null;
+};
 ```
 
 The listener records the exposure once the flag is resolved and again when its value changes. `subscribe` does not replay, so the current details are checked first.
@@ -98,6 +109,8 @@ The listener records the exposure once the flag is resolved and again when its v
 The application starts the client and closes it. Dispose the runtime first, so no identify is left running:
 
 ```ts
+import { client } from "src/launchdarkly";
+
 await flags.dispose();
 await client.close();
 ```

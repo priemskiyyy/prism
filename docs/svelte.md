@@ -24,6 +24,8 @@ Requires Svelte 5. The binding exposes readable stores, which work in runes mode
 
 ```ts
 // src/flags.ts
+import { Prism } from "@priemskiyyy/prism";
+
 export const flags = new Prism({ flags: definitions, adapter });
 
 declare module "@priemskiyyy/prism-svelte" {

@@ -54,14 +54,21 @@ Use it to label analytics events or to tell two variations with the same value a
 Most flags do not need a loading state, because the fallback is a valid value. Where a flash of the fallback matters, such as a layout that moves when a flag resolves, wait for the resolution:
 
 ```tsx
-const resolution = useFlagDetails("layout", (details) => details.resolution);
-const layout = useFlag("layout");
+import { useFlag, useFlagDetails } from "@priemskiyyy/prism-react";
 
-if (resolution === "pending") {
-  return <InboxSkeleton />;
-}
+export const Inbox = () => {
+  const isPending = useFlagDetails(
+    "layout",
+    (details) => details.resolution === "pending",
+  );
+  const layout = useFlag("layout");
 
-return layout === "split" ? <SplitInbox /> : <ClassicInbox />;
+  if (isPending) {
+    return <InboxSkeleton />;
+  }
+
+  return layout === "split" ? <SplitInbox /> : <ClassicInbox />;
+};
 ```
 
 The selector re-renders the component only when the resolution changes, not on every value update.
@@ -83,23 +90,30 @@ A flag in the `error` resolution has a `PrismError` whose `key` is the flag's ke
 A read evaluates every declared flag, so whether it counts as an exposure depends on the SDK. The LaunchDarkly, Statsig, PostHog and Unleash adapters read without recording anything. GrowthBook, ConfigCat and OpenFeature evaluate through their normal path, so their tracking callbacks and hooks run on every read. Each adapter page says exactly what a read records. When your analytics need an exposure, record it where the user actually sees the variation:
 
 ```tsx
-const details = usePrism().flag("checkout").details;
+import { useEffect } from "react";
+import { usePrism } from "@priemskiyyy/prism-react";
 
-useEffect(() => {
-  const trackExposure = () => {
-    const { resolution, variant } = details.get();
+export const CheckoutExposure = () => {
+  const details = usePrism().flag("checkout").details;
 
-    if (resolution !== "resolved") {
-      return;
-    }
+  useEffect(() => {
+    const trackExposure = () => {
+      const { resolution, variant } = details.get();
 
-    analytics.track("experiment_viewed", { flag: "checkout", variant });
-  };
+      if (resolution !== "resolved") {
+        return;
+      }
 
-  trackExposure();
+      analytics.track("experiment_viewed", { flag: "checkout", variant });
+    };
 
-  return details.subscribe(trackExposure);
-}, [details]);
+    trackExposure();
+
+    return details.subscribe(trackExposure);
+  }, [details]);
+
+  return null;
+};
 ```
 
 The effect subscribes to the flag's details instead of reacting to hook values, so the exposure is recorded once per change without waiting for a render. `subscribe` does not replay, so it records the current details first.

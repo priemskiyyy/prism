@@ -60,7 +60,10 @@ for (const entry of overrides) {
 
 Overrides are often simpler than configuring the adapter:
 
-```ts
+```tsx
+import { render, screen } from "@testing-library/react";
+import { expect, test } from "vitest";
+
 test("the classic composer hides the toolbar", () => {
   const release = flags.flag("composer").override(false);
 

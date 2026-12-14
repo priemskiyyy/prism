@@ -11,7 +11,11 @@ You write types in one place, the schemas, and Prism carries them everywhere els
 - a key that is not declared is a compile error,
 - a value of the wrong type cannot be a fallback or an override.
 
-```ts
+```ts expect-error=TS2345,TS2353
+import { Prism, flag } from "@priemskiyyy/prism";
+import { memory } from "@priemskiyyy/prism-memory";
+import { z } from "zod";
+
 const flags = new Prism({
   flags: {
     layout: flag(z.enum(["classic", "split"]), { fallback: "classic" }),
@@ -97,7 +101,7 @@ Each binding exports the types derived from your registration:
 
 They make components that take a flag key as a prop type-safe:
 
-```tsx
+```tsx expect-error=TS2322
 import { useFlagDetails } from "@priemskiyyy/prism-react";
 import type { RegisteredKey } from "@priemskiyyy/prism-react";
 

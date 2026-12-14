@@ -58,9 +58,12 @@ The fallback is what every user sees while the first read is in flight, so it is
 A nullable schema makes "no value" explicit when that is what you mean:
 
 ```ts
-maintenance: flag(z.object({ message: z.string() }).nullable(), {
+import { flag } from "@priemskiyyy/prism";
+import { z } from "zod";
+
+export const maintenance = flag(z.object({ message: z.string() }).nullable(), {
   fallback: null,
-}),
+});
 ```
 
 ## Provider keys
@@ -68,8 +71,13 @@ maintenance: flag(z.object({ message: z.string() }).nullable(), {
 The property name is the key your code uses. By default it is also the key sent to the provider. Set `key` when the provider names the flag differently:
 
 ```ts
-composer: flag(z.boolean(), { fallback: false, key: "new-composer" }),
-contactLimit: flag(z.number().int(), { fallback: 500, key: "contact-limit" }),
+import { flag } from "@priemskiyyy/prism";
+import { z } from "zod";
+
+export const definitions = {
+  composer: flag(z.boolean(), { fallback: false, key: "new-composer" }),
+  contactLimit: flag(z.number().int(), { fallback: 500, key: "contact-limit" }),
+};
 ```
 
 Your code reads `flags.flag("composer")`, and the adapter asks the provider for `new-composer`. Handles expose both as `handle.key` and `handle.providerKey`. Renaming a flag in the provider then touches one line, and your code can use names that read well in TypeScript.
@@ -107,6 +115,11 @@ export const definitions = {
 A large application can group flags by area and spread the groups into one object. Keys still have to be unique across the whole object:
 
 ```ts
+import type { FlagDefinitions } from "@priemskiyyy/prism";
+import { billingFlags } from "src/flags/billing";
+import { experimentFlags } from "src/flags/experiments";
+import { inboxFlags } from "src/flags/inbox";
+
 export const definitions = {
   ...inboxFlags,
   ...billingFlags,
@@ -122,6 +135,7 @@ The core exports helpers for the rare case where you need a flag's type outside 
 
 ```ts
 import type { FlagKey, InferFlag } from "@priemskiyyy/prism";
+import type { definitions } from "src/flags/definitions";
 
 type Definitions = typeof definitions;
 type Key = FlagKey<Definitions>; // "composer" | "theme"

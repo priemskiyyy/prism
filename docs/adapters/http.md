@@ -17,7 +17,7 @@ type AppContext = { userId: string; workspaceId: string };
 
 const adapter = http<AppContext>({
   request: ({ context, keys, signal }) =>
-    api.post("/flags/evaluate", { context, keys }, { signal }),
+    api.evaluateFlags({ context, keys, signal }),
 });
 ```
 
@@ -61,6 +61,7 @@ The runtime validates each value with its flag's schema, so a wrong value can on
 
 ```ts
 import { PrismError } from "@priemskiyyy/prism";
+import { http } from "@priemskiyyy/prism-http";
 import { z } from "zod";
 
 const EvaluationsResponse = z.record(
@@ -95,29 +96,30 @@ Throw a `PrismError` to choose the code the runtime reports: `NETWORK`, `AUTHENT
 
 ## A server endpoint
 
-The endpoint receives the context and the keys, evaluates, and returns the record. With any HTTP framework it looks like this:
+The endpoint receives the context and the keys, evaluates, and returns the record. Written as a Fetch API handler, which takes a `Request` and returns a `Response`, it looks like this:
 
 ```ts
 import { z } from "zod";
+import { authorize, evaluateFlags } from "src/server";
 
 const EvaluationRequest = z.object({
   context: z.object({ userId: z.string(), workspaceId: z.string() }),
   keys: z.array(z.string()).max(1000),
 });
 
-app.post("/api/flags", async (request, response) => {
-  const { context, keys } = EvaluationRequest.parse(request.body);
+export const handleFlagRequest = async (request: Request) => {
+  const { context, keys } = EvaluationRequest.parse(await request.json());
   const user = await authorize(request, context);
   const evaluated = await evaluateFlags(user, context.workspaceId);
 
-  response.json(
+  return Response.json(
     Object.fromEntries(
       keys
         .filter((key) => Object.hasOwn(evaluated, key))
         .map((key) => [key, { value: evaluated[key] }]),
     ),
   );
-});
+};
 ```
 
 Trust nothing in the context for authorization. The server knows who is signed in; the context says what the client is looking at. The fixture server in `examples/server` is a complete, tested version of this endpoint.

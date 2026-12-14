@@ -14,7 +14,11 @@ pnpm add @priemskiyyy/prism-unleash unleash-proxy-client
 import { UnleashClient } from "unleash-proxy-client";
 import { unleash } from "@priemskiyyy/prism-unleash";
 
-const client = new UnleashClient({ url, clientKey, appName: "web" });
+const client = new UnleashClient({
+  url: "https://unleash.example.com/api/frontend",
+  clientKey: "frontend-token",
+  appName: "web",
+});
 
 await client.start();
 

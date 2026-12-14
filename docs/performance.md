@@ -39,6 +39,8 @@ Before publishing, the runtime compares the new value with the one listeners saw
 A read installs every flag and the status first and calls listeners afterwards, so one read is one render pass however many flags changed. A listener hears only its own flag: a component that reads `composer` is not notified when `layout` changes. A selector narrows it further:
 
 ```tsx
+import { useFlag } from "@priemskiyyy/prism-react";
+
 const split = useFlag("layout", (layout) => layout === "split");
 ```
 

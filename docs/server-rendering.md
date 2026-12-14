@@ -9,8 +9,9 @@ On a server, many users share one process. Create a Prism per request, start it 
 ```tsx
 import { renderToString } from "react-dom/server";
 import { PrismProvider } from "@priemskiyyy/prism-react";
+import { snapshot } from "src/flags/snapshot";
 
-app.get("*", async (request, response) => {
+export const handleRequest = async (request: Request) => {
   const flags = createFlags();
 
   try {
@@ -22,11 +23,13 @@ app.get("*", async (request, response) => {
       </PrismProvider>,
     );
 
-    response.send(renderPage(html, snapshot(flags)));
+    return new Response(renderPage(html, snapshot(flags)), {
+      headers: { "content-type": "text/html" },
+    });
   } finally {
     await flags.dispose();
   }
-});
+};
 ```
 
 `createFlags` is a function that returns `new Prism({ ... })` with a server adapter, such as [OpenFeature](adapters/openfeature.md#servers) with an in-process provider, or [your own API](adapters/http.md) called from the server. Awaiting `start` means the page renders with resolved values instead of fallbacks.
@@ -42,24 +45,35 @@ During server rendering, `useFlag`, `useFlagDetails` and `usePrismStatus` read t
 The client renders again with its own runtime. If that runtime starts with fallbacks while the server rendered resolved values, the first client render differs from the HTML. Send the server's values along and install them as the client's starting point:
 
 ```ts
+// src/flags/snapshot.ts
 import type { FlagKey, Prism } from "@priemskiyyy/prism";
 
-const FLAG_KEYS: FlagKey<typeof definitions>[] = ["composer", "layout"];
+export const FLAG_KEYS: FlagKey<typeof definitions>[] = ["composer", "layout"];
 
-const snapshot = (flags: Prism<typeof definitions, AppContext>) =>
+export const snapshot = (flags: Prism<typeof definitions, AppContext>) =>
   Object.fromEntries(FLAG_KEYS.map((key) => [key, flags.flag(key).get()]));
 ```
 
 On the client, override each flag with the server's value until the live read lands. Overrides made before `start` survive the first read:
 
 ```ts
-const releases = FLAG_KEYS.map((key) => flags.flag(key).override(initial[key]));
+import type { FlagValues } from "@priemskiyyy/prism";
+import { FLAG_KEYS } from "src/flags/snapshot";
 
-flags.start({ context }).then(() => {
+export const startFlags = async (
+  initial: FlagValues<typeof definitions>,
+  context: AppContext,
+) => {
+  const releases = FLAG_KEYS.map((key) =>
+    flags.flag(key).override(initial[key]),
+  );
+
+  await flags.start({ context });
+
   for (const release of releases) {
     release();
   }
-});
+};
 ```
 
 The first client render then matches the server's HTML. When exact hydration does not matter, rendering a skeleton while `resolution` is `pending` is simpler still.

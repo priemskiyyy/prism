@@ -46,7 +46,7 @@ import { Prism, flag } from "@priemskiyyy/prism";
 import { memory } from "@priemskiyyy/prism-memory";
 import { z } from "zod";
 
-type UserContext = { userId: string; plan: "free" | "pro" };
+export type UserContext = { userId: string; plan: "free" | "pro" };
 
 export const flags = new Prism({
   flags: {
@@ -146,6 +146,7 @@ Replace the memory adapter with the HTTP adapter and point it at your API client
 
 ```ts
 import { http } from "@priemskiyyy/prism-http";
+import type { UserContext } from "./flags";
 
 const adapter = http<UserContext>({
   request: async ({ context, keys, signal }) => {

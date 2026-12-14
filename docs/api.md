@@ -10,6 +10,8 @@ Every public export, by package. Guides with examples are linked from each secti
 
 ### `flag(schema, options)`
 
+<!-- snippet: fragment -->
+
 ```ts
 function flag<T extends JsonValue>(
   schema: StandardSchema<T>,
@@ -20,6 +22,8 @@ function flag<T extends JsonValue>(
 Declares a flag. Throws `INVALID_CONFIGURATION` when the fallback fails the schema or the schema validates asynchronously. [Declaring flags](flags.md), [Schemas](schemas.md).
 
 ### `new Prism(options)`
+
+<!-- snippet: fragment -->
 
 ```ts
 class Prism<S extends FlagDefinitions, C> {
@@ -44,6 +48,8 @@ Throws `INVALID_CONFIGURATION` for empty or colliding provider keys and a timeou
 
 ### `PrismError`
 
+<!-- snippet: fragment -->
+
 ```ts
 class PrismError extends Error {
   constructor(options: {
@@ -61,6 +67,8 @@ class PrismError extends Error {
 `PrismErrorCode` is `"INVALID_CONFIGURATION" | "INVALID_CONTEXT" | "NOT_STARTED" | "DISPOSED" | "TIMEOUT" | "NETWORK" | "AUTHENTICATION" | "FORBIDDEN" | "RATE_LIMITED" | "PROTOCOL" | "CONTEXT_CONFLICT" | "EVALUATION_FAILED" | "VALIDATION"`. [Errors and recovery](errors.md).
 
 ### `createFlagAdapter(adapter)`
+
+<!-- snippet: fragment -->
 
 ```ts
 function createFlagAdapter<C>(adapter: FlagAdapter<C>): FlagAdapter<C>;
@@ -97,6 +105,8 @@ Wraps an adapter so disposal is idempotent, `identify` and `read` throw `DISPOSE
 
 ## `@priemskiyyy/prism/mock`
 
+<!-- snippet: fragment -->
+
 ```ts
 function createMockAdapter<C>(options?: {
   evaluate?: (request: ReadRequest<C>) => Evaluations;
@@ -109,6 +119,8 @@ function createMockAdapter<C>(options?: {
 `MockController` exposes `reads`, `identifies`, `opens`, `disposals`, `observers` and `invalidate()`. Each `MockRead` and `MockIdentify` has `settled`, `resolve` and `reject`. [Testing](testing.md#loading-and-failure).
 
 ## `@priemskiyyy/prism/testing`
+
+<!-- snippet: fragment -->
 
 ```ts
 function testFlagAdapter<C>(options: {
@@ -206,6 +218,8 @@ Registers the adapter conformance suite with Vitest. The entry also re-exports `
 
 ## `@priemskiyyy/prism-simulcast`
 
+<!-- snippet: fragment -->
+
 ```ts
 function simulcastUpdates<C, Publication, Subscription>(options: {
   client: { channel(name: string): RealtimeChannel<Publication, Subscription> };
@@ -230,6 +244,8 @@ Returns an `updates` function. [Live updates](updates.md#simulcast).
 [Testing](testing.md#checking-the-provider).
 
 ## `@priemskiyyy/prism-devtools`
+
+<!-- snippet: fragment -->
 
 ```ts
 class PrismDevtools<S extends FlagDefinitions, C> {

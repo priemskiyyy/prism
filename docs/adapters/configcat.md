@@ -13,15 +13,14 @@ import * as configcatSdk from "@configcat/sdk";
 import { configcat } from "@priemskiyyy/prism-configcat";
 
 const client = configcatSdk.getClient(
-  sdkKey,
+  "your-sdk-key",
   configcatSdk.PollingMode.AutoPoll,
 );
 
 const adapter = configcat({
   client,
-  user: ({ userId, email, plan }: AppContext) => ({
+  user: ({ userId, plan }: AppContext) => ({
     identifier: userId,
-    email,
     custom: { plan },
   }),
 });

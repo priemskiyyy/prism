@@ -81,6 +81,7 @@ Install `@openfeature/web-sdk`, the provider and, where it needs one, the vendor
 
 ```ts [Flagsmith]
 import { FlagsmithClientProvider } from "@openfeature/flagsmith-client-provider";
+import { OpenFeature } from "@openfeature/web-sdk";
 
 await OpenFeature.setProviderAndWait(
   "flags",
@@ -90,6 +91,7 @@ await OpenFeature.setProviderAndWait(
 
 ```ts [flagd]
 import { FlagdWebProvider } from "@openfeature/flagd-web-provider";
+import { OpenFeature } from "@openfeature/web-sdk";
 
 await OpenFeature.setProviderAndWait(
   "flags",
@@ -99,6 +101,7 @@ await OpenFeature.setProviderAndWait(
 
 ```ts [OFREP]
 import { OFREPWebProvider } from "@openfeature/ofrep-web-provider";
+import { OpenFeature } from "@openfeature/web-sdk";
 
 await OpenFeature.setProviderAndWait(
   "flags",
@@ -126,12 +129,13 @@ For OFREP on a server, the official provider carries your authentication headers
 
 ```ts
 import { OFREPProvider } from "@openfeature/ofrep-provider";
+import { OpenFeature } from "@openfeature/server-sdk";
 
 await OpenFeature.setProviderAndWait(
   "flags",
   new OFREPProvider({
     baseUrl: "https://flags.example.com",
-    headers: [["authorization", `Bearer ${token}`]],
+    headers: [["authorization", `Bearer ${process.env.FLAGS_TOKEN}`]],
   }),
 );
 ```

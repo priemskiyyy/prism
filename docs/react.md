@@ -63,6 +63,8 @@ The provider only puts the Prism in context. It does not start, stop or dispose 
 ## useFlag
 
 ```tsx
+import { useFlag } from "@priemskiyyy/prism-react";
+
 const composer = useFlag("composer"); // boolean
 const maxFiles = useFlag("uploads", (uploads) => uploads.maxFiles); // number
 ```
@@ -72,12 +74,16 @@ Returns the flag's current value and re-renders when it changes. With a selector
 Pass a handle instead of a key to read a flag without the provider, or from a Prism that is not the registered one:
 
 ```tsx
+import { useFlag } from "@priemskiyyy/prism-react";
+
 const composer = useFlag(flags.flag("composer"));
 ```
 
 ## useFlags
 
 ```tsx
+import { useFlags } from "@priemskiyyy/prism-react";
+
 const { composer, uploads } = useFlags();
 ```
 
@@ -88,6 +94,8 @@ The key is the one you declared, not the provider's: `composer: flag(z.boolean()
 ## useFlagDetails
 
 ```tsx
+import { useFlagDetails } from "@priemskiyyy/prism-react";
+
 const details = useFlagDetails("composer");
 const resolution = useFlagDetails("composer", (details) => details.resolution);
 ```
@@ -97,6 +105,8 @@ Returns `{ value, resolution, variant?, error? }`. Use it for loading states, er
 ## usePrismStatus
 
 ```tsx
+import { usePrismStatus } from "@priemskiyyy/prism-react";
+
 const status = usePrismStatus();
 const refreshing = usePrismStatus((status) => status.refreshing);
 const other = usePrismStatus(otherFlags);
@@ -107,6 +117,8 @@ Returns the runtime's status: `state`, `refreshing` and the last `error`. Withou
 ## usePrism
 
 ```tsx
+import { usePrism } from "@priemskiyyy/prism-react";
+
 const flags = usePrism();
 
 const switchWorkspace = (workspaceId: string) => {
@@ -128,21 +140,32 @@ Returns the provided Prism, for `context`, `refresh` and handles. It throws a `P
 Replacing the Prism on the provider is how an application moves between providers or environments without remounting:
 
 ```tsx
-const [runtime, setRuntime] = useState(initialRuntime);
+import { useState } from "react";
+import { PrismProvider } from "@priemskiyyy/prism-react";
+import type { RegisteredPrism } from "@priemskiyyy/prism-react";
 
-const switchToStaging = () => {
-  const staging = createRuntime("staging");
+export const Root = ({
+  initialRuntime,
+}: {
+  initialRuntime: RegisteredPrism;
+}) => {
+  const [runtime, setRuntime] = useState(initialRuntime);
 
-  staging.start({ context }).catch(reportError);
-  runtime.dispose().catch(reportError);
-  setRuntime(staging);
+  const switchToStaging = () => {
+    const staging = createRuntime("staging");
+
+    staging.start({ context: session }).catch(reportError);
+    runtime.dispose().catch(reportError);
+    setRuntime(staging);
+  };
+
+  return (
+    <PrismProvider flags={runtime}>
+      <button onClick={switchToStaging}>Use staging</button>
+      <App />
+    </PrismProvider>
+  );
 };
-
-return (
-  <PrismProvider flags={runtime}>
-    <App />
-  </PrismProvider>
-);
 ```
 
 Start the new runtime and dispose the old one in the handler that replaces it, never in an effect: Strict Mode runs effects and their cleanups twice, and `start` on a disposed runtime rejects with `DISPOSED`. The first runtime starts at the entry and comes in as `initialRuntime`. Give both the same definitions so the registered types stay true.
