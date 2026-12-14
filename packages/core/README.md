@@ -4,10 +4,8 @@ Typed, reactive feature flags with validated snapshots and an explicit lifecycle
 
 ## Installation
 
-The npm preview uses the `next` dist-tag.
-
 ```sh
-pnpm add @priemskiyyy/prism@next zod
+pnpm add @priemskiyyy/prism zod
 ```
 
 ```ts

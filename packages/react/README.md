@@ -4,10 +4,8 @@ React and React Native hooks for Prism.
 
 ## Installation
 
-The npm preview uses the `next` dist-tag.
-
 ```sh
-pnpm add @priemskiyyy/prism@next @priemskiyyy/prism-react@next
+pnpm add @priemskiyyy/prism @priemskiyyy/prism-react
 ```
 
 Register your Prism once, put it in a provider and read flags by key:

@@ -4,10 +4,8 @@ Typed, reactive feature flags for TypeScript. Declare each flag once with a sche
 
 ## npm preview
 
-The initial npm preview uses the `next` dist-tag:
-
 ```sh
-pnpm add @priemskiyyy/prism@next @priemskiyyy/prism-react@next @priemskiyyy/prism-http@next zod
+pnpm add @priemskiyyy/prism @priemskiyyy/prism-react @priemskiyyy/prism-http zod
 ```
 
 The preview includes the core, the React, Vue, Solid and Svelte bindings, every

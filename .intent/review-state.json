@@ -3,17 +3,17 @@
   "baseline": "71dcef6d50aabbb2ca3cc5ec2aa941be51360475",
   "items": {
     "skill:packages/adapters/http/skills/http-adapter/SKILL.md": {
-      "fingerprint": "0574531a97213bb7e746168352b387ad60a6b4cc779c4e95be61a7b605d42393",
+      "fingerprint": "5f56728572f20e00f09273b226635ebc265828bec15ffb06267e20c5524b7f83",
       "snapshot": {
-        "docs/adapters/http.md": "b977b8636a44fbd6919f1e1c8832a8721e4b7b285fd39499df89c1c4959d433c",
+        "docs/adapters/http.md": "138c52456f4f84f3a6ff5377eedffa2db8ed21a445f327b41e3c67f8cd3335c2",
         "packages/adapters/http/skills/http-adapter/SKILL.md": "1ec98c14139c96f1f46d24564f6fcdabba2c61453037f5cb92395e4a0b522768",
         "packages/adapters/http/src/http.ts": "4918bff4b69082197a96ca872fbf85e70d15a4dbb90736cd7d5557dc16ae1d4c"
       },
-      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "head": "2f2237e8deb79cad67be0325b9d94fe01ff05439",
       "outcome": "no-change",
-      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
+      "reason": "Install commands only: the packages install from the default dist-tag",
       "evidence": [
-        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
+        "Changed: docs/adapters/http.md at 2f2237e8deb79cad67be0325b9d94fe01ff05439"
       ]
     },
     "skill:packages/adapters/launchdarkly-web/skills/launchdarkly-adapter/SKILL.md": {
@@ -75,19 +75,19 @@
       ]
     },
     "skill:packages/core/skills/migrate-to-prism/SKILL.md": {
-      "fingerprint": "d35b0e45d9181c8bbdf86a4d7e3a61d2207920869c75722d21ebf8c1f8e95de6",
+      "fingerprint": "6b92a909767512125c3cb04f7cf7bf5e92e76bd3d511c191e44bf8746311e558",
       "snapshot": {
         "docs/adapters.md": "3ae7c0e60a9ed961bf945830bd12af9f5d6d523226f1bdac4c1a996cb5470d77",
         "docs/adapters/launchdarkly.md": "b364c47e8ef81155be28b517fbf34e8f1c95877db3f5ec2e4bc7d5e55a32772d",
         "docs/adapters/posthog.md": "816e4e48ff5c0fff82625e7b0e55a0b7865a34ab97b900c4b6cd42eb00127790",
-        "docs/react.md": "f4f81434fb8258797d550b3373f504726b5b6ec8d9edc804a0826adc2dee7725",
+        "docs/react.md": "378b81fa161e9a1fbf6d5db4b593ed1c69886f911e0c6da2ad4b98bee58372ad",
         "packages/core/skills/migrate-to-prism/SKILL.md": "7a11a6a894dfecc0c35dc09434efb680bdc1e8a6c432c9343c2864ad0e270188"
       },
-      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "head": "2f2237e8deb79cad67be0325b9d94fe01ff05439",
       "outcome": "no-change",
-      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
+      "reason": "Install commands only: the packages install from the default dist-tag",
       "evidence": [
-        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
+        "Changed: docs/react.md at 2f2237e8deb79cad67be0325b9d94fe01ff05439"
       ]
     },
     "skill:packages/core/skills/prism-runtime/SKILL.md": {
@@ -114,19 +114,19 @@
       ]
     },
     "skill:packages/core/skills/test-flags/SKILL.md": {
-      "fingerprint": "bbc23f42a9fff73dcc5a1d221386bd8dd52acc29d710ebcdc1d4560d91671f31",
+      "fingerprint": "51314e189227c07e41e08a1fa840a1c0ad2aaf20257d215b0849b3156d325af7",
       "snapshot": {
-        "docs/adapters/memory.md": "a1f6bcb9c4005fe7c750bcf5ab8ae6475c71a52272d239347503e97d74772ed3",
+        "docs/adapters/memory.md": "8d23da2c4103a6e2d84b23da099a519a0df8dec7cbc25dfa5e9b383b222edb9e",
         "docs/testing.md": "21ff3b8f506741e9bd65e78ba493e94d63113c8228fa52a5e732452106190e32",
         "packages/adapters/memory/src/memory.ts": "51a882ef953307116949999da44efc62eb9143acef6a69a500daeca93fe59424",
         "packages/core/skills/test-flags/SKILL.md": "53ce47cc2a630a5171dc366b5781196151dd40b0b8b644b8dcdcdc1ff9dd9a65",
         "packages/core/src/mock.ts": "5f51a7570384116c7b1a9a2e64dd2f11af5d63d65edf141fcadfbff10d8e7053"
       },
-      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "head": "2f2237e8deb79cad67be0325b9d94fe01ff05439",
       "outcome": "no-change",
-      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
+      "reason": "Install commands only: the packages install from the default dist-tag",
       "evidence": [
-        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
+        "Changed: docs/adapters/memory.md at 2f2237e8deb79cad67be0325b9d94fe01ff05439"
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
@@ -162,10 +162,10 @@
       ]
     },
     "skill:packages/react/skills/react-flags/SKILL.md": {
-      "fingerprint": "c7957d5c4ea29e1d49175e8e7b21e78f64f6f8e1117faac0840b7c23ed759f83",
+      "fingerprint": "5ad2dbc18b95d799a727da96f6a924dcfd489d23957c5a39cb508148c9ffcf1a",
       "snapshot": {
-        "docs/react-native.md": "df68ac7b91e0c79756a40ca34e1afb9fabe70542b837f9b86ca6b12825f0b308",
-        "docs/react.md": "f4f81434fb8258797d550b3373f504726b5b6ec8d9edc804a0826adc2dee7725",
+        "docs/react-native.md": "38e5c955b4e0b2f61f41d151389057dd95ab9847bff62fa0fd6e749a9c83fec0",
+        "docs/react.md": "378b81fa161e9a1fbf6d5db4b593ed1c69886f911e0c6da2ad4b98bee58372ad",
         "packages/react/skills/react-flags/SKILL.md": "91372a40e563654baa259d7391464ea34dfa391d8d20c9e3709d9aadd4e622ef",
         "packages/react/skills/react-flags/references/react-native.md": "83f1c8968bf08e61e3996e5683d6512f1aff113fe0fa2a1d6fa239397b591d72",
         "packages/react/skills/react-flags/references/swapping-runtimes.md": "487f7d4ad3a450baa3ea1efd86a8921c6bcc97024270c3e1616d89692ee6b36f",
@@ -173,65 +173,65 @@
         "packages/react/src/hooks/useFlags.ts": "6a8f14ad5c79fcda82b0b30847844a9534336b5df4d21996ec274346e0028e21",
         "packages/react/src/index.ts": "1785790b9f53c28184c0535dbf010ef28bfecbab0cc205c568d1495f17497f29"
       },
-      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "head": "2f2237e8deb79cad67be0325b9d94fe01ff05439",
       "outcome": "no-change",
-      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
+      "reason": "Install commands only: the packages install from the default dist-tag",
       "evidence": [
-        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
+        "Changed: docs/react-native.md, docs/react.md at 2f2237e8deb79cad67be0325b9d94fe01ff05439"
       ]
     },
     "skill:packages/solid/skills/solid-flags/SKILL.md": {
-      "fingerprint": "3102d168d4d2717717c0ae5a51414892a707fa530cbf0526b081eb58ca72b113",
+      "fingerprint": "a56637af1d7a93a450149fcdf30077934621f5021bdfb824cd16c7c2ee89738d",
       "snapshot": {
-        "docs/solid.md": "c4ff983402b04cd83a5fd8b721082a7b6887b2c046f5bd5da4c3deda6f0bbd8d",
+        "docs/solid.md": "14df9c5a32ff39a31da6628cfc3154a174c8b85d5abd3f13e8562c0ee640b80b",
         "packages/solid/skills/solid-flags/SKILL.md": "790b2f22f573e72df8b0412746af6a093307e92ce830740a4ec61f81a5ba89a6",
         "packages/solid/src/index.ts": "b22f9d390f326564cafee84415a4e08cb63032bc71855d64ee0a159497806387"
       },
-      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "head": "2f2237e8deb79cad67be0325b9d94fe01ff05439",
       "outcome": "no-change",
-      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
+      "reason": "Install commands only: the packages install from the default dist-tag",
       "evidence": [
-        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
+        "Changed: docs/solid.md at 2f2237e8deb79cad67be0325b9d94fe01ff05439"
       ]
     },
     "skill:packages/svelte/skills/svelte-flags/SKILL.md": {
-      "fingerprint": "5590b17f2146bb5866f4f55bafc6f924afa923f749012d1c343ced6ebf8bb143",
+      "fingerprint": "4066d32d5c6e9d00672cceb6c96c43509f32b95942f4c34d81ed9026836d47f2",
       "snapshot": {
-        "docs/svelte.md": "aabd3d70c9434aceedd3a9dec125b8abd4b9055cef73ece141cb55ad1d0f4cff",
+        "docs/svelte.md": "62d39bec6c2bb132da660b36a46b4469812eea09ce7cb899af879f8b2d70c2c8",
         "packages/svelte/skills/svelte-flags/SKILL.md": "f637809c4f9d56ef4ae64e0f4eb128a306dc771a55166886f3b57d4a23d4fa97",
         "packages/svelte/src/index.ts": "23f45eac41b24b2330173bb5948b251b0baa36626e572798f8e89ebce39fb019"
       },
-      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "head": "2f2237e8deb79cad67be0325b9d94fe01ff05439",
       "outcome": "no-change",
-      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
+      "reason": "Install commands only: the packages install from the default dist-tag",
       "evidence": [
-        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
+        "Changed: docs/svelte.md at 2f2237e8deb79cad67be0325b9d94fe01ff05439"
       ]
     },
     "skill:packages/vue/skills/vue-flags/SKILL.md": {
-      "fingerprint": "e8624909385f7012b8e64d9bcb43ddc29dcbe0ba673a63fe063ee2bf2f504cd5",
+      "fingerprint": "83b1fc5027971191077e5c8ed038f3ed4869ca9c797b848ed66ab10c882ed806",
       "snapshot": {
-        "docs/vue.md": "3fdd8eab2fc38449a439a1adf5279ef20029d56d36b0f18015181521ce6bb416",
+        "docs/vue.md": "f36a169b1277eb2e011eb9c2356de9727156342264b4b66e8a42cea2b2af609a",
         "packages/vue/skills/vue-flags/SKILL.md": "d05177230b27bc4666dac4084cf8d0bf2ff058db4f69d75f980cc44595855426",
         "packages/vue/src/index.ts": "4c7c2ec8268f62a32e045cc3578c9aee2cd79a8791829f688d6210509a720cf6"
       },
-      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "head": "2f2237e8deb79cad67be0325b9d94fe01ff05439",
       "outcome": "no-change",
-      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
+      "reason": "Install commands only: the packages install from the default dist-tag",
       "evidence": [
-        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
+        "Changed: docs/vue.md at 2f2237e8deb79cad67be0325b9d94fe01ff05439"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "2ad5b8cc0359e580062b359cb03c061393d217fc0c00ab61574a6d1a2c49b12a",
+      "fingerprint": "6575bdcbd26b0b2a4fedb03c1ef9ce7f42b35e94ba7acab8ec860b97e79ce3ba",
       "snapshot": {
         "_artifacts/domain_map.yaml": "ec4e4219c374b72a7034bcfc2ec24542b41a3537a56a659cf5ef2c5fc15404a8",
         "_artifacts/skill_spec.md": "a117b9587c0ec78bfb1eb1f24db76b6d78a02178a69aa3190e4ab24d85a1651c",
         "_artifacts/skill_tree.yaml": "a5b883ace66e3cad91ba244be288518e9aa0bcffaa232e710485aa31dc81adce",
         "docs/adapters.md": "3ae7c0e60a9ed961bf945830bd12af9f5d6d523226f1bdac4c1a996cb5470d77",
-        "docs/adapters/http.md": "b977b8636a44fbd6919f1e1c8832a8721e4b7b285fd39499df89c1c4959d433c",
+        "docs/adapters/http.md": "138c52456f4f84f3a6ff5377eedffa2db8ed21a445f327b41e3c67f8cd3335c2",
         "docs/adapters/launchdarkly.md": "b364c47e8ef81155be28b517fbf34e8f1c95877db3f5ec2e4bc7d5e55a32772d",
-        "docs/adapters/memory.md": "a1f6bcb9c4005fe7c750bcf5ab8ae6475c71a52272d239347503e97d74772ed3",
+        "docs/adapters/memory.md": "8d23da2c4103a6e2d84b23da099a519a0df8dec7cbc25dfa5e9b383b222edb9e",
         "docs/adapters/posthog.md": "816e4e48ff5c0fff82625e7b0e55a0b7865a34ab97b900c4b6cd42eb00127790",
         "docs/context.md": "ab5e8f9527794d34591e56f7fc260f70fd41d42a79ea3a953ce1023b1882e519",
         "docs/details.md": "e428bc694d8c396e8b654ef33ac106a0b825d595aef1ae653bfd070e65747556",
@@ -239,17 +239,17 @@
         "docs/errors.md": "99a833bd00e0561c239f0c6c4a18c0f67573110fc85d654f1a19d055475852ca",
         "docs/flags.md": "5299dcb1ea08ca32e5d26b1fb473c58aedae615733711008b9abf625853728fd",
         "docs/overrides.md": "1fb0917ee3c540b6e2766474155d5f58d231dcb15b414b333e4fc1faac45dcc8",
-        "docs/react-native.md": "df68ac7b91e0c79756a40ca34e1afb9fabe70542b837f9b86ca6b12825f0b308",
-        "docs/react.md": "f4f81434fb8258797d550b3373f504726b5b6ec8d9edc804a0826adc2dee7725",
+        "docs/react-native.md": "38e5c955b4e0b2f61f41d151389057dd95ab9847bff62fa0fd6e749a9c83fec0",
+        "docs/react.md": "378b81fa161e9a1fbf6d5db4b593ed1c69886f911e0c6da2ad4b98bee58372ad",
         "docs/runtime.md": "211870cd82152ae0e93336ae86877667494b8a3fd4f7c34185e5bd2139800f73",
         "docs/schemas.md": "618aa6497b2f05749ece7c67b182f1ee70132c79132d601b5640f8bf4e4ffd21",
         "docs/server-rendering.md": "cdfaeb2e9ee0d64364f41b8c50959998a91862ecf928193a90d63201233dfeb6",
-        "docs/solid.md": "c4ff983402b04cd83a5fd8b721082a7b6887b2c046f5bd5da4c3deda6f0bbd8d",
-        "docs/svelte.md": "aabd3d70c9434aceedd3a9dec125b8abd4b9055cef73ece141cb55ad1d0f4cff",
+        "docs/solid.md": "14df9c5a32ff39a31da6628cfc3154a174c8b85d5abd3f13e8562c0ee640b80b",
+        "docs/svelte.md": "62d39bec6c2bb132da660b36a46b4469812eea09ce7cb899af879f8b2d70c2c8",
         "docs/testing.md": "21ff3b8f506741e9bd65e78ba493e94d63113c8228fa52a5e732452106190e32",
         "docs/typescript.md": "864630e6c5825ed13a8bcd957fd73e558676d86d7e961eb5538befd7320ea799",
         "docs/updates.md": "e1bb196560222b1b9236020cacfc4a469cdb21eeb8192822a58e1c9db7f4421a",
-        "docs/vue.md": "3fdd8eab2fc38449a439a1adf5279ef20029d56d36b0f18015181521ce6bb416",
+        "docs/vue.md": "f36a169b1277eb2e011eb9c2356de9727156342264b4b66e8a42cea2b2af609a",
         "docs/writing-an-adapter.md": "dc567871809d7772486f5e20a76d6eac5ef9d9fc8cb473b73f92a615de198858",
         "packages/adapters/http/skills/http-adapter/SKILL.md": "1ec98c14139c96f1f46d24564f6fcdabba2c61453037f5cb92395e4a0b522768",
         "packages/adapters/http/src/http.ts": "4918bff4b69082197a96ca872fbf85e70d15a4dbb90736cd7d5557dc16ae1d4c",
@@ -290,11 +290,11 @@
         "packages/vue/skills/vue-flags/SKILL.md": "d05177230b27bc4666dac4084cf8d0bf2ff058db4f69d75f980cc44595855426",
         "packages/vue/src/index.ts": "4c7c2ec8268f62a32e045cc3578c9aee2cd79a8791829f688d6210509a720cf6"
       },
-      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "head": "2f2237e8deb79cad67be0325b9d94fe01ff05439",
       "outcome": "no-change",
-      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
+      "reason": "Install commands only: the packages install from the default dist-tag",
       "evidence": [
-        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
+        "Changed: docs/adapters/http.md, docs/adapters/memory.md, docs/react-native.md, docs/react.md, docs/solid.md, docs/svelte.md, docs/vue.md at 2f2237e8deb79cad67be0325b9d94fe01ff05439"
       ]
     },
     "source:CONTRIBUTING.md": {
@@ -310,15 +310,15 @@
       ]
     },
     "source:README.md": {
-      "fingerprint": "bc830ae1d536578af9013c4bcb6d03ddc88d8acf23afba3c21c749a256c95cbe",
+      "fingerprint": "e3ba91ab134297f3dfa4ef62367da92b02f8e812dbb5921a8e820f37c8431328",
       "snapshot": {
-        "README.md": "5def795fd9c94205f7f857004146c9e95306bfbe8e87762d8f670fe5f75f1d7a"
+        "README.md": "bdd864f19267d3e24941f0e47cf604b1434d924a11d11edcfb36136027138892"
       },
-      "head": "d238d5956cd4c88aed4737495aa1205e60c095bb",
+      "head": "2f2237e8deb79cad67be0325b9d94fe01ff05439",
       "outcome": "no-change",
-      "reason": "Release preparation: versions and changelog only",
+      "reason": "Install commands only: the packages install from the default dist-tag",
       "evidence": [
-        "Changed: README.md at d238d5956cd4c88aed4737495aa1205e60c095bb"
+        "Changed: README.md at 2f2237e8deb79cad67be0325b9d94fe01ff05439"
       ]
     },
     "source:docs/adapters/configcat.md": {
@@ -394,27 +394,27 @@
       ]
     },
     "source:docs/getting-started.md": {
-      "fingerprint": "bf7ae67aa532904b71b7993c0b719aa7491c20284a89024de477d3a272fff1c8",
+      "fingerprint": "883c5e0a3f65419195040b46ecfab45fddfcfd598e7d5efc70eea4ef83c97e5d",
       "snapshot": {
-        "docs/getting-started.md": "49318d2d90983d132d7f70ffbcb9dc224c34d0e0f51a4819c30e047237c3b3d1"
+        "docs/getting-started.md": "0590688a60f856ed7c69ce7ed52e8d480733b67e80baed12adafee8140c6d327"
       },
-      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "head": "2f2237e8deb79cad67be0325b9d94fe01ff05439",
       "outcome": "no-change",
-      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
+      "reason": "Install commands only: the packages install from the default dist-tag",
       "evidence": [
-        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
+        "Changed: docs/getting-started.md at 2f2237e8deb79cad67be0325b9d94fe01ff05439"
       ]
     },
     "source:docs/index.md": {
-      "fingerprint": "094b33eba7ef1b15f53ed3bec826210ca9be6f723c03ec607502c2a800ee430f",
+      "fingerprint": "393863afcf0bfc881d0a3d3b15d688f39a22aab6f5292825ca512c400fc75867",
       "snapshot": {
-        "docs/index.md": "3fc7c882260880d0eac5d8bb269a0f08611e59ac7b4fe9734abfb8024544cdb3"
+        "docs/index.md": "238a6044f9cb36a0eab3e2b0cba2a323120535485833f340e9b487ae4d5afcb6"
       },
-      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "head": "2f2237e8deb79cad67be0325b9d94fe01ff05439",
       "outcome": "no-change",
-      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
+      "reason": "Install commands only: the packages install from the default dist-tag",
       "evidence": [
-        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
+        "Changed: docs/index.md at 2f2237e8deb79cad67be0325b9d94fe01ff05439"
       ]
     },
     "source:docs/performance.md": {
@@ -466,15 +466,15 @@
       ]
     },
     "source:packages/adapters/http/README.md": {
-      "fingerprint": "68a5d87f315f0e5054b2591f7344c81f9908dc7a776345ef98ffaf06b6c9f8ee",
+      "fingerprint": "c5bbd68fbfc7eb6d95587af721308f6b278dea6bf5fe3b64775e8fac3ef3e52d",
       "snapshot": {
-        "packages/adapters/http/README.md": "938875468a5c921ef851d0c026a7a16ff98818294e55697e4256d5a3adc1ef42"
+        "packages/adapters/http/README.md": "47ddf9422b2e0c4e7c6d4e207eb47e739dce8cd89a5ac7e70edab32c49072884"
       },
-      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "head": "2f2237e8deb79cad67be0325b9d94fe01ff05439",
       "outcome": "no-change",
-      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
+      "reason": "Install commands only: the packages install from the default dist-tag",
       "evidence": [
-        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
+        "Changed: packages/adapters/http/README.md at 2f2237e8deb79cad67be0325b9d94fe01ff05439"
       ]
     },
     "source:packages/adapters/launchdarkly-react-native/README.md": {
@@ -502,15 +502,15 @@
       ]
     },
     "source:packages/adapters/memory/README.md": {
-      "fingerprint": "3ee7f8f759144fbe5661e7cb2e58cde46bafa0fb280f8b4ed92478b3d3aec067",
+      "fingerprint": "3a03c1c70a58081bce0449f8da21a6711bcc9cd7f7fc35013580a0cf5673082b",
       "snapshot": {
-        "packages/adapters/memory/README.md": "a0861ed28938393b055e3cce562b03d3ba8b3d31db51ff7786737bbcfaae48ee"
+        "packages/adapters/memory/README.md": "5cc53ec7ce9c8af2b26681f2a2cf7776825427aa1f5ce56c6c8256bc79e5ccfc"
       },
-      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "head": "2f2237e8deb79cad67be0325b9d94fe01ff05439",
       "outcome": "no-change",
-      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
+      "reason": "Install commands only: the packages install from the default dist-tag",
       "evidence": [
-        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
+        "Changed: packages/adapters/memory/README.md at 2f2237e8deb79cad67be0325b9d94fe01ff05439"
       ]
     },
     "source:packages/adapters/openfeature/README.md": {
@@ -562,15 +562,15 @@
       ]
     },
     "source:packages/core/README.md": {
-      "fingerprint": "d3e4b578d62bcceb9c7772ff9e1627f26aad145c59cb155213130b2aa2e6de7b",
+      "fingerprint": "d7ad4549ca26c8fd7c69173b4c8f83f3cbf94230382fe2f8769ca213e5abe1c9",
       "snapshot": {
-        "packages/core/README.md": "772bf7355997288dcbb6e8c52915c32eb49d10f15d8a547bf624a78262d85c38"
+        "packages/core/README.md": "40989194677d1d51de76187c3e87c751dda20175f7e47fa52c1bfd73e58f8574"
       },
-      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "head": "2f2237e8deb79cad67be0325b9d94fe01ff05439",
       "outcome": "no-change",
-      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
+      "reason": "Install commands only: the packages install from the default dist-tag",
       "evidence": [
-        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
+        "Changed: packages/core/README.md at 2f2237e8deb79cad67be0325b9d94fe01ff05439"
       ]
     },
     "source:packages/devtools/README.md": {
@@ -598,51 +598,51 @@
       ]
     },
     "source:packages/react/README.md": {
-      "fingerprint": "820eedd36a2468093bf7c115c7fbd8507990c52dba5b12fb5b7b8189abd137c9",
+      "fingerprint": "5c2cb4ac30e27808f58f2b4b7850dca77d4a2a5685883cb89ab93bb2656dc320",
       "snapshot": {
-        "packages/react/README.md": "1ca8d116c40dd4655148194e324e779e767f3c1d6412bfc09d16edc67c6f1de5"
+        "packages/react/README.md": "73b1f740410e1020b4bee8d933eee6bb64889289287f205b30f4aa5ed390c6e2"
       },
-      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "head": "2f2237e8deb79cad67be0325b9d94fe01ff05439",
       "outcome": "no-change",
-      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
+      "reason": "Install commands only: the packages install from the default dist-tag",
       "evidence": [
-        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
+        "Changed: packages/react/README.md at 2f2237e8deb79cad67be0325b9d94fe01ff05439"
       ]
     },
     "source:packages/solid/README.md": {
-      "fingerprint": "db3b0687f97cd02960dd93c1b391e85b9f105bfab8c904813888a5f6526dee33",
+      "fingerprint": "da4cc19d93e87a104cbb2582080a29fb612639b822d61b4c637946921c930ac8",
       "snapshot": {
-        "packages/solid/README.md": "a998f9de2b1c1a94904c0e33a6ec6257c464bbde77afdc80e7421bf2c5fb873e"
+        "packages/solid/README.md": "693efe481f5caa3c6389f85fc51fa811eef7646c4c1a20903d371b7c39f0aa5b"
       },
-      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "head": "2f2237e8deb79cad67be0325b9d94fe01ff05439",
       "outcome": "no-change",
-      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
+      "reason": "Install commands only: the packages install from the default dist-tag",
       "evidence": [
-        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
+        "Changed: packages/solid/README.md at 2f2237e8deb79cad67be0325b9d94fe01ff05439"
       ]
     },
     "source:packages/svelte/README.md": {
-      "fingerprint": "fe2aa628b0c51e320d088c4e4a2da9a9f55b7116b7f525b852c68990f86fd9a0",
+      "fingerprint": "f638a43ec808a10c94cd2555b391e189d1eea991acad82cf04a16150aee3aaa4",
       "snapshot": {
-        "packages/svelte/README.md": "28979b17f0e64ae5a5219abecf1ea1cba155f386a4bcd8b492c038ead9b1bf96"
+        "packages/svelte/README.md": "4d755871c61bd215303116fb021529d8fd20f69100f7aac9da6a6ea5df36d1e6"
       },
-      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "head": "2f2237e8deb79cad67be0325b9d94fe01ff05439",
       "outcome": "no-change",
-      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
+      "reason": "Install commands only: the packages install from the default dist-tag",
       "evidence": [
-        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
+        "Changed: packages/svelte/README.md at 2f2237e8deb79cad67be0325b9d94fe01ff05439"
       ]
     },
     "source:packages/vue/README.md": {
-      "fingerprint": "b064961fc54fec7c0c62b31f5a657560a872651d0211efa99bd4fe3cdd514f44",
+      "fingerprint": "8c9a3467018b3f621ca9b7a13929645e538033d79e4bcd2300d254a0702fea71",
       "snapshot": {
-        "packages/vue/README.md": "bd8fa61c2e50019619af29446ad5a3fc1812ee67f9f8273dfdb2caf9b3031d3e"
+        "packages/vue/README.md": "9f955c61b907410107d801a9764d2e5d08cbcaf62b154c636420bc941131565c"
       },
-      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "head": "2f2237e8deb79cad67be0325b9d94fe01ff05439",
       "outcome": "no-change",
-      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
+      "reason": "Install commands only: the packages install from the default dist-tag",
       "evidence": [
-        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
+        "Changed: packages/vue/README.md at 2f2237e8deb79cad67be0325b9d94fe01ff05439"
       ]
     },
     "source:scripts/snippets.ambient.d.ts": {
@@ -691,6 +691,18 @@
       "reason": "Release preparation: versions and changelog only",
       "evidence": [
         "Changed: CHANGELOG.md at d238d5956cd4c88aed4737495aa1205e60c095bb"
+      ]
+    },
+    "source:docs/installation.md": {
+      "fingerprint": "32e72f6853f6dbe9ba96251bc2101e94af0c3195c4ec80b8ce3b49002db129f5",
+      "snapshot": {
+        "docs/installation.md": "7b3d5319718ab19d1bb12b398153b2288048ae005eeda6bdf1114c47a484a0ff"
+      },
+      "head": "2f2237e8deb79cad67be0325b9d94fe01ff05439",
+      "outcome": "no-change",
+      "reason": "Install commands only: the packages install from the default dist-tag",
+      "evidence": [
+        "Changed: docs/installation.md at 2f2237e8deb79cad67be0325b9d94fe01ff05439"
       ]
     }
   }
