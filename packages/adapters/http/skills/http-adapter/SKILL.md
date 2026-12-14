@@ -1,10 +1,11 @@
 ---
 name: http-adapter
-description: "Use when reading Prism feature flags from your own API with
-  @priemskiyyy/prism-http: the request function with the context, provider
-  keys and an AbortSignal, the evaluations response, per-flag errors,
-  mapping HTTP failures to PrismError codes, and refreshing through updates
-  or refresh()."
+description: "Use when reading feature flags from your own API with
+  @priemskiyyy/prism-http: writing the request function, shaping the
+  endpoint's response, reporting a failed flag, turning HTTP failures into
+  error codes, serving the endpoint, or keeping values current without
+  change events. Not for wrapping a provider SDK (write-adapter) or for
+  LaunchDarkly (launchdarkly-adapter) and PostHog (posthog-adapter)."
 metadata:
   purpose: "Teach how to connect Prism to an application's own flag endpoint through one request function that forwards the abort signal, validates the response envelope and maps failures to PrismError codes."
   type: core
@@ -19,7 +20,15 @@ requires:
 
 # Flags from your own API
 
-Read prism-runtime first. `http` has one option, `request`, a function rather than a URL, so authentication, base URLs, retries and tracing stay in your API client.
+Read prism-runtime first. `http` has one option, `request`. It is a function rather than a URL, so authentication, base URLs, retries and tracing stay in your API client.
+
+## Rules
+
+- Pass `signal` to `fetch` or your API client (Setup).
+- Validate the response envelope and throw `PROTOCOL` when it does not match (Setup).
+- Answer with provider keys, raw values, and no entry for unknown keys (Return evaluations keyed by provider key).
+- Throw a `PrismError` to choose the error code (Throw a PrismError with the right code).
+- Authorize from the session on the server, never from the context (Serve the endpoint).
 
 ## Setup
 
@@ -90,11 +99,19 @@ export const flags = new Prism({
 });
 ```
 
-`request` receives the frozen `context`, `keys` (the provider keys of every declared flag) and a `signal` that aborts when the context changes, the read times out or the runtime is disposed. The generic fixes the context type for `start` and `context`.
+`request` receives three things:
+
+- `context`, frozen.
+- `keys`, the provider keys of every declared flag.
+- `signal`, which aborts when the context changes, the read times out or the runtime is disposed.
+
+The generic fixes the context type for `start` and `context`.
 
 ## Core Patterns
 
 ### Return evaluations keyed by provider key
+
+Use this shape for the endpoint's response.
 
 ```json
 {
@@ -110,44 +127,150 @@ export const flags = new Prism({
 | `{ error }`           | The flag keeps its fallback with the `error` resolution   |
 | Key left out          | The flag keeps its fallback with the `missing` resolution |
 
-Return raw values: the runtime validates each one against its flag's schema, so one wrong value breaks only its own flag. Validate the envelope, as in Setup, so a broken response fails the whole read with a clear error instead.
+- Return raw values. The runtime validates each one against its flag's schema, so one wrong value breaks only its own flag.
+- Validate the envelope, as in Setup, so a broken response fails the whole read with a clear error instead.
 
-### Choose error codes
+### Throw a PrismError with the right code
 
-Throw a `PrismError` to pick the code: `NETWORK`, `AUTHENTICATION`, `FORBIDDEN`, `RATE_LIMITED`, `PROTOCOL` or `TIMEOUT`. Anything else becomes `EVALUATION_FAILED` with your error as `cause`. Either way the read fails, values stay and the status moves to `error`.
+Use this when the request fails before any evaluations arrive.
+
+```ts
+import { PrismError } from "@priemskiyyy/prism";
+
+export const requestFlags = (body: string, signal: AbortSignal) =>
+  fetch("/api/flags", { method: "POST", body, signal }).catch(
+    (cause: unknown) => {
+      throw new PrismError({ code: "NETWORK", cause });
+    },
+  );
+```
+
+- Throw a `PrismError` to pick the code. The codes that fit an HTTP API are:
+  - `NETWORK`
+  - `AUTHENTICATION`
+  - `FORBIDDEN`
+  - `RATE_LIMITED`
+  - `PROTOCOL`
+  - `TIMEOUT`
+- Anything else becomes `EVALUATION_FAILED`, with your error as `cause`.
+- Either way the read fails, values stay, and the status moves to `error`.
 
 ### Serve the endpoint
 
-The endpoint parses `{ context, keys }`, authorizes from the session (never from the context), evaluates and returns only the requested keys it has values for. Cap `keys` (for example `.max(1000)`) when parsing the request.
+Use this when writing the server side of the API.
+
+```ts no-check
+import { z } from "zod";
+
+const EvaluationRequest = z.object({
+  context: z.object({ userId: z.string(), workspaceId: z.string() }),
+  keys: z.array(z.string()).max(1000),
+});
+
+app.post("/api/flags", async (request, response) => {
+  const { context, keys } = EvaluationRequest.parse(request.body);
+  const user = await authorize(request, context);
+  const evaluated = await evaluateFlags(user, context.workspaceId);
+
+  response.json(
+    Object.fromEntries(
+      keys
+        .filter((key) => Object.hasOwn(evaluated, key))
+        .map((key) => [key, { value: evaluated[key] }]),
+    ),
+  );
+});
+```
+
+- The endpoint parses `{ context, keys }`, and caps `keys`, for example with `.max(1000)`.
+- It authorizes from the session, never from the context.
+- It returns only the requested keys it has values for.
 
 ### Keep values current
 
-The API has no change events. Pair the adapter with the runtime's `updates` option (server-sent events, a Simulcast channel via `@priemskiyyy/prism-simulcast`, a timer, or a refresh when the tab becomes visible), or `await flags.refresh()` after an action that changes flags.
+Use this because the API has no change events: refresh after an action that changes flags.
+
+```ts
+import { flags } from "src/flags";
+
+export const upgradePlan = async () => {
+  await fetch("/api/plan", { method: "POST" });
+  await flags.refresh();
+};
+```
+
+- For changes made elsewhere, pair the adapter with the runtime's `updates` option. The live updates reference of prism-runtime shows one.
+- `updates` can use server-sent events, a timer, or a refresh when the tab becomes visible.
+- For a Simulcast channel, use `@priemskiyyy/prism-simulcast`.
 
 ## Common Mistakes
 
 ### HIGH: Dropping the signal
 
-`fetch("/api/flags", { method: "POST", body })` without `signal` keeps abandoned requests running after a context switch or timeout. The runtime drops their responses anyway, but the requests still cost bandwidth and server time. Pass `signal` to `fetch` or your client. Source: docs/adapters/http.md#the-request.
+Wrong:
+
+```ts no-check
+request: ({ context, keys }) =>
+  fetch("/api/flags", { method: "POST", body: JSON.stringify({ context, keys }) }),
+```
+
+Correct:
+
+```ts no-check
+request: ({ context, keys, signal }) =>
+  fetch("/api/flags", {
+    method: "POST",
+    body: JSON.stringify({ context, keys }),
+    signal,
+  }),
+```
+
+Without `signal`, abandoned requests keep running after a context switch or timeout. The runtime drops their responses anyway, but the requests still cost bandwidth and server time. Pass `signal` to `fetch` or your client. Source: docs/adapters/http.md#the-request.
 
 ### HIGH: Filling in fallbacks on the server
+
+Wrong:
+
+```ts no-check
+keys.map((key) => [key, { value: evaluated[key] ?? false }]);
+```
+
+Correct:
+
+```ts no-check
+keys
+  .filter((key) => Object.hasOwn(evaluated, key))
+  .map((key) => [key, { value: evaluated[key] }]);
+```
 
 Returning `{ value: false }` for a flag the server does not know reports `resolved` instead of `missing`, which hides misconfigured keys. Leave unknown keys out. Source: docs/adapters/http.md#the-response.
 
 ### HIGH: Authorizing from the context
 
+Wrong:
+
+```ts no-check
+const user = await users.find(context.userId);
+```
+
+Correct:
+
+```ts no-check
+const user = await authorize(request, context);
+```
+
 The context says what the client is looking at, and the client controls it. Derive the user and their permissions from the authenticated session on the server. Source: docs/adapters/http.md#a-server-endpoint.
 
 ### MEDIUM: Returning the response unvalidated
 
-`return response.json()` passes any shape on; a body like `{ "flags": {...} }` makes every flag `missing` with no read error. Parse the envelope and throw `PROTOCOL` when it does not match. Source: docs/adapters/http.md#validating-the-response.
+`return response.json()` passes any shape on. A body like `{ "flags": {} }` makes every flag `missing` with no read error. Parse the envelope and throw `PROTOCOL` when it does not match. Source: docs/adapters/http.md#validating-the-response.
 
 ### MEDIUM: Declaration keys in the response
 
-The server must answer with provider keys (`new-composer`), the ones in `keys`, not the property names code uses (`composer`). Source: docs/adapters/http.md#the-response.
+The server must answer with provider keys, the ones in `keys`, such as `new-composer`. Never answer with the property names code uses, such as `composer`. Source: docs/adapters/http.md#the-response.
 
 ## Completion
 
-- After `start`, every flag the endpoint knows reads `resolved`; unknown keys read `missing`.
-- A 401, 403, 429 or 5xx response fails the read with the matching code and leaves the values unchanged.
-- Switching the context aborts the in-flight request (visible as a cancelled request in the network panel).
+- After `start`, every flag the endpoint knows reads `resolved`, and unknown keys read `missing`. A `resolved` unknown key means the server fills in fallbacks; leave those keys out.
+- A 401, 403, 429 or 5xx response fails the read with the matching code and leaves the values unchanged. A failure reported as `EVALUATION_FAILED` means the request threw something other than a `PrismError`.
+- Switching the context aborts the in-flight request, visible as a cancelled request in the network panel. If it keeps running, pass `signal` to the client.

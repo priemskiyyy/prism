@@ -266,11 +266,12 @@ skills:
     domain: providers
     package: packages/adapters/http
     path: skills/http-adapter/SKILL.md
-    description: "Use when reading Prism feature flags from your own API with
-      @priemskiyyy/prism-http: the request function with the context, provider
-      keys and an AbortSignal, the evaluations response, per-flag errors,
-      mapping HTTP failures to PrismError codes, and refreshing through updates
-      or refresh()."
+    description: "Use when reading feature flags from your own API with
+      @priemskiyyy/prism-http: writing the request function, shaping the
+      endpoint's response, reporting a failed flag, turning HTTP failures into
+      error codes, serving the endpoint, or keeping values current without
+      change events. Not for wrapping a provider SDK (write-adapter) or for
+      LaunchDarkly (launchdarkly-adapter) and PostHog (posthog-adapter)."
     sources:
       - src/http.ts
       - priemskiyyy/prism:docs/adapters/http.md
