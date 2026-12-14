@@ -128,7 +128,10 @@ export const FlagsPage = () => (
 
 Wrong:
 
-```tsx no-check
+```tsx
+import { PrismDevtools } from "@priemskiyyy/prism-devtools/react";
+import { definitions, flags } from "src/flags";
+
 export const Devtools = () => (
   <PrismDevtools flags={flags} definitions={definitions} />
 );
@@ -136,7 +139,11 @@ export const Devtools = () => (
 
 Correct:
 
-```tsx no-check
+```tsx
+/// <reference types="vite/client" />
+import { PrismDevtools } from "@priemskiyyy/prism-devtools/react";
+import { definitions, flags } from "src/flags";
+
 export const Devtools = () =>
   import.meta.env.DEV ? (
     <PrismDevtools flags={flags} definitions={definitions} />
@@ -149,7 +156,9 @@ An unconditional `<PrismDevtools />` lets anyone override flags in their browser
 
 Wrong:
 
-```tsx no-check
+```tsx
+import { flags } from "src/flags";
+
 export const FlagSettings = () => (
   <button type="button" onClick={() => flags.flag("composer").override(true)}>
     Force the new composer
@@ -159,7 +168,11 @@ export const FlagSettings = () => (
 
 Correct:
 
-```tsx no-check
+```tsx
+/// <reference types="vite/client" />
+import { PrismDevtools } from "@priemskiyyy/prism-devtools/react";
+import { definitions, flags } from "src/flags";
+
 export const Devtools = () =>
   import.meta.env.DEV ? (
     <PrismDevtools flags={flags} definitions={definitions} />
