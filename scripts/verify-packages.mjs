@@ -1,6 +1,15 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdtemp, readFile, readdir, writeFile, mkdir } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import {
+  copyFile,
+  mkdtemp,
+  readFile,
+  readdir,
+  rm,
+  writeFile,
+  mkdir,
+} from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { publint } from "publint";
 import ts from "typescript";
@@ -76,6 +85,7 @@ const dependencies = Object.fromEntries(
 );
 
 const exportsToCheck = [];
+const packed = [];
 
 for (const { manifest } of manifests) {
   for (const name of Object.keys(manifest.peerDependencies ?? {})) {
@@ -126,6 +136,8 @@ for (const name of packages) {
   });
 
   const tarball = `${manifest.name.replace("@", "").replace("/", "-")}-${manifest.version}.tgz`;
+
+  packed.push({ name: manifest.name, tarball });
 
   dependencies[manifest.name] = `file:./${tarball}`;
 
@@ -472,6 +484,25 @@ assert(
   "Core main entry leaks an optional dependency",
 );
 assert(coreFiles.includes("mock.js") && coreFiles.includes("testing.js"));
+
+// Every check passed, so the tested tarballs become the release artifacts:
+// the publish workflow ships these files, not a rebuild.
+const release = join(artifacts, "release");
+
+await rm(release, { recursive: true, force: true });
+
+for (const { name, tarball } of packed) {
+  const destination = join(release, name);
+  const bytes = await readFile(join(directory, tarball));
+
+  await mkdir(destination, { recursive: true });
+  await copyFile(join(directory, tarball), join(destination, tarball));
+  await writeFile(
+    join(destination, "SHA256SUMS"),
+    `${createHash("sha256").update(bytes).digest("hex")}  ${tarball}\n`,
+  );
+}
+
 console.log(
-  `Verified ${packages.length} packed ESM packages, all public entry imports, SDK peer compatibility, and emitted public declarations.`,
+  `Verified ${packages.length} packed ESM packages, all public entry imports, SDK peer compatibility, and emitted public declarations. Release artifacts are in .artifacts/release.`,
 );
