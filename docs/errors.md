@@ -60,33 +60,44 @@ new Prism({ flags, adapter, timeout: 3_000 });
 Most failures heal on the next read. Provider change events and `updates` already trigger one; a retry with backoff covers providers that go quiet:
 
 ```ts
+import type { PrismStatus } from "@priemskiyyy/prism";
+
 const retryWithBackoff = () => {
   let attempt = 0;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+
+  const reactions = {
+    idle: () => {},
+    loading: () => {},
+    ready: () => {
+      attempt = 0;
+    },
+    error: ({ refreshing }: PrismStatus) => {
+      if (refreshing) {
+        return;
+      }
+
+      const delay = Math.min(1_000 * 2 ** attempt, 60_000);
+
+      attempt += 1;
+      timer = setTimeout(() => {
+        flags.refresh().catch(() => {});
+      }, delay);
+    },
+    disposed: () => {
+      clearTimeout(timer);
+    },
+  } satisfies Record<PrismStatus["state"], (status: PrismStatus) => void>;
 
   return flags.status.subscribe((status) => {
-    if (status.state === "ready") {
-      attempt = 0;
-
-      return;
-    }
-
-    if (status.state !== "error" || status.refreshing) {
-      return;
-    }
-
-    const delay = Math.min(1_000 * 2 ** attempt, 60_000);
-
-    attempt += 1;
-    setTimeout(() => {
-      flags.refresh().catch(() => {});
-    }, delay);
+    reactions[status.state](status);
   });
 };
 
 const stopRetrying = retryWithBackoff();
 ```
 
-The `catch` is empty on purpose: each failed attempt publishes its error as a new status, which schedules the next attempt with twice the delay, and a successful read resets the counter.
+Every state has a reaction, so a state added later fails to compile instead of being ignored. The `catch` is empty on purpose: each failed attempt publishes its error as a new status, which schedules the next attempt with twice the delay, and a successful read resets the counter. Disposing the runtime cancels a scheduled attempt.
 
 Show the user something only when it matters. Stale flag values are rarely worth an error banner; a failure that blocks a purchase may be.
 
