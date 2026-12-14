@@ -36,8 +36,17 @@ import { flags } from "src/flags/flags";
 ```
 
 ```ts
+import { ref } from "vue";
+import {
+  useFlag,
+  useFlagDetails,
+  usePrismStatus,
+} from "@priemskiyyy/prism-vue";
+
+const flagKey = ref<"composer" | "layout">("composer");
+
 const modern = useFlag("composer");
-const details = useFlagDetails(() => props.flagKey);
+const details = useFlagDetails(() => flagKey.value);
 const status = usePrismStatus();
 ```
 
@@ -46,6 +55,8 @@ Each composable returns a `ComputedRef`. Keys autocomplete and keep their schema
 Handles work without a provider or a registration:
 
 ```ts
+import { useFlag, usePrismStatus } from "@priemskiyyy/prism-vue";
+
 const enabled = useFlag(flags.flag("composer"));
 const status = usePrismStatus(flags);
 ```
