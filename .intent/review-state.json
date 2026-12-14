@@ -3,17 +3,17 @@
   "baseline": "71dcef6d50aabbb2ca3cc5ec2aa941be51360475",
   "items": {
     "skill:packages/adapters/http/skills/http-adapter/SKILL.md": {
-      "fingerprint": "5f56728572f20e00f09273b226635ebc265828bec15ffb06267e20c5524b7f83",
+      "fingerprint": "0773e26c0529c6a33398daae99bb65d8f06e827cb5bbf6ce95b794df83faee5f",
       "snapshot": {
         "docs/adapters/http.md": "138c52456f4f84f3a6ff5377eedffa2db8ed21a445f327b41e3c67f8cd3335c2",
-        "packages/adapters/http/skills/http-adapter/SKILL.md": "1ec98c14139c96f1f46d24564f6fcdabba2c61453037f5cb92395e4a0b522768",
+        "packages/adapters/http/skills/http-adapter/SKILL.md": "fde37e5fe0955fafab8c483d393ad3bc8bcd4e1efec115a1ef753ec54312f5a7",
         "packages/adapters/http/src/http.ts": "4918bff4b69082197a96ca872fbf85e70d15a4dbb90736cd7d5557dc16ae1d4c"
       },
-      "head": "2f2237e8deb79cad67be0325b9d94fe01ff05439",
+      "head": "d9123ba4c8c8d8f7218bd353c448b642550ca4f4",
       "outcome": "no-change",
-      "reason": "Install commands only: the packages install from the default dist-tag",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "Changed: docs/adapters/http.md at 2f2237e8deb79cad67be0325b9d94fe01ff05439"
+        "Changed: packages/adapters/http/skills/http-adapter/SKILL.md at d9123ba4c8c8d8f7218bd353c448b642550ca4f4"
       ]
     },
     "skill:packages/adapters/launchdarkly-web/skills/launchdarkly-adapter/SKILL.md": {
@@ -59,39 +59,39 @@
       ]
     },
     "skill:packages/core/skills/declare-flags/SKILL.md": {
-      "fingerprint": "e4579b2d6524e9ba974e2e689cf9aeac0f7c17ac06d343f06d0d6f7da6617e67",
+      "fingerprint": "39b938ad604973466701b8ab2bba8bb92f3e2a3a87699ffa5a48752f15160d00",
       "snapshot": {
         "docs/flags.md": "5299dcb1ea08ca32e5d26b1fb473c58aedae615733711008b9abf625853728fd",
         "docs/schemas.md": "618aa6497b2f05749ece7c67b182f1ee70132c79132d601b5640f8bf4e4ffd21",
         "docs/typescript.md": "864630e6c5825ed13a8bcd957fd73e558676d86d7e961eb5538befd7320ea799",
-        "packages/core/skills/declare-flags/SKILL.md": "cca682f2ccc0407f08ce231ef2a7d15e1c26fff4bcc59ef1a8c45ee332858282",
+        "packages/core/skills/declare-flags/SKILL.md": "1c90b6fdc224dc0145fe5c403fa9e743debabda88b2d84c3dbabef92174b5f02",
         "packages/core/src/flag.ts": "92623725e103fd36e435f9f91153f5c128eb038f21aea9faf8e7974bc582a330"
       },
-      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
-      "outcome": "updated",
-      "reason": "The Wrong block with a Date schema is now compiled by verify-snippets and must fail with TS2345",
+      "head": "d9123ba4c8c8d8f7218bd353c448b642550ca4f4",
+      "outcome": "no-change",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
+        "Changed: packages/core/skills/declare-flags/SKILL.md at d9123ba4c8c8d8f7218bd353c448b642550ca4f4"
       ]
     },
     "skill:packages/core/skills/migrate-to-prism/SKILL.md": {
-      "fingerprint": "6b92a909767512125c3cb04f7cf7bf5e92e76bd3d511c191e44bf8746311e558",
+      "fingerprint": "acface2caf661aa3dd8be2482cd06be06c16f8cde42fc4b41d5aed3ad4cf3a9e",
       "snapshot": {
         "docs/adapters.md": "3ae7c0e60a9ed961bf945830bd12af9f5d6d523226f1bdac4c1a996cb5470d77",
         "docs/adapters/launchdarkly.md": "b364c47e8ef81155be28b517fbf34e8f1c95877db3f5ec2e4bc7d5e55a32772d",
         "docs/adapters/posthog.md": "816e4e48ff5c0fff82625e7b0e55a0b7865a34ab97b900c4b6cd42eb00127790",
         "docs/react.md": "378b81fa161e9a1fbf6d5db4b593ed1c69886f911e0c6da2ad4b98bee58372ad",
-        "packages/core/skills/migrate-to-prism/SKILL.md": "7a11a6a894dfecc0c35dc09434efb680bdc1e8a6c432c9343c2864ad0e270188"
+        "packages/core/skills/migrate-to-prism/SKILL.md": "d9d4e018c11e9c4c6455eccd2cd907b37eeffdc0e58f6d9d92067d0f74819388"
       },
-      "head": "2f2237e8deb79cad67be0325b9d94fe01ff05439",
+      "head": "d9123ba4c8c8d8f7218bd353c448b642550ca4f4",
       "outcome": "no-change",
-      "reason": "Install commands only: the packages install from the default dist-tag",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "Changed: docs/react.md at 2f2237e8deb79cad67be0325b9d94fe01ff05439"
+        "Changed: packages/core/skills/migrate-to-prism/SKILL.md at d9123ba4c8c8d8f7218bd353c448b642550ca4f4"
       ]
     },
     "skill:packages/core/skills/prism-runtime/SKILL.md": {
-      "fingerprint": "ff9d14104b65c33320ce4861dcf4f77ca92f3db847d00b73cbe89b47f03b0d09",
+      "fingerprint": "e0c461c5dee3a88eea761b37bdc9b4482a4ff8989ff2b526320980198f56152e",
       "snapshot": {
         "docs/context.md": "ab5e8f9527794d34591e56f7fc260f70fd41d42a79ea3a953ce1023b1882e519",
         "docs/details.md": "e428bc694d8c396e8b654ef33ac106a0b825d595aef1ae653bfd070e65747556",
@@ -100,50 +100,50 @@
         "docs/runtime.md": "211870cd82152ae0e93336ae86877667494b8a3fd4f7c34185e5bd2139800f73",
         "docs/server-rendering.md": "cdfaeb2e9ee0d64364f41b8c50959998a91862ecf928193a90d63201233dfeb6",
         "docs/updates.md": "e1bb196560222b1b9236020cacfc4a469cdb21eeb8192822a58e1c9db7f4421a",
-        "packages/core/skills/prism-runtime/SKILL.md": "f9fa0899872b5688fc58969803e893292bbb3e28e965757285793f9c365acc9d",
+        "packages/core/skills/prism-runtime/SKILL.md": "1766e1871c2a1c5672b335acf29ffddaf3a9fc8089f9fd977adc7ea1159ce71a",
         "packages/core/skills/prism-runtime/references/errors.md": "a570f7225f2e6498dbcce1d2adac79e0ffde3d6272dd0e5db4435e3fd7316db4",
         "packages/core/skills/prism-runtime/references/live-updates.md": "420b3ea9a750b51f340d4aed529208422d3217383d98355eaab176797d2b7b20",
         "packages/core/skills/prism-runtime/references/server-rendering.md": "b0fa5e1f2cff5a07580301341338a60c275166dc6f6985a01ea6faa1fd448637",
         "packages/core/src/Prism.ts": "3766094be11c0f715c99862ca8c6c694222170b338f473a236f6df7190bf973f"
       },
-      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
-      "outcome": "updated",
-      "reason": "Setup exports the definitions that later examples import from src/flags",
+      "head": "d9123ba4c8c8d8f7218bd353c448b642550ca4f4",
+      "outcome": "no-change",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
+        "Changed: packages/core/skills/prism-runtime/SKILL.md at d9123ba4c8c8d8f7218bd353c448b642550ca4f4"
       ]
     },
     "skill:packages/core/skills/test-flags/SKILL.md": {
-      "fingerprint": "51314e189227c07e41e08a1fa840a1c0ad2aaf20257d215b0849b3156d325af7",
+      "fingerprint": "71823aa5929d3acbec037d7df85937c2382ba6eb0d92f76932bc003e22fec1db",
       "snapshot": {
         "docs/adapters/memory.md": "8d23da2c4103a6e2d84b23da099a519a0df8dec7cbc25dfa5e9b383b222edb9e",
         "docs/testing.md": "21ff3b8f506741e9bd65e78ba493e94d63113c8228fa52a5e732452106190e32",
         "packages/adapters/memory/src/memory.ts": "51a882ef953307116949999da44efc62eb9143acef6a69a500daeca93fe59424",
-        "packages/core/skills/test-flags/SKILL.md": "53ce47cc2a630a5171dc366b5781196151dd40b0b8b644b8dcdcdc1ff9dd9a65",
+        "packages/core/skills/test-flags/SKILL.md": "0c387205bc8a08c86fef4cc2f8ca27a6f80602829cca3f3482b8f59b8f0c0257",
         "packages/core/src/mock.ts": "5f51a7570384116c7b1a9a2e64dd2f11af5d63d65edf141fcadfbff10d8e7053"
       },
-      "head": "2f2237e8deb79cad67be0325b9d94fe01ff05439",
+      "head": "d9123ba4c8c8d8f7218bd353c448b642550ca4f4",
       "outcome": "no-change",
-      "reason": "Install commands only: the packages install from the default dist-tag",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "Changed: docs/adapters/memory.md at 2f2237e8deb79cad67be0325b9d94fe01ff05439"
+        "Changed: packages/core/skills/test-flags/SKILL.md at d9123ba4c8c8d8f7218bd353c448b642550ca4f4"
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
-      "fingerprint": "2a15464e2c19dd1dccdb2331968fcc1ea48623a507cf5c69425f2207b76e024a",
+      "fingerprint": "b095de70766e9c2b959ee319baf4f57d36e8546847afaf6b076e8287034c11f6",
       "snapshot": {
         "docs/writing-an-adapter.md": "dc567871809d7772486f5e20a76d6eac5ef9d9fc8cb473b73f92a615de198858",
         "packages/adapters/launchdarkly-web/src/launchdarkly.ts": "18989f6b49a5da3cf5e8abef05aaf8999a8d1fd0307f05e98c946f96bcb50481",
-        "packages/core/skills/write-adapter/SKILL.md": "e1ae5dbff6f083a3fddb33dba44f5339dc942f9ab2ba17ee5432c1b983a0d711",
+        "packages/core/skills/write-adapter/SKILL.md": "dc48845d2d4cee22b60c2a05dcc84937c837877ce567521bd73b9957d8843187",
         "packages/core/src/createFlagAdapter.ts": "43d1cc05b5f327de75d06e259c366de71d76d152fd3871619281a4f23c0a2158",
         "packages/core/src/testing.ts": "30d5bb12a107dee63e97f510ab1c476eb79e27d58d7c1e18978e9b53e08387c3",
         "packages/core/src/types/FlagAdapter.ts": "52e085d610b20d44ba20c98d283b0e5ee7f6741986412c0a34b0fc6ddab7e65e"
       },
-      "head": "2684fffc926a468bacfe27c646d3d82ad675545b",
-      "outcome": "updated",
-      "reason": "Type-check every recommended example; name yes/no status checks; handle every status state in the retry example",
+      "head": "d9123ba4c8c8d8f7218bd353c448b642550ca4f4",
+      "outcome": "no-change",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "Changed: packages/core/skills/write-adapter/SKILL.md at 2684fffc926a468bacfe27c646d3d82ad675545b"
+        "Changed: packages/core/skills/write-adapter/SKILL.md at d9123ba4c8c8d8f7218bd353c448b642550ca4f4"
       ]
     },
     "skill:packages/devtools/skills/flag-devtools/SKILL.md": {
@@ -162,68 +162,68 @@
       ]
     },
     "skill:packages/react/skills/react-flags/SKILL.md": {
-      "fingerprint": "5ad2dbc18b95d799a727da96f6a924dcfd489d23957c5a39cb508148c9ffcf1a",
+      "fingerprint": "2f9e03af5522d3c70f942525c9a363041f68af98dcfcaa26668f5bced6afdd1b",
       "snapshot": {
         "docs/react-native.md": "38e5c955b4e0b2f61f41d151389057dd95ab9847bff62fa0fd6e749a9c83fec0",
         "docs/react.md": "378b81fa161e9a1fbf6d5db4b593ed1c69886f911e0c6da2ad4b98bee58372ad",
-        "packages/react/skills/react-flags/SKILL.md": "91372a40e563654baa259d7391464ea34dfa391d8d20c9e3709d9aadd4e622ef",
+        "packages/react/skills/react-flags/SKILL.md": "19d7a50ddaab74218ad2da0e707778e58986bcdbb8fe078d2332e21a12c06443",
         "packages/react/skills/react-flags/references/react-native.md": "83f1c8968bf08e61e3996e5683d6512f1aff113fe0fa2a1d6fa239397b591d72",
         "packages/react/skills/react-flags/references/swapping-runtimes.md": "487f7d4ad3a450baa3ea1efd86a8921c6bcc97024270c3e1616d89692ee6b36f",
         "packages/react/src/hooks/useFlag.ts": "b7d61c5eab0d7d94bbd5417b34879f3666bea9f65e8bb5506c2d89aa1bc4e54c",
         "packages/react/src/hooks/useFlags.ts": "6a8f14ad5c79fcda82b0b30847844a9534336b5df4d21996ec274346e0028e21",
         "packages/react/src/index.ts": "1785790b9f53c28184c0535dbf010ef28bfecbab0cc205c568d1495f17497f29"
       },
-      "head": "2f2237e8deb79cad67be0325b9d94fe01ff05439",
+      "head": "d9123ba4c8c8d8f7218bd353c448b642550ca4f4",
       "outcome": "no-change",
-      "reason": "Install commands only: the packages install from the default dist-tag",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "Changed: docs/react-native.md, docs/react.md at 2f2237e8deb79cad67be0325b9d94fe01ff05439"
+        "Changed: packages/react/skills/react-flags/SKILL.md at d9123ba4c8c8d8f7218bd353c448b642550ca4f4"
       ]
     },
     "skill:packages/solid/skills/solid-flags/SKILL.md": {
-      "fingerprint": "a56637af1d7a93a450149fcdf30077934621f5021bdfb824cd16c7c2ee89738d",
+      "fingerprint": "df3a61c617e14e7c2a07b89d0111dcf1e2abd22aeb381a1e1ba4bbf5bfb872cf",
       "snapshot": {
         "docs/solid.md": "14df9c5a32ff39a31da6628cfc3154a174c8b85d5abd3f13e8562c0ee640b80b",
-        "packages/solid/skills/solid-flags/SKILL.md": "790b2f22f573e72df8b0412746af6a093307e92ce830740a4ec61f81a5ba89a6",
+        "packages/solid/skills/solid-flags/SKILL.md": "9b7ada65a7f4eedbf96490e42fbaee52c7416bfb37e9ea77a271fc301937e351",
         "packages/solid/src/index.ts": "b22f9d390f326564cafee84415a4e08cb63032bc71855d64ee0a159497806387"
       },
-      "head": "2f2237e8deb79cad67be0325b9d94fe01ff05439",
+      "head": "d9123ba4c8c8d8f7218bd353c448b642550ca4f4",
       "outcome": "no-change",
-      "reason": "Install commands only: the packages install from the default dist-tag",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "Changed: docs/solid.md at 2f2237e8deb79cad67be0325b9d94fe01ff05439"
+        "Changed: packages/solid/skills/solid-flags/SKILL.md at d9123ba4c8c8d8f7218bd353c448b642550ca4f4"
       ]
     },
     "skill:packages/svelte/skills/svelte-flags/SKILL.md": {
-      "fingerprint": "4066d32d5c6e9d00672cceb6c96c43509f32b95942f4c34d81ed9026836d47f2",
+      "fingerprint": "73d45d21cc0707bd7f9bf9db74e3f3109315cd5e9ebaaf222480d713e451c90a",
       "snapshot": {
         "docs/svelte.md": "62d39bec6c2bb132da660b36a46b4469812eea09ce7cb899af879f8b2d70c2c8",
-        "packages/svelte/skills/svelte-flags/SKILL.md": "f637809c4f9d56ef4ae64e0f4eb128a306dc771a55166886f3b57d4a23d4fa97",
+        "packages/svelte/skills/svelte-flags/SKILL.md": "41fe6783103fdc3c570a28a785daf586a26455984e8dd447c6ce71a075bc8865",
         "packages/svelte/src/index.ts": "23f45eac41b24b2330173bb5948b251b0baa36626e572798f8e89ebce39fb019"
       },
-      "head": "2f2237e8deb79cad67be0325b9d94fe01ff05439",
+      "head": "d9123ba4c8c8d8f7218bd353c448b642550ca4f4",
       "outcome": "no-change",
-      "reason": "Install commands only: the packages install from the default dist-tag",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "Changed: docs/svelte.md at 2f2237e8deb79cad67be0325b9d94fe01ff05439"
+        "Changed: packages/svelte/skills/svelte-flags/SKILL.md at d9123ba4c8c8d8f7218bd353c448b642550ca4f4"
       ]
     },
     "skill:packages/vue/skills/vue-flags/SKILL.md": {
-      "fingerprint": "83b1fc5027971191077e5c8ed038f3ed4869ca9c797b848ed66ab10c882ed806",
+      "fingerprint": "2fdf432e13f8b1afb843b0d9b13b08f257b9382159e413cb0772a64c46033af1",
       "snapshot": {
         "docs/vue.md": "f36a169b1277eb2e011eb9c2356de9727156342264b4b66e8a42cea2b2af609a",
-        "packages/vue/skills/vue-flags/SKILL.md": "d05177230b27bc4666dac4084cf8d0bf2ff058db4f69d75f980cc44595855426",
+        "packages/vue/skills/vue-flags/SKILL.md": "1427c9f46c7e0b163cea1d05276d5058ec840f0b2996c848ecc6b635fc582660",
         "packages/vue/src/index.ts": "4c7c2ec8268f62a32e045cc3578c9aee2cd79a8791829f688d6210509a720cf6"
       },
-      "head": "2f2237e8deb79cad67be0325b9d94fe01ff05439",
+      "head": "d9123ba4c8c8d8f7218bd353c448b642550ca4f4",
       "outcome": "no-change",
-      "reason": "Install commands only: the packages install from the default dist-tag",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "Changed: docs/vue.md at 2f2237e8deb79cad67be0325b9d94fe01ff05439"
+        "Changed: packages/vue/skills/vue-flags/SKILL.md at d9123ba4c8c8d8f7218bd353c448b642550ca4f4"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "6575bdcbd26b0b2a4fedb03c1ef9ce7f42b35e94ba7acab8ec860b97e79ce3ba",
+      "fingerprint": "dfd4d4817f122e2a52c89f325a9f04d14237d9ed8c0a676fdd2365cc0481d896",
       "snapshot": {
         "_artifacts/domain_map.yaml": "ec4e4219c374b72a7034bcfc2ec24542b41a3537a56a659cf5ef2c5fc15404a8",
         "_artifacts/skill_spec.md": "a117b9587c0ec78bfb1eb1f24db76b6d78a02178a69aa3190e4ab24d85a1651c",
@@ -251,7 +251,7 @@
         "docs/updates.md": "e1bb196560222b1b9236020cacfc4a469cdb21eeb8192822a58e1c9db7f4421a",
         "docs/vue.md": "f36a169b1277eb2e011eb9c2356de9727156342264b4b66e8a42cea2b2af609a",
         "docs/writing-an-adapter.md": "dc567871809d7772486f5e20a76d6eac5ef9d9fc8cb473b73f92a615de198858",
-        "packages/adapters/http/skills/http-adapter/SKILL.md": "1ec98c14139c96f1f46d24564f6fcdabba2c61453037f5cb92395e4a0b522768",
+        "packages/adapters/http/skills/http-adapter/SKILL.md": "fde37e5fe0955fafab8c483d393ad3bc8bcd4e1efec115a1ef753ec54312f5a7",
         "packages/adapters/http/src/http.ts": "4918bff4b69082197a96ca872fbf85e70d15a4dbb90736cd7d5557dc16ae1d4c",
         "packages/adapters/launchdarkly-web/skills/launchdarkly-adapter/SKILL.md": "f5c6d7811f44d34e30e45eba422f416a30f600f6a86c24408d5bb5a23c807615",
         "packages/adapters/launchdarkly-web/src/launchdarkly.ts": "18989f6b49a5da3cf5e8abef05aaf8999a8d1fd0307f05e98c946f96bcb50481",
@@ -260,14 +260,14 @@
         "packages/adapters/posthog/src/posthog.ts": "d0910f6d1cd571c3614098d8e6fddaf0038cb09fc41471ea9e35210e283366d7",
         "packages/check/skills/check-provider-flags/SKILL.md": "ba22be19560c3952f086fa3e29d4470bf293058df8ab8d0685307988e3399bff",
         "packages/check/src/index.ts": "6d4f4a9c421faa8c3c85edc4601d755cfbe1b705a15bd5c9364636ac2c361617",
-        "packages/core/skills/declare-flags/SKILL.md": "cca682f2ccc0407f08ce231ef2a7d15e1c26fff4bcc59ef1a8c45ee332858282",
-        "packages/core/skills/migrate-to-prism/SKILL.md": "7a11a6a894dfecc0c35dc09434efb680bdc1e8a6c432c9343c2864ad0e270188",
-        "packages/core/skills/prism-runtime/SKILL.md": "f9fa0899872b5688fc58969803e893292bbb3e28e965757285793f9c365acc9d",
+        "packages/core/skills/declare-flags/SKILL.md": "1c90b6fdc224dc0145fe5c403fa9e743debabda88b2d84c3dbabef92174b5f02",
+        "packages/core/skills/migrate-to-prism/SKILL.md": "d9d4e018c11e9c4c6455eccd2cd907b37eeffdc0e58f6d9d92067d0f74819388",
+        "packages/core/skills/prism-runtime/SKILL.md": "1766e1871c2a1c5672b335acf29ffddaf3a9fc8089f9fd977adc7ea1159ce71a",
         "packages/core/skills/prism-runtime/references/errors.md": "a570f7225f2e6498dbcce1d2adac79e0ffde3d6272dd0e5db4435e3fd7316db4",
         "packages/core/skills/prism-runtime/references/live-updates.md": "420b3ea9a750b51f340d4aed529208422d3217383d98355eaab176797d2b7b20",
         "packages/core/skills/prism-runtime/references/server-rendering.md": "b0fa5e1f2cff5a07580301341338a60c275166dc6f6985a01ea6faa1fd448637",
-        "packages/core/skills/test-flags/SKILL.md": "53ce47cc2a630a5171dc366b5781196151dd40b0b8b644b8dcdcdc1ff9dd9a65",
-        "packages/core/skills/write-adapter/SKILL.md": "e1ae5dbff6f083a3fddb33dba44f5339dc942f9ab2ba17ee5432c1b983a0d711",
+        "packages/core/skills/test-flags/SKILL.md": "0c387205bc8a08c86fef4cc2f8ca27a6f80602829cca3f3482b8f59b8f0c0257",
+        "packages/core/skills/write-adapter/SKILL.md": "dc48845d2d4cee22b60c2a05dcc84937c837877ce567521bd73b9957d8843187",
         "packages/core/src/Prism.ts": "3766094be11c0f715c99862ca8c6c694222170b338f473a236f6df7190bf973f",
         "packages/core/src/createFlagAdapter.ts": "43d1cc05b5f327de75d06e259c366de71d76d152fd3871619281a4f23c0a2158",
         "packages/core/src/flag.ts": "92623725e103fd36e435f9f91153f5c128eb038f21aea9faf8e7974bc582a330",
@@ -277,24 +277,24 @@
         "packages/devtools/skills/flag-devtools/SKILL.md": "b74f4187b69afcbcff427801809bc77b08b68141b5000a116521193ab602c7a9",
         "packages/devtools/src/index.ts": "93e97e04d4ecad14537801ba64c0c6f5aa17b8c7a6e30a51afd2be55b7e02519",
         "packages/devtools/src/react.tsx": "8df180522422f46456357ba0aec6c7fadce9dc2f25166e50527e24f3f72f1cd8",
-        "packages/react/skills/react-flags/SKILL.md": "91372a40e563654baa259d7391464ea34dfa391d8d20c9e3709d9aadd4e622ef",
+        "packages/react/skills/react-flags/SKILL.md": "19d7a50ddaab74218ad2da0e707778e58986bcdbb8fe078d2332e21a12c06443",
         "packages/react/skills/react-flags/references/react-native.md": "83f1c8968bf08e61e3996e5683d6512f1aff113fe0fa2a1d6fa239397b591d72",
         "packages/react/skills/react-flags/references/swapping-runtimes.md": "487f7d4ad3a450baa3ea1efd86a8921c6bcc97024270c3e1616d89692ee6b36f",
         "packages/react/src/hooks/useFlag.ts": "b7d61c5eab0d7d94bbd5417b34879f3666bea9f65e8bb5506c2d89aa1bc4e54c",
         "packages/react/src/hooks/useFlags.ts": "6a8f14ad5c79fcda82b0b30847844a9534336b5df4d21996ec274346e0028e21",
         "packages/react/src/index.ts": "1785790b9f53c28184c0535dbf010ef28bfecbab0cc205c568d1495f17497f29",
-        "packages/solid/skills/solid-flags/SKILL.md": "790b2f22f573e72df8b0412746af6a093307e92ce830740a4ec61f81a5ba89a6",
+        "packages/solid/skills/solid-flags/SKILL.md": "9b7ada65a7f4eedbf96490e42fbaee52c7416bfb37e9ea77a271fc301937e351",
         "packages/solid/src/index.ts": "b22f9d390f326564cafee84415a4e08cb63032bc71855d64ee0a159497806387",
-        "packages/svelte/skills/svelte-flags/SKILL.md": "f637809c4f9d56ef4ae64e0f4eb128a306dc771a55166886f3b57d4a23d4fa97",
+        "packages/svelte/skills/svelte-flags/SKILL.md": "41fe6783103fdc3c570a28a785daf586a26455984e8dd447c6ce71a075bc8865",
         "packages/svelte/src/index.ts": "23f45eac41b24b2330173bb5948b251b0baa36626e572798f8e89ebce39fb019",
-        "packages/vue/skills/vue-flags/SKILL.md": "d05177230b27bc4666dac4084cf8d0bf2ff058db4f69d75f980cc44595855426",
+        "packages/vue/skills/vue-flags/SKILL.md": "1427c9f46c7e0b163cea1d05276d5058ec840f0b2996c848ecc6b635fc582660",
         "packages/vue/src/index.ts": "4c7c2ec8268f62a32e045cc3578c9aee2cd79a8791829f688d6210509a720cf6"
       },
-      "head": "2f2237e8deb79cad67be0325b9d94fe01ff05439",
+      "head": "d9123ba4c8c8d8f7218bd353c448b642550ca4f4",
       "outcome": "no-change",
-      "reason": "Install commands only: the packages install from the default dist-tag",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "Changed: docs/adapters/http.md, docs/adapters/memory.md, docs/react-native.md, docs/react.md, docs/solid.md, docs/svelte.md, docs/vue.md at 2f2237e8deb79cad67be0325b9d94fe01ff05439"
+        "Changed: packages/adapters/http/skills/http-adapter/SKILL.md, packages/core/skills/declare-flags/SKILL.md, packages/core/skills/migrate-to-prism/SKILL.md, packages/core/skills/prism-runtime/SKILL.md, packages/core/skills/test-flags/SKILL.md, packages/core/skills/write-adapter/SKILL.md, packages/react/skills/react-flags/SKILL.md, packages/solid/skills/solid-flags/SKILL.md, packages/svelte/skills/svelte-flags/SKILL.md, packages/vue/skills/vue-flags/SKILL.md at d9123ba4c8c8d8f7218bd353c448b642550ca4f4"
       ]
     },
     "source:CONTRIBUTING.md": {

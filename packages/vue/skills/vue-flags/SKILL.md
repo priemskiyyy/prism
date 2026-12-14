@@ -12,7 +12,7 @@ metadata:
   type: framework
   framework: vue
   library: "@priemskiyyy/prism-vue"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/index.ts
   - priemskiyyy/prism:docs/vue.md

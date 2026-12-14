@@ -11,7 +11,7 @@ metadata:
   purpose: "Teach tests that drive flags through a real runtime with the memory adapter, overrides or the mock adapter, so schemas, registration and loading states stay covered, instead of mocking the hooks."
   type: core
   library: "@priemskiyyy/prism"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/mock.ts
   - priemskiyyy/prism:docs/testing.md

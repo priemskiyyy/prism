@@ -12,7 +12,7 @@ metadata:
   type: framework
   framework: svelte
   library: "@priemskiyyy/prism-svelte"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/index.ts
   - priemskiyyy/prism:docs/svelte.md

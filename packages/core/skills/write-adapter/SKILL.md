@@ -10,7 +10,7 @@ metadata:
   purpose: "Teach the adapter contract so a new provider integration reads raw values, reports changes through invalidate, leaves identity ordering, validation and fallbacks to the core, and passes the conformance suite."
   type: core
   library: "@priemskiyyy/prism"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/createFlagAdapter.ts
   - src/types/FlagAdapter.ts

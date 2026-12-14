@@ -11,7 +11,7 @@ metadata:
   purpose: "Teach the lifecycle of one Prism runtime: when it reads, how context switches reset flags, how code outside components observes values through subscriptions instead of polling, and how failures surface without breaking the page."
   type: core
   library: "@priemskiyyy/prism"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/Prism.ts
   - priemskiyyy/prism:docs/runtime.md

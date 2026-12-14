@@ -11,7 +11,7 @@ metadata:
   purpose: "Teach how to declare every flag an application reads as a schema plus a fallback, so value types, provider keys and invalid provider data are handled by Prism instead of by hand-written types and checks."
   type: core
   library: "@priemskiyyy/prism"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/flag.ts
   - priemskiyyy/prism:docs/flags.md

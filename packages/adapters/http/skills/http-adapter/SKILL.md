@@ -10,7 +10,7 @@ metadata:
   purpose: "Teach how to connect Prism to an application's own flag endpoint through one request function that forwards the abort signal, validates the response envelope and maps failures to PrismError codes."
   type: core
   library: "@priemskiyyy/prism-http"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/http.ts
   - priemskiyyy/prism:docs/adapters/http.md

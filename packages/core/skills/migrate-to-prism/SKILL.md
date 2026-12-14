@@ -11,7 +11,7 @@ metadata:
   purpose: "Guide an incremental migration from provider SDK calls scattered through components to one set of typed Prism declarations, keeping call sites, provider keys and experiment exposures intact, so a later provider switch changes only the adapter."
   type: lifecycle
   library: "@priemskiyyy/prism"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - priemskiyyy/prism:docs/adapters.md
   - priemskiyyy/prism:docs/adapters/launchdarkly.md
