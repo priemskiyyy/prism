@@ -6,7 +6,10 @@ LaunchDarkly browser SDK (`@launchdarkly/js-client-sdk` 4.x) as a Prism adapter.
 import { createClient } from "@launchdarkly/js-client-sdk";
 import { launchdarkly } from "@priemskiyyy/prism-launchdarkly-web";
 
-const client = createClient(clientSideId, { kind: "user", key: "anonymous" });
+const client = createClient("client-side-id", {
+  kind: "user",
+  key: "anonymous",
+});
 await client.start();
 const adapter = launchdarkly({
   client,
@@ -14,7 +17,7 @@ const adapter = launchdarkly({
     kind: "user",
     key: context.userId,
   }),
-  hash: (context) => fetchSecureModeHash(context),
+  hash: (context) => api.launchDarklyHash(context),
 });
 ```
 
