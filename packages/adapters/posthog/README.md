@@ -3,10 +3,11 @@
 PostHog feature flags as Prism flags for one fixed identity.
 
 ```ts
+import posthogJs from "posthog-js";
 import { posthog } from "@priemskiyyy/prism-posthog";
 
 const adapter = posthog({
-  client,
+  client: posthogJs,
   userId: (context: { userId: string }) => context.userId,
   resources: {
     composer: { flag: "new-composer", select: "enabled" },
