@@ -163,14 +163,20 @@ export const shutdownFlags = async () => {
 
 Wrong:
 
-```ts no-check
-await client.identify({ kind: "user", key: user.id });
+```ts
+import { client } from "src/launchdarkly";
+
+export const signIn = (userId: string) =>
+  client.identify({ kind: "user", key: userId });
 ```
 
 Correct:
 
-```ts no-check
-await flags.context({ userId: user.id, workspaceId: user.workspaceId });
+```ts
+import { flags } from "src/launchdarkly";
+
+export const signIn = (userId: string, workspaceId: string) =>
+  flags.context({ userId, workspaceId });
 ```
 
 A direct identify changes what `allFlags()` returns behind Prism's back. The runtime keeps the old context, so values for one user can commit under another's context, and the stale-response guard cannot help. Source: docs/adapters/launchdarkly.md#how-it-works.
@@ -179,14 +185,26 @@ A direct identify changes what `allFlags()` returns behind Prism's back. The run
 
 Wrong:
 
-```tsx no-check
-const modern = client.variation("new-composer", false);
+```tsx
+import { client } from "src/launchdarkly";
+
+export const Composer = () => {
+  const modern = client.variation("new-composer", false);
+
+  return modern ? <p>New</p> : <p>Classic</p>;
+};
 ```
 
 Correct:
 
-```tsx no-check
-const modern = useFlag("composer");
+```tsx
+import { useFlag } from "@priemskiyyy/prism-react";
+
+export const Composer = () => {
+  const modern = useFlag("composer");
+
+  return modern ? <p>New</p> : <p>Classic</p>;
+};
 ```
 
 `client.variation("new-composer", false)` in render bypasses schemas, fallbacks and subscriptions, and records an exposure on every render. Read with the binding, and call `variation` only to record an exposure. Source: docs/adapters/launchdarkly.md#exposures.
