@@ -163,11 +163,12 @@ skills:
     domain: framework-bindings
     package: packages/vue
     path: skills/vue-flags/SKILL.md
-    description: "Use when reading Prism feature flags in Vue 3 with
-      @priemskiyyy/prism-vue: PrismProvider, the Register augmentation, useFlag
-      and useFlagDetails with keys, refs, getters or handles, useFlags,
-      usePrismStatus, usePrism for context switches, computed selections and
-      server rendering."
+    description: "Use when reading feature flags in Vue 3 components with
+      @priemskiyyy/prism-vue: setting up the provider and typed flag keys,
+      rendering a flag or a value computed from it, showing a loading state
+      while flags load, taking a flag key from a prop, switching the user or
+      workspace from a component, or showing a retry button. Not for creating or
+      starting the runtime (prism-runtime) or testing components (test-flags)."
     sources:
       - src/index.ts
       - priemskiyyy/prism:docs/vue.md
