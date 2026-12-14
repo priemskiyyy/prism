@@ -157,29 +157,30 @@ export const requestFlags = (body: string, signal: AbortSignal) =>
 
 ### Serve the endpoint
 
-Use this when writing the server side of the API.
+Use this when writing the server side of the API. The handler takes a Fetch API `Request` and returns a `Response`; adapt those two lines to your framework.
 
-```ts no-check
+```ts
 import { z } from "zod";
+import { authorize, evaluateFlags } from "src/server";
 
 const EvaluationRequest = z.object({
   context: z.object({ userId: z.string(), workspaceId: z.string() }),
   keys: z.array(z.string()).max(1000),
 });
 
-app.post("/api/flags", async (request, response) => {
-  const { context, keys } = EvaluationRequest.parse(request.body);
+export const handleFlagRequest = async (request: Request) => {
+  const { context, keys } = EvaluationRequest.parse(await request.json());
   const user = await authorize(request, context);
   const evaluated = await evaluateFlags(user, context.workspaceId);
 
-  response.json(
+  return Response.json(
     Object.fromEntries(
       keys
         .filter((key) => Object.hasOwn(evaluated, key))
         .map((key) => [key, { value: evaluated[key] }]),
     ),
   );
-});
+};
 ```
 
 - The endpoint parses `{ context, keys }`, and caps `keys`, for example with `.max(1000)`.
@@ -209,38 +210,63 @@ export const upgradePlan = async () => {
 
 Wrong:
 
-```ts no-check
-request: ({ context, keys }) =>
-  fetch("/api/flags", { method: "POST", body: JSON.stringify({ context, keys }) }),
+```ts
+import type { HttpRequest } from "@priemskiyyy/prism-http";
+import type { AppContext } from "src/flags";
+
+export const postFlags = ({ context, keys }: HttpRequest<AppContext>) =>
+  fetch("/api/flags", {
+    method: "POST",
+    body: JSON.stringify({ context, keys }),
+  });
 ```
 
 Correct:
 
-```ts no-check
-request: ({ context, keys, signal }) =>
+```ts
+import type { HttpRequest } from "@priemskiyyy/prism-http";
+import type { AppContext } from "src/flags";
+
+export const postFlags = ({ context, keys, signal }: HttpRequest<AppContext>) =>
   fetch("/api/flags", {
     method: "POST",
     body: JSON.stringify({ context, keys }),
     signal,
-  }),
+  });
 ```
 
-Without `signal`, abandoned requests keep running after a context switch or timeout. The runtime drops their responses anyway, but the requests still cost bandwidth and server time. Pass `signal` to `fetch` or your client. Source: docs/adapters/http.md#the-request.
+`request` calls `postFlags` with what it receives, then validates the response as in Setup. Without `signal`, abandoned requests keep running after a context switch or timeout. The runtime drops their responses anyway, but the requests still cost bandwidth and server time. Pass `signal` to `fetch` or your client. Source: docs/adapters/http.md#the-request.
 
 ### HIGH: Filling in fallbacks on the server
 
 Wrong:
 
-```ts no-check
-keys.map((key) => [key, { value: evaluated[key] ?? false }]);
+```ts
+import type { JsonValue } from "@priemskiyyy/prism";
+
+export const evaluationsFor = (
+  keys: string[],
+  evaluated: Record<string, JsonValue>,
+) =>
+  Object.fromEntries(
+    keys.map((key) => [key, { value: evaluated[key] ?? false }]),
+  );
 ```
 
 Correct:
 
-```ts no-check
-keys
-  .filter((key) => Object.hasOwn(evaluated, key))
-  .map((key) => [key, { value: evaluated[key] }]);
+```ts
+import type { JsonValue } from "@priemskiyyy/prism";
+
+export const evaluationsFor = (
+  keys: string[],
+  evaluated: Record<string, JsonValue>,
+) =>
+  Object.fromEntries(
+    keys
+      .filter((key) => Object.hasOwn(evaluated, key))
+      .map((key) => [key, { value: evaluated[key] }]),
+  );
 ```
 
 Returning `{ value: false }` for a flag the server does not know reports `resolved` instead of `missing`, which hides misconfigured keys. Leave unknown keys out. Source: docs/adapters/http.md#the-response.
@@ -249,14 +275,21 @@ Returning `{ value: false }` for a flag the server does not know reports `resolv
 
 Wrong:
 
-```ts no-check
-const user = await users.find(context.userId);
+```ts
+import { users } from "src/server";
+import type { AppContext } from "src/flags";
+
+export const flagUser = (context: AppContext) => users.find(context.userId);
 ```
 
 Correct:
 
-```ts no-check
-const user = await authorize(request, context);
+```ts
+import { authorize } from "src/server";
+import type { AppContext } from "src/flags";
+
+export const flagUser = (request: Request, context: AppContext) =>
+  authorize(request, context);
 ```
 
 The context says what the client is looking at, and the client controls it. Derive the user and their permissions from the authenticated session on the server. Source: docs/adapters/http.md#a-server-endpoint.
