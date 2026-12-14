@@ -227,12 +227,12 @@ skills:
     domain: providers
     package: packages/adapters/launchdarkly-web
     path: skills/launchdarkly-adapter/SKILL.md
-    description: "Use when connecting Prism to LaunchDarkly on the web with
-      @priemskiyyy/prism-launchdarkly-web: passing an application-owned
-      @launchdarkly/js-client-sdk 4.x client, mapping the context to a single or
-      multi LDContext, secure mode hashes, switching contexts through Prism
-      instead of client.identify, change events, exposures and closing the
-      client."
+    description: "Use when reading LaunchDarkly feature flags on the web with
+      @priemskiyyy/prism-launchdarkly-web: passing your LaunchDarkly client,
+      mapping the user and workspace to a LaunchDarkly context, secure mode,
+      switching users, recording experiment exposures, and shutting down. Not
+      for moving an app off the LaunchDarkly React SDK (migrate-to-prism) or
+      reading flags in components (react-flags)."
     sources:
       - src/launchdarkly.ts
       - priemskiyyy/prism:docs/adapters/launchdarkly.md
