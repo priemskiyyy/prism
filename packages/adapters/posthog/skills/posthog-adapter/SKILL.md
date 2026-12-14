@@ -77,8 +77,11 @@ Every selection reports PostHog's variant as the flag's `variant`. A flag PostHo
 ```ts
 import posthogJs from "posthog-js";
 import { flags } from "src/posthog";
+import type { AppContext } from "src/posthog";
 
-export const signIn = async (user: { id: string; plan: "free" | "pro" }) => {
+type User = { id: string; plan: AppContext["plan"] };
+
+export const signIn = async (user: User) => {
   posthogJs.identify(user.id);
   await flags.context({ userId: user.id, plan: user.plan });
 };
@@ -93,7 +96,7 @@ A read whose context maps to a different `distinct_id` than PostHog reports fail
 
 ### Record `$feature_flag_called` where the flag is seen
 
-Reads send no events, so declared flags a user never sees stay out of experiment results. Call `posthogJs.getFeatureFlag("inbox-layout")` where the variation is rendered, once the flag reads `resolved`.
+Reads send no events, so declared flags a user never sees stay out of experiment results. Call `posthogJs.getFeatureFlag("inbox-layout")` where the variation is rendered, once the flag reads `resolved`, from a subscription to the handle's `details` rather than an effect that watches hook values (react-flags, Record an exposure).
 
 ## Common Mistakes
 
