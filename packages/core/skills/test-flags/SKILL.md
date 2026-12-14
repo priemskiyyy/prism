@@ -1,10 +1,12 @@
 ---
 name: test-flags
-description: "Use when testing code that reads Prism feature flags: component
-  tests with the memory adapter or handle.override, loading and failure
-  states with createMockAdapter from @priemskiyyy/prism/mock, controlled
-  identifies and invalidations, and disposing runtimes between tests. Not for
-  checking a live provider against the declarations (check-provider-flags)."
+description: "Use when writing tests for code that reads Prism feature flags
+  with @priemskiyyy/prism: rendering a component with chosen flag values,
+  forcing one flag for one test, testing the loading skeleton and a failed
+  read, changing values in the middle of a test, or testing routers and API
+  clients that read flags. Not for checking a live provider against the
+  declarations (check-provider-flags) or testing an adapter you wrote
+  (write-adapter)."
 metadata:
   purpose: "Teach tests that drive flags through a real runtime with the memory adapter, overrides or the mock adapter, so schemas, registration and loading states stay covered, instead of mocking the hooks."
   type: core
@@ -23,7 +25,15 @@ requires:
 
 Read declare-flags first. Flags are data, so a test chooses values and runs the real runtime with them. Values still pass through the schemas, so a test with a value the provider could never send fails the way production would.
 
-| Tool                | From                         | Use it for                                         |
+## Rules
+
+- Run the real runtime and the real hooks; never mock `@priemskiyyy/prism` or a binding (Setup).
+- Choose values with the memory adapter, keyed by provider key (Setup).
+- Force one value for one test with an override, and release it in `finally` (Override one flag for one test).
+- Settle reads by hand with `createMockAdapter` to test loading and failure states (Test loading and failure states with the mock adapter).
+- Dispose every runtime a test starts (Setup).
+
+| Tool                | Import from                  | Use it for                                         |
 | ------------------- | ---------------------------- | -------------------------------------------------- |
 | `memory`            | `@priemskiyyy/prism-memory`  | Components that need specific values               |
 | `handle.override`   | the core                     | One value for one test, no read needed             |
@@ -76,11 +86,13 @@ test("shows the new composer when the flag is on", async () => {
 });
 ```
 
-A runtime per test, started before render and disposed after, keeps tests independent. The memory adapter matches values by provider key: `composer` is declared with `key: "new-composer"`, so the test sets `"new-composer"`. Keys it leaves out keep their fallback with the resolution `missing`.
+A runtime per test, started before render and disposed after, keeps tests independent. The memory adapter matches values by provider key. `composer` is declared with `key: "new-composer"`, so the test sets `"new-composer"`. Keys the test leaves out keep their fallback with the resolution `missing`.
 
 ## Core Patterns
 
 ### Override one flag for one test
+
+Use this when a component test needs one value and no read at all.
 
 ```tsx
 import { PrismProvider, useFlag } from "@priemskiyyy/prism-react";
@@ -106,9 +118,14 @@ test("the classic composer hides the toolbar", () => {
 });
 ```
 
-Overrides work before `start`, so a component test needs no read at all. They are validated by the schema (a rejected value throws `VALIDATION`), and they are keyed by declaration key. Always release them, or later tests inherit the value.
+- Overrides work before `start`, so the runtime never reads.
+- They are validated by the schema: a rejected value throws `VALIDATION`.
+- They are keyed by declaration key.
+- Always release them, or later tests inherit the value.
 
 ### Change values during a test
+
+Use this to test code that must follow a provider change.
 
 ```ts
 import { Prism } from "@priemskiyyy/prism";
@@ -139,9 +156,11 @@ test("listeners hear a provider change", async () => {
 });
 ```
 
-The memory adapter has no change events: change what `values` returns, then `await flags.refresh()`.
+- The memory adapter has no change events. Change what `values` returns, then `await flags.refresh()`.
 
 ### Test loading and failure states with the mock adapter
+
+Use `createMockAdapter` when the test decides when a read lands, or makes it fail.
 
 ```tsx
 import { Prism, PrismError } from "@priemskiyyy/prism";
@@ -213,11 +232,33 @@ test("keeps the values when a read fails", async () => {
 | `manualIdentifies` | Keep identifies open until you call `resolve` or `reject`  |
 | `onDispose`        | Runs when the runtime releases the adapter                 |
 
-`adapter.controller` records `reads` and `identifies` (each with its request or context, `settled`, `resolve` and `reject`), the `opens`, `disposals` and `observers` counts, and `invalidate()` to simulate a provider change event. Resolve reads with provider keys, as a real adapter returns them.
+- `adapter.controller.reads` and `adapter.controller.identifies` record each call. Each entry has its request or context, `settled`, `resolve` and `reject`.
+- The controller also counts `opens`, `disposals` and `observers`.
+- `adapter.controller.invalidate()` simulates a provider change event.
+- Resolve reads with provider keys, as a real adapter returns them.
 
 ### Test code outside components with handles
 
-Routers, API clients and analytics read handles directly and need no provider. Build the runtime with the memory adapter or override the handle, then call the code under test.
+Use this for routers, API clients and analytics, which read handles directly and need no provider.
+
+```ts
+import { expect, test } from "vitest";
+import { flags } from "src/flags";
+
+const uploadLimit = () => flags.flag("uploads").get().maxFiles;
+
+test("the upload limit follows the flag", () => {
+  const release = flags.flag("uploads").override({ maxFiles: 10 });
+
+  try {
+    expect(uploadLimit()).toBe(10);
+  } finally {
+    release();
+  }
+});
+```
+
+- Build the runtime with the memory adapter, or override the handle, then call the code under test.
 
 ## Common Mistakes
 
@@ -229,19 +270,103 @@ Wrong:
 vi.mock("@priemskiyyy/prism-react", () => ({ useFlag: () => true }));
 ```
 
-The test passes while the schema, the `Register` augmentation, provider keys and loading states are untested, and every flag reads `true`. Run the real hooks against a runtime with the memory adapter or an override. Source: docs/testing.md.
+Correct:
+
+```tsx
+import { PrismProvider, useFlag } from "@priemskiyyy/prism-react";
+import { render, screen } from "@testing-library/react";
+import { expect, test } from "vitest";
+import { flags } from "src/flags";
+
+const Toolbar = () => (useFlag("composer") ? <div role="toolbar" /> : null);
+
+test("the new composer shows the toolbar", () => {
+  const release = flags.flag("composer").override(true);
+
+  try {
+    render(
+      <PrismProvider flags={flags}>
+        <Toolbar />
+      </PrismProvider>,
+    );
+    expect(screen.getAllByRole("toolbar")).toHaveLength(1);
+  } finally {
+    release();
+  }
+});
+```
+
+The mocked test passes while the schema, the `Register` augmentation, provider keys and loading states go untested, and every flag reads `true`. Run the real hooks against a runtime with the memory adapter or an override. Source: docs/testing.md.
 
 ### HIGH: Declaration keys where provider keys belong
 
-The memory adapter's `values` and mock read evaluations are keyed by provider key. `memory({ values: () => ({ composer: true }) })` for a flag declared with `key: "new-composer"` leaves it on its fallback with the resolution `missing`. Overrides, hooks and handles use declaration keys. Source: packages/adapters/memory/src/memory.ts.
+Wrong:
+
+```ts
+import { Prism } from "@priemskiyyy/prism";
+import { memory } from "@priemskiyyy/prism-memory";
+import { definitions } from "src/flags";
+import type { AppContext } from "src/flags";
+
+export const flags = new Prism({
+  flags: definitions,
+  adapter: memory<AppContext>({ values: () => ({ composer: true }) }),
+});
+```
+
+Correct:
+
+```ts
+import { Prism } from "@priemskiyyy/prism";
+import { memory } from "@priemskiyyy/prism-memory";
+import { definitions } from "src/flags";
+import type { AppContext } from "src/flags";
+
+export const flags = new Prism({
+  flags: definitions,
+  adapter: memory<AppContext>({ values: () => ({ "new-composer": true }) }),
+});
+```
+
+The memory adapter's `values` and mock read evaluations are keyed by provider key. For a flag declared with `key: "new-composer"`, the Wrong version leaves it on its fallback with the resolution `missing`. Overrides, hooks and handles use declaration keys. Source: packages/adapters/memory/src/memory.ts.
 
 ### HIGH: Leaking state between tests
 
-A module-level runtime with an unreleased override, or a runtime started in one test and never disposed, makes tests depend on their order. Release overrides in `finally` or `afterEach`, create a runtime per test when the test reads, and `await flags.dispose()` afterwards. Source: docs/overrides.md#precedence-and-release.
+Wrong:
+
+```ts
+import { expect, test } from "vitest";
+import { flags } from "src/flags";
+
+test("the composer is on", () => {
+  flags.flag("composer").override(true);
+
+  expect(flags.flag("composer").get()).toBe(true);
+});
+```
+
+Correct:
+
+```ts
+import { expect, test } from "vitest";
+import { flags } from "src/flags";
+
+test("the composer is on", () => {
+  const release = flags.flag("composer").override(true);
+
+  try {
+    expect(flags.flag("composer").get()).toBe(true);
+  } finally {
+    release();
+  }
+});
+```
+
+A module-level runtime with an unreleased override, or a runtime started in one test and never disposed, makes tests depend on their order. Release overrides in `finally` or `afterEach`. Create a runtime per test when the test reads, and `await flags.dispose()` afterwards. Source: docs/overrides.md#precedence-and-release.
 
 ### MEDIUM: Key-based hooks without a provider
 
-`useFlag("composer")` outside `PrismProvider` throws `PrismError` `INVALID_CONFIGURATION`. Wrap the rendered tree, or read a handle (`useFlag(flags.flag("composer"))`). Source: docs/troubleshooting.md.
+`useFlag("composer")` outside `PrismProvider` throws. The error is a `PrismError` with the code `INVALID_CONFIGURATION`. Wrap the rendered tree, or read a handle with `useFlag(flags.flag("composer"))`. Source: docs/troubleshooting.md.
 
 ### MEDIUM: Asserting before the read lands
 
@@ -249,6 +374,6 @@ A module-level runtime with an unreleased override, or a runtime started in one 
 
 ## Completion
 
-- Tests use the real hooks and runtime; nothing mocks `@priemskiyyy/prism` or a binding.
-- Each test disposes the runtimes it started and releases its overrides.
-- Loading, `missing` and failed-read paths each have a test where they matter to the UI.
+- Search the tests for `vi.mock("@priemskiyyy/`: there are no results. Replace any hit with the memory adapter or an override.
+- Run the suite with `vitest run --sequence.shuffle`: it passes in every order. A test that fails only in some orders leaks an override or a runtime; release or dispose it.
+- Each loading, `missing` and failed-read path the UI handles has a test. Add a missing one with `createMockAdapter`.

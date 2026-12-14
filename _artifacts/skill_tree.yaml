@@ -9,13 +9,13 @@ skills:
     domain: flag-definitions
     package: packages/core
     path: skills/declare-flags/SKILL.md
-    description:
-      "Use when declaring feature flags with Prism (@priemskiyyy/prism):
-      flag(schema, { fallback, key }), choosing safe fallbacks, mapping provider
-      keys, Zod, Valibot, ArkType or Effect schemas, JSON-only values,
-      transforms, a shared definitions module, or deriving flag types with
-      FlagKey and InferFlag. Not for reading flags in components (the framework
-      skills) or the runtime lifecycle (prism-runtime)."
+    description: "Use when declaring the feature flags an app reads with
+      @priemskiyyy/prism: choosing a schema and a safe fallback, mapping a
+      provider's flag name to the name code uses, keeping every flag in one
+      definitions module, deriving flag types, or turning a provider value into
+      a date or number. Not for reading flags in components (react-flags,
+      vue-flags, solid-flags, svelte-flags) or starting and switching the
+      runtime (prism-runtime)."
     sources:
       - src/flag.ts
       - priemskiyyy/prism:docs/flags.md
@@ -31,13 +31,14 @@ skills:
     domain: runtime
     package: packages/core
     path: skills/prism-runtime/SKILL.md
-    description: "Use when creating or driving the Prism feature flag runtime
-      (@priemskiyyy/prism): new Prism({ flags, adapter, updates, timeout }),
-      start, switching the context on sign-in or workspace change, refresh,
-      dispose, the status observable, flag handles with get, subscribe and
-      details, flags.values, live updates, local overrides, PrismError handling,
-      one runtime per request on a server, or reading flags outside components
-      in routers, API clients and analytics."
+    description:
+      "Use when creating, starting or stopping the feature flag runtime
+      with @priemskiyyy/prism: switching flags on sign-in or a workspace change,
+      refreshing after an action, keeping flags live, overriding a flag locally,
+      handling failed reads, reading or watching flags outside components in
+      routers, API clients and analytics, or creating one runtime per server
+      request. Not for declaring flags (declare-flags) or reading them in
+      components (react-flags, vue-flags, solid-flags, svelte-flags)."
     sources:
       - src/Prism.ts
       - priemskiyyy/prism:docs/runtime.md
@@ -56,6 +57,7 @@ skills:
       breaking the page."
     references:
       - references/errors.md
+      - references/live-updates.md
       - references/server-rendering.md
   - name: write-adapter
     slug: write-adapter
@@ -64,10 +66,11 @@ skills:
     path: skills/write-adapter/SKILL.md
     description:
       "Use when connecting Prism to a feature flag provider that has no
-      adapter, or reviewing an adapter: createFlagAdapter with open, identify,
-      read and dispose, invalidate on provider changes, per-key evaluations and
-      errors, PrismError codes, application-owned SDK clients, and the
-      testFlagAdapter conformance suite from @priemskiyyy/prism/testing."
+      adapter yet, or reviewing one, with @priemskiyyy/prism: wrapping the
+      provider's SDK client, switching it to a new user, reading values and
+      per-flag errors, reacting to provider changes, choosing error codes, and
+      running the adapter conformance tests. Not for reading flags from your own
+      API (http-adapter) or testing code that consumes flags (test-flags)."
     sources:
       - src/createFlagAdapter.ts
       - src/types/FlagAdapter.ts
@@ -84,13 +87,13 @@ skills:
     domain: testing
     package: packages/core
     path: skills/test-flags/SKILL.md
-    description:
-      "Use when testing code that reads Prism feature flags: component
-      tests with the memory adapter or handle.override, loading and failure
-      states with createMockAdapter from @priemskiyyy/prism/mock, controlled
-      identifies and invalidations, and disposing runtimes between tests. Not
-      for checking a live provider against the declarations
-      (check-provider-flags)."
+    description: "Use when writing tests for code that reads Prism feature flags
+      with @priemskiyyy/prism: rendering a component with chosen flag values,
+      forcing one flag for one test, testing the loading skeleton and a failed
+      read, changing values in the middle of a test, or testing routers and API
+      clients that read flags. Not for checking a live provider against the
+      declarations (check-provider-flags) or testing an adapter you wrote
+      (write-adapter)."
     sources:
       - src/mock.ts
       - priemskiyyy/prism:docs/testing.md
@@ -106,13 +109,13 @@ skills:
     domain: adoption
     package: packages/core
     path: skills/migrate-to-prism/SKILL.md
-    description:
-      "Use when moving an application from direct LaunchDarkly, PostHog
-      or other feature flag SDK calls to Prism, or from one flag provider to
-      another: replacing LaunchDarkly's useFlags, useLDClient and variation
-      calls or PostHog's useFeatureFlagEnabled and getFeatureFlag with typed
-      declarations and Prism hooks, keeping provider key names, preserving
-      exposure tracking, and switching providers behind a flag."
+    description: "Use when moving an app from LaunchDarkly, PostHog or another
+      feature flag SDK to Prism (@priemskiyyy/prism), or from one flag provider
+      to another: finding every flag read, turning call-site defaults into typed
+      declarations, replacing the SDK's React hooks and variation calls with
+      Prism hooks, keeping provider flag names, keeping experiment exposures,
+      and switching providers behind a flag. Not for writing an adapter for a
+      new provider (write-adapter)."
     sources:
       - priemskiyyy/prism:docs/adapters.md
       - priemskiyyy/prism:docs/adapters/launchdarkly.md

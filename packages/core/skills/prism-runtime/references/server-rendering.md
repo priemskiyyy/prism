@@ -33,13 +33,14 @@ export const renderPage = async (context: AppContext) => {
 };
 ```
 
-Use a server adapter in `createFlags`: OpenFeature with an in-process provider, or your own API called from the server. Awaiting `start` renders resolved values instead of fallbacks. During server rendering the React, Vue and Solid bindings read the current snapshot without subscribing, and a Svelte `$store` subscribes for the render and is released by the renderer, so nothing else needs cleaning up.
-
-If the runtime type is registered for key-based hooks while it is created per request, register the type instead of an instance: `prism: Prism<typeof definitions, AppContext>`.
+- Use a server adapter in `createFlags`: OpenFeature with an in-process provider, or your own API called from the server.
+- Awaiting `start` renders resolved values instead of fallbacks.
+- During server rendering, the React, Vue and Solid bindings read the current snapshot without subscribing. A Svelte `$store` subscribes for the render and is released by the renderer, so nothing else needs cleaning up.
+- When the runtime is created per request but key-based hooks need the `Register` augmentation, register the type instead of an instance: `prism: Prism<typeof definitions, AppContext>`.
 
 ## Hydration without a flash
 
-The client renders again with its own runtime, which starts on fallbacks. Send the server's values with the page and install them as overrides until the live read lands; overrides made before `start` survive the first read:
+The client renders again with its own runtime, which starts on fallbacks. Send the server's values with the page, and install them as overrides until the live read lands. Overrides made before `start` survive the first read:
 
 ```ts
 import type { FlagKey, FlagValues, Prism } from "@priemskiyyy/prism";
@@ -72,7 +73,9 @@ export const hydrate = (
 };
 ```
 
-`server.values.get()` is the server's frozen snapshot of every flag, ready to serialize into the page. Overrides are validated by the schema, so a tampered snapshot throws `VALIDATION` instead of installing an invalid value; parse it before calling `hydrate` if the page can be cached or edited. When exact hydration does not matter, render a skeleton while `resolution` is `pending` instead.
+- `server.values.get()` is the server's frozen snapshot of every flag, ready to serialize into the page.
+- Overrides are validated by the schema, so a tampered snapshot throws `VALIDATION` instead of installing an invalid value. Parse the snapshot before calling `hydrate` if the page can be cached or edited.
+- When exact hydration does not matter, render a skeleton while `resolution` is `pending` instead.
 
 ## Static pages
 

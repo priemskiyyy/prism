@@ -1,10 +1,11 @@
 ---
 name: write-adapter
 description: "Use when connecting Prism to a feature flag provider that has
-  no adapter, or reviewing an adapter: createFlagAdapter with open,
-  identify, read and dispose, invalidate on provider changes, per-key
-  evaluations and errors, PrismError codes, application-owned SDK clients,
-  and the testFlagAdapter conformance suite from @priemskiyyy/prism/testing."
+  no adapter yet, or reviewing one, with @priemskiyyy/prism: wrapping the
+  provider's SDK client, switching it to a new user, reading values and
+  per-flag errors, reacting to provider changes, choosing error codes, and
+  running the adapter conformance tests. Not for reading flags from your own
+  API (http-adapter) or testing code that consumes flags (test-flags)."
 metadata:
   purpose: "Teach the adapter contract so a new provider integration reads raw values, reports changes through invalidate, leaves identity ordering, validation and fallbacks to the core, and passes the conformance suite."
   type: core
@@ -22,9 +23,22 @@ requires:
 
 # Writing a Prism adapter
 
-Read declare-flags first. Check the existing adapters before writing one: your own API (`@priemskiyyy/prism-http`), memory, OpenFeature (server and web, which also covers Flagsmith, DevCycle, flagd, GO Feature Flag and any OFREP server), LaunchDarkly, GrowthBook, Unleash, Statsig, PostHog and ConfigCat already exist.
+Read declare-flags first. Check the existing adapters before writing one:
 
-An adapter is a factory that returns a `FlagAdapter<C>`. It only translates: the core orders identifies, deduplicates reads, aborts stale ones, validates values against schemas and applies fallbacks.
+- your own API: `@priemskiyyy/prism-http`
+- memory
+- OpenFeature, server and web, which also covers Flagsmith, DevCycle, flagd, GO Feature Flag and any OFREP server
+- LaunchDarkly, GrowthBook, Unleash, Statsig, PostHog and ConfigCat
+
+An adapter is a factory that returns a `FlagAdapter<C>`. It only translates. The core orders identifies, deduplicates reads and aborts stale ones. It also validates values against schemas and applies fallbacks.
+
+## Rules
+
+- Build the adapter with `createFlagAdapter` and take an application-owned `client` as an option (Setup).
+- Return raw provider values keyed by provider key, and leave unknown keys out (Setup).
+- Call `invalidate` when the provider reports a change; never push values (Follow the session contract).
+- Report one flag's failure as `{ error }`, and throw only when the whole read fails (Report per-key failures without failing the read).
+- Pass `testFlagAdapter` before shipping (Run the conformance suite).
 
 ## Setup
 
@@ -71,11 +85,13 @@ export const acme = <C>({ client, user }: AcmeOptions<C>): FlagAdapter<C> =>
   });
 ```
 
-`createFlagAdapter` makes disposal idempotent, rejects `identify` and `read` after it with `DISPOSED`, and silences `invalidate` once disposed. The context type `C` comes from the mapper the application passes (`user` here), which is what makes `flags.start({ context })` typed.
+`createFlagAdapter` makes disposal idempotent. After disposal it rejects `identify` and `read` with `DISPOSED`. It also silences `invalidate`. The context type `C` comes from the mapper the application passes, `user` here, which is what makes `flags.start({ context })` typed.
 
 ## Core Patterns
 
 ### Follow the session contract
+
+Use this table when writing or reviewing each member of the session `open` returns.
 
 | Member         | Called                                      | Does                                                                                     |
 | -------------- | ------------------------------------------- | ---------------------------------------------------------------------------------------- |
@@ -85,9 +101,14 @@ export const acme = <C>({ client, user }: AcmeOptions<C>): FlagAdapter<C> =>
 | `dispose`      | once                                        | Remove listeners; never close the client                                                 |
 | `invalidate()` | by you, when the provider reports a change  | Asks the core for a read; you never push values                                          |
 
-The core never overlaps `identify` calls, skips a context that was replaced while it waited, and waits for a pending identify before `read` and `dispose`. An SDK that takes the context on every evaluation (HTTP, OpenFeature server) returns immediately from `identify`, or waits for its readiness. `flags` is a list of `{ key, fallback }` with provider keys already applied.
+- The core never overlaps `identify` calls, and skips a context that was replaced while it waited.
+- The core waits for a pending identify before `read` and before `dispose`.
+- An SDK that takes the context on every evaluation, such as HTTP or OpenFeature server, returns immediately from `identify` or waits for its readiness.
+- `flags` is a list of `{ key, fallback }` with provider keys already applied.
 
 ### Report per-key failures without failing the read
+
+Use this when the provider can fail one flag while answering the others.
 
 ```ts
 import { PrismError, createFlagAdapter } from "@priemskiyyy/prism";
@@ -150,15 +171,44 @@ export const remote = <C extends { userId: string }>({
 ```
 
 - An absent key means "no value": the flag keeps its fallback with the resolution `missing`.
-- `{ error }` fails one flag (resolution `error`); the others still apply.
-- A throw fails the whole read: values stay, the status moves to `error`.
-- Pass `signal` to network calls; the core aborts it on a context switch or timeout and drops the response either way.
+- `{ error }` fails one flag with the resolution `error`; the others still apply.
+- A throw fails the whole read: values stay, and the status moves to `error`.
+- Pass `signal` to network calls. The core aborts it on a context switch or timeout, and drops the response either way.
 
 ### Throw stable error codes
 
-Throw `PrismError` with `NETWORK`, `AUTHENTICATION`, `FORBIDDEN`, `RATE_LIMITED`, `PROTOCOL`, `TIMEOUT`, `CONTEXT_CONFLICT`, `EVALUATION_FAILED`, `VALIDATION`, `INVALID_CONTEXT` or `INVALID_CONFIGURATION`. Anything else becomes `EVALUATION_FAILED` with the original as `cause`. Use `INVALID_CONFIGURATION` for a declared key the adapter cannot map (for example a missing `resources` entry), so a typo fails the first read instead of silently falling back.
+Use this when a whole read, or an identify, fails: throw a `PrismError` with one of these codes.
+
+| Code                    | Throw it when                                               |
+| ----------------------- | ----------------------------------------------------------- |
+| `NETWORK`               | The provider cannot be reached                              |
+| `AUTHENTICATION`        | Credentials are missing or rejected                         |
+| `FORBIDDEN`             | The credentials may not read these flags                    |
+| `RATE_LIMITED`          | The provider asked to slow down                             |
+| `PROTOCOL`              | The response is not in the expected shape                   |
+| `TIMEOUT`               | The SDK gave up waiting                                     |
+| `CONTEXT_CONFLICT`      | The SDK identifies a different user than the context        |
+| `EVALUATION_FAILED`     | The provider failed to evaluate                             |
+| `VALIDATION`            | A payload could not be parsed                               |
+| `INVALID_CONTEXT`       | The provider rejected the context                           |
+| `INVALID_CONFIGURATION` | A declared key cannot be mapped, such as a missing resource |
+
+```ts
+import { PrismError } from "@priemskiyyy/prism";
+
+export const unmappedKey = (key: string) =>
+  new PrismError({
+    code: "INVALID_CONFIGURATION",
+    message: `Declare a resource for the flag "${key}".`,
+  });
+```
+
+- Anything else you throw becomes `EVALUATION_FAILED`, with the original as `cause`.
+- Use `INVALID_CONFIGURATION` for a declared key the adapter cannot map, for example a missing `resources` entry, so a typo fails the first read instead of silently falling back.
 
 ### Run the conformance suite
+
+Use this for every adapter, before tests of its own behavior.
 
 ```ts
 import { testFlagAdapter } from "@priemskiyyy/prism/testing";
@@ -193,29 +243,125 @@ testFlagAdapter({
 });
 ```
 
-It identifies and reads both contexts, disposes once and checks that `identify` and `read` reject afterwards. Give it a fresh fixture per test. Test change events (`invalidate` leads to a new read) and identify failures beside it; `createMockAdapter` from `@priemskiyyy/prism/mock` is for testing code that consumes an adapter, not for testing yours.
+- The suite identifies and reads both contexts, disposes once, and checks that `identify` and `read` reject afterwards.
+- Give it a fresh fixture per test.
+- Test change events (`invalidate` leads to a new read) and identify failures beside it.
+- `createMockAdapter` from `@priemskiyyy/prism/mock` is for testing code that consumes an adapter, not for testing yours.
 
 ## Common Mistakes
 
 ### HIGH: Owning the SDK client
 
-Wrong: `open: () => { const client = createClient(key); await client.start(); ... dispose: () => client.close() }`. Take an application-owned `client` instead. The application configures streaming or polling, starts the client and closes it after awaiting `flags.dispose()`. An adapter that creates or closes clients breaks runtime swaps and tests, and closes a client other code still uses. Source: docs/writing-an-adapter.md#contract, docs/adapters.md.
+Wrong:
+
+```ts no-check
+open: async () => {
+  const client = createClient(clientKey);
+  await client.start();
+
+  return {
+    identify: (context) => client.setUser(user(context)),
+    read: ({ flags }) => readValues(client, flags),
+    dispose: () => client.close(),
+  };
+},
+```
+
+Correct:
+
+```ts no-check
+export const acme = <C>({ client, user }: AcmeOptions<C>): FlagAdapter<C> =>
+  createFlagAdapter({
+    name: "acme",
+    open: ({ invalidate }) => {
+      client.on("change", invalidate);
+
+      return {
+        identify: (context) => client.setUser(user(context)),
+        read: ({ flags }) => readValues(client, flags),
+        dispose: () => {
+          client.off("change", invalidate);
+        },
+      };
+    },
+  });
+```
+
+Take an application-owned `client` instead. The application configures streaming or polling, starts the client, and closes it after awaiting `flags.dispose()`. An adapter that creates or closes clients breaks runtime swaps and tests, and closes a client other code still uses. Source: docs/writing-an-adapter.md#contract, docs/adapters.md.
 
 ### HIGH: Pushing values on change
 
-Wrong: `client.on("change", () => applyValues(client.allValues()))`, or calling `read` yourself. Call `invalidate`; the core schedules one deduplicated read that respects identify ordering and stale-context checks. An invalidation that arrives while `identify` runs joins the read waiting for it. Source: docs/writing-an-adapter.md#contract.
+Wrong:
+
+```ts no-check
+open: () => {
+  client.on("change", () => applyValues(client.allValues()));
+```
+
+Correct:
+
+```ts no-check
+open: ({ invalidate }) => {
+  client.on("change", invalidate);
+```
+
+Calling `read` yourself is the same mistake. Call `invalidate`: the core schedules one deduplicated read that respects identify ordering and stale-context checks. An invalidation that arrives while `identify` runs joins the read waiting for it. Source: docs/writing-an-adapter.md#contract.
 
 ### HIGH: Returning the fallback or validating in the adapter
 
-Wrong: `values.has(key) ? values.get(key) : fallback`, or parsing values against your own expectations. A filled-in fallback reports the resolution `resolved` instead of `missing`, which hides keys missing from the provider. Return raw provider data and omit unknown keys; the core validates every value against its schema and applies the fallback. Source: docs/adapters.md#rules-every-adapter-follows.
+Wrong:
+
+```ts no-check
+read: ({ flags }) =>
+  Object.fromEntries(
+    flags.map(({ key, fallback }) => [
+      key,
+      { value: values.has(key) ? values.get(key) : fallback },
+    ]),
+  ),
+```
+
+Correct:
+
+```ts no-check
+read: ({ flags }) =>
+  Object.fromEntries(
+    flags.flatMap(({ key }) =>
+      values.has(key) ? [[key, { value: values.get(key) }]] : [],
+    ),
+  ),
+```
+
+A filled-in fallback reports the resolution `resolved` instead of `missing`, which hides keys missing from the provider. Parsing values against your own expectations is the same mistake. Return raw provider data and omit unknown keys; the core validates every value against its schema and applies the fallback. Source: docs/adapters.md#rules-every-adapter-follows.
 
 ### HIGH: Throwing for one key
+
+Wrong:
+
+```ts no-check
+if ("failure" in result) {
+  throw new PrismError({ code: "EVALUATION_FAILED", message: result.failure });
+}
+```
+
+Correct:
+
+```ts no-check
+if ("failure" in result) {
+  const error = new PrismError({
+    code: "EVALUATION_FAILED",
+    message: result.failure,
+  });
+
+  return [[key, { error }]];
+}
+```
 
 A thrown error fails the whole read, so every flag keeps its old value and the status becomes `error`. Use `{ error }` for a per-key failure. Source: docs/writing-an-adapter.md#contract.
 
 ### MEDIUM: Recording exposures on read
 
-A read evaluates every declared flag. Calling an SDK's tracking evaluation (`variation`, `getFeatureFlag`, `checkGate`) for each key counts users as exposed to flags they never saw. Use the SDK's non-tracking path, and say in the README what a read records. Source: docs/details.md#tracking-exposures.
+A read evaluates every declared flag. Calling an SDK's tracking evaluation for each key, such as `variation`, `getFeatureFlag` or `checkGate`, counts users as exposed to flags they never saw. Use the SDK's non-tracking path, and say in the README what a read records. Source: docs/details.md#tracking-exposures.
 
 ### MEDIUM: Leaking listeners
 
@@ -223,6 +369,7 @@ Remove every listener `open` attached in `dispose`. `createFlagAdapter` silences
 
 ## Completion
 
-- `testFlagAdapter` passes, plus tests for change events and identify failures.
-- A key the provider does not know reads as `missing`, a per-key provider error as `error`, and a whole-read failure leaves the values unchanged with `status.state === "error"`.
-- The adapter takes `client` as an option, never constructs or closes it, and its README states what a read records.
+- `testFlagAdapter` passes. If it fails after disposal, check that `dispose` removes listeners and that nothing closes the client.
+- A test of change events shows that a provider change leads to a new read, and a test of identify failures shows the read failing. Add either test if it is missing.
+- A key the provider does not know reads as `missing`, a per-key provider error as `error`, and a whole-read failure leaves the values unchanged with `status.state === "error"`. A `resolved` unknown key means the adapter fills in fallbacks; remove that.
+- Search the adapter for client construction and `close(`: there is none. The adapter takes `client` as an option, and its README states what a read records.
