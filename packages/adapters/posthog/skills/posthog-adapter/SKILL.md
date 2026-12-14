@@ -145,15 +145,44 @@ export const recordLayoutExposure = () => {
 
 Wrong:
 
-```ts no-check
-resources: { composer: { flag: "new-composer", select: "enabled" } }
-// with composer: flag(z.boolean(), { fallback: false, key: "new-composer" })
+```ts
+import posthogJs from "posthog-js";
+import { Prism, flag } from "@priemskiyyy/prism";
+import { posthog } from "@priemskiyyy/prism-posthog";
+import { z } from "zod";
+import type { AppContext } from "src/posthog";
+
+export const flags = new Prism({
+  flags: {
+    composer: flag(z.boolean(), { fallback: false, key: "new-composer" }),
+  },
+  adapter: posthog({
+    client: posthogJs,
+    userId: ({ userId }: AppContext) => userId,
+    resources: { composer: { flag: "new-composer", select: "enabled" } },
+  }),
+});
 ```
 
 Correct:
 
-```ts no-check
-resources: { "new-composer": { flag: "new-composer", select: "enabled" } }
+```ts
+import posthogJs from "posthog-js";
+import { Prism, flag } from "@priemskiyyy/prism";
+import { posthog } from "@priemskiyyy/prism-posthog";
+import { z } from "zod";
+import type { AppContext } from "src/posthog";
+
+export const flags = new Prism({
+  flags: {
+    composer: flag(z.boolean(), { fallback: false, key: "new-composer" }),
+  },
+  adapter: posthog({
+    client: posthogJs,
+    userId: ({ userId }: AppContext) => userId,
+    resources: { "new-composer": { flag: "new-composer", select: "enabled" } },
+  }),
+});
 ```
 
 The adapter looks resources up by the provider key, so the Wrong version fails every read with `INVALID_CONFIGURATION` "Declare a PostHog resource for the flag". Either key the resource by `key`, or drop `key` from the declaration and let the resource map the name. Source: src/posthog.ts.
@@ -162,16 +191,32 @@ The adapter looks resources up by the provider key, so the Wrong version fails e
 
 Wrong:
 
-```ts no-check
-await flags.context({ userId: user.id, plan: user.plan });
-posthogJs.identify(user.id);
+```ts
+import posthogJs from "posthog-js";
+import { flags } from "src/posthog";
+import type { AppContext } from "src/posthog";
+
+type User = { id: string; plan: AppContext["plan"] };
+
+export const signIn = async (user: User) => {
+  await flags.context({ userId: user.id, plan: user.plan });
+  posthogJs.identify(user.id);
+};
 ```
 
 Correct:
 
-```ts no-check
-posthogJs.identify(user.id);
-await flags.context({ userId: user.id, plan: user.plan });
+```ts
+import posthogJs from "posthog-js";
+import { flags } from "src/posthog";
+import type { AppContext } from "src/posthog";
+
+type User = { id: string; plan: AppContext["plan"] };
+
+export const signIn = async (user: User) => {
+  posthogJs.identify(user.id);
+  await flags.context({ userId: user.id, plan: user.plan });
+};
 ```
 
 The Wrong order makes the first read fail with `CONTEXT_CONFLICT`. The status shows `error` until PostHog's reload refreshes it. Identify first. Source: docs/adapters/posthog.md#one-identity-at-a-time.
@@ -180,14 +225,26 @@ The Wrong order makes the first read fail with `CONTEXT_CONFLICT`. The status sh
 
 Wrong:
 
-```tsx no-check
-const modern = useFeatureFlagEnabled("new-composer");
+```tsx
+import { useFeatureFlagEnabled } from "posthog-js/react";
+
+export const Composer = () => {
+  const modern = useFeatureFlagEnabled("new-composer");
+
+  return modern ? <p>New</p> : <p>Classic</p>;
+};
 ```
 
 Correct:
 
-```tsx no-check
-const modern = useFlag("composer");
+```tsx
+import { useFlag } from "@priemskiyyy/prism-react";
+
+export const Composer = () => {
+  const modern = useFlag("composer");
+
+  return modern ? <p>New</p> : <p>Classic</p>;
+};
 ```
 
 Direct reads bypass schemas, fallbacks and the identity check. They also send `$feature_flag_called` events from wherever they run, though PostHog deduplicates repeats of the same response. Read with the binding, and call `getFeatureFlag` only to record an exposure. Source: docs/adapters/posthog.md#how-it-works.
