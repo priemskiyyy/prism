@@ -305,12 +305,13 @@ skills:
     domain: testing
     package: packages/check
     path: skills/check-provider-flags/SKILL.md
-    description: "Use when verifying in CI that a feature flag provider still
-      matches the Prism declarations with @priemskiyyy/prism-check: checkFlags
-      with launchDarklyFlags or postHogFlags, MISSING, ARCHIVED, STALE and
-      INVALID_VALUE problems, sharing PostHog resources with the adapter, API
-      key scopes, skipping without secrets, and checking a provider before
-      switching to it."
+    description:
+      "Use when verifying in CI that LaunchDarkly or PostHog still serves
+      every flag declared with Prism, using @priemskiyyy/prism-check: catching
+      renamed, archived or stale flags and values that fail a schema, sharing
+      PostHog resources with the adapter, choosing API keys, skipping without
+      secrets, and checking a provider before switching to it. Not for unit
+      tests of flag behavior (test-flags)."
     sources:
       - src/index.ts
       - priemskiyyy/prism:docs/testing.md

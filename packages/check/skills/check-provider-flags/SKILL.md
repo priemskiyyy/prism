@@ -1,11 +1,11 @@
 ---
 name: check-provider-flags
-description: "Use when verifying in CI that a feature flag provider still
-  matches the Prism declarations with @priemskiyyy/prism-check: checkFlags
-  with launchDarklyFlags or postHogFlags, MISSING, ARCHIVED, STALE and
-  INVALID_VALUE problems, sharing PostHog resources with the adapter, API
-  key scopes, skipping without secrets, and checking a provider before
-  switching to it."
+description: "Use when verifying in CI that LaunchDarkly or PostHog still
+  serves every flag declared with Prism, using @priemskiyyy/prism-check:
+  catching renamed, archived or stale flags and values that fail a schema,
+  sharing PostHog resources with the adapter, choosing API keys, skipping
+  without secrets, and checking a provider before switching to it. Not for
+  unit tests of flag behavior (test-flags)."
 metadata:
   purpose: "Teach how to catch drift between flag declarations and the provider (renamed, archived or stale flags and variations that fail a schema) in a CI test, before production silently serves fallbacks."
   type: core
@@ -20,7 +20,20 @@ requires:
 
 # Checking the provider
 
-Read declare-flags first. Drift between code and provider serves the fallback without failing anything: a flag renamed in one place reads `missing`, an archived flag stops being served, and a variation the schema rejects reports a per-flag `VALIDATION` error that only flag details and the devtools show. `@priemskiyyy/prism-check` lists the provider's flags through its REST API and compares them with the declarations, from an ordinary test.
+Read declare-flags first. Drift between code and provider serves the fallback without failing anything:
+
+- A flag renamed in one place reads `missing`.
+- An archived flag stops being served.
+- A variation the schema rejects reports a per-flag `VALIDATION` error that only flag details and the devtools show.
+
+`@priemskiyyy/prism-check` lists the provider's flags through its REST API and compares them with the declarations, from an ordinary test.
+
+## Rules
+
+- Assert `checkFlags(definitions, providerFlags)` equals `[]`, without filtering (Setup).
+- Use a provider API key that can list flags, never the client-side key (Using the client-side key).
+- Import the adapter's PostHog `resources` into the check (Check PostHog with the adapter's resources).
+- Skip when the secret is absent, and run against the real project in CI (Setup).
 
 ## Setup
 
@@ -49,7 +62,10 @@ test.skipIf(apiKey === undefined)(
 );
 ```
 
-`checkFlags(definitions, providerFlags)` returns one problem per finding, in declaration order, each with the declaration `key` and the `providerKey`:
+- `checkFlags(definitions, providerFlags)` returns one problem per finding, in declaration order.
+- Each problem carries the declaration `key` and the `providerKey`.
+- Asserting `toEqual([])` prints every problem with its keys and values when the test fails.
+- Before moving from one provider to another (migrate-to-prism), add the check for the new provider while the old one still serves production. A switch is safe when both checks pass.
 
 | Code            | Meaning                                                                                                            |
 | --------------- | ------------------------------------------------------------------------------------------------------------------ |
@@ -58,11 +74,22 @@ test.skipIf(apiKey === undefined)(
 | `STALE`         | The provider considers the flag ready to remove: LaunchDarkly deprecated or `readyForCodeRemoval`, PostHog `STALE` |
 | `INVALID_VALUE` | A value the provider can serve fails the flag's schema; the problem carries the `value` and the schema's `message` |
 
-Asserting `toEqual([])` prints every problem with its keys and values when the test fails.
+Listing rejects with a `PrismError`. Let it fail the test: a check that cannot read the provider has not passed.
+
+| Code                    | Cause                  |
+| ----------------------- | ---------------------- |
+| `AUTHENTICATION`        | Wrong key              |
+| `FORBIDDEN`             | Missing scope          |
+| `INVALID_CONFIGURATION` | Unknown project        |
+| `RATE_LIMITED`          | Too many requests      |
+| `PROTOCOL`              | Unexpected response    |
+| `NETWORK`               | Provider not reachable |
 
 ## Core Patterns
 
-### PostHog: share the adapter's resources
+### Check PostHog with the adapter's resources
+
+Use this for PostHog, where resources decide which part of which PostHog flag each provider key reads.
 
 ```ts
 // src/posthogResources.ts
@@ -96,27 +123,79 @@ test.skipIf(apiKey === undefined)(
 );
 ```
 
-Pass the `resources` object the adapter uses, so each flag is checked against what its selection produces: `true` and `false` for `enabled`, the variant keys for `variant`, the parsed payloads for `payload`.
-
-### Check the next provider before switching
-
-Before moving from one provider to another (migrate-to-prism), add the check for the new provider while the old one still serves production. A switch is safe when both checks pass.
-
-### Errors
-
-Listing rejects with a `PrismError`: `AUTHENTICATION` (wrong key), `FORBIDDEN` (missing scope), `INVALID_CONFIGURATION` (unknown project), `RATE_LIMITED`, `PROTOCOL` (unexpected response) or `NETWORK`. Let it fail the test; a check that cannot read the provider has not passed.
+- Pass the `resources` object the adapter uses, so each flag is checked against what its selection produces.
+- Each selection produces its own values:
+  - `enabled`: `true` and `false`.
+  - `variant`: the variant keys.
+  - `payload`: the parsed payloads.
 
 ## Common Mistakes
 
 ### HIGH: Using the client-side key
 
+Wrong:
+
+```ts no-check
+const apiKey = process.env.VITE_LAUNCHDARKLY_CLIENT_SIDE_ID;
+```
+
+Correct:
+
+```ts no-check
+const apiKey = process.env.LAUNCHDARKLY_API_KEY;
+```
+
 The LaunchDarkly client-side ID and the PostHog project key (`phc_…`) cannot list flags. Use a LaunchDarkly API access token with read access to the project, and a PostHog personal API key (`phx_…`) with the `feature_flag:read` scope. Source: docs/testing.md#checking-the-provider.
 
 ### HIGH: Hand-written resources in the check
 
+Wrong:
+
+```ts no-check
+const providerFlags = await postHogFlags({
+  apiKey,
+  projectId: "12345",
+  resources: { "new-composer": { flag: "new-composer", select: "enabled" } },
+});
+```
+
+Correct:
+
+```ts no-check
+import { resources } from "src/posthogResources";
+
+const providerFlags = await postHogFlags({
+  apiKey,
+  projectId: "12345",
+  resources,
+});
+```
+
 Copying the PostHog resources into the test lets the check pass while the adapter reads a different flag or selection. Export one `resources` object and import it in both. Source: docs/testing.md#checking-the-provider.
 
 ### HIGH: Mocking the provider API in this test
+
+Wrong:
+
+```ts no-check
+vi.stubGlobal("fetch", async () => Response.json({ items: [] }));
+```
+
+Correct:
+
+```ts no-check
+test.skipIf(apiKey === undefined)(
+  "LaunchDarkly serves every declared flag",
+  async () => {
+    const providerFlags = await launchDarklyFlags({
+      apiKey: apiKey ?? "",
+      projectKey: "web",
+    });
+
+    expect(checkFlags(definitions, providerFlags)).toEqual([]);
+  },
+);
+```
 
 A stubbed `fetch` makes the check compare declarations with themselves. The check is only useful against the real project; unit tests of flag behavior belong to test-flags. Source: docs/testing.md.
 
@@ -130,10 +209,10 @@ A required key breaks local runs and pull requests from forks. Skip with `test.s
 
 ### MEDIUM: EU or self-hosted instances
 
-The defaults are LaunchDarkly's commercial API and PostHog US. Pass `baseUrl` (LaunchDarkly) or `host` (PostHog, for example `https://eu.posthog.com`), or every request fails with `AUTHENTICATION` or `INVALID_CONFIGURATION`. Source: docs/testing.md#checking-the-provider.
+The defaults are LaunchDarkly's commercial API and PostHog US. For LaunchDarkly, pass `baseUrl`. For PostHog, pass `host`, for example `https://eu.posthog.com`. Otherwise every request fails with `AUTHENTICATION` or `INVALID_CONFIGURATION`. Source: docs/testing.md#checking-the-provider.
 
 ## Completion
 
-- The check runs in CI with the secret present and passes; it skips locally without it.
-- Renaming a flag key in a declaration makes the check fail with `MISSING` for that key.
-- PostHog checks import the same `resources` as the adapter.
+- The check runs in CI with the secret present and passes, and it skips locally without the secret. If CI skips it, add the secret to the CI job.
+- Rename a flag key in a declaration on a branch: the check fails with `MISSING` for that key. If it still passes, the test is filtering problems or not reaching the provider.
+- Search the PostHog check for a `resources` literal: there is none, and it imports the adapter's `resources`. Move a literal into the shared module.
