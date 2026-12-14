@@ -91,7 +91,7 @@ if (root !== null) {
 
 ```tsx
 /** @jsxImportSource solid-js */
-import { Show, createMemo } from "solid-js";
+import { Match, Switch, createMemo } from "solid-js";
 import { useFlag, useFlagDetails } from "@priemskiyyy/prism-solid";
 
 export const Composer = () => {
@@ -101,11 +101,14 @@ export const Composer = () => {
   const details = useFlagDetails("composer");
 
   return (
-    <Show when={details().resolution !== "pending"} fallback={<p>Loading…</p>}>
-      <Show when={modern()} fallback={<p>Classic composer</p>}>
+    <Switch fallback={<p>Classic composer</p>}>
+      <Match when={details().resolution === "pending"}>
+        <p>Loading…</p>
+      </Match>
+      <Match when={modern()}>
         <p>New composer, {maxFiles()} files</p>
-      </Show>
-    </Show>
+      </Match>
+    </Switch>
   );
 };
 ```
@@ -119,7 +122,9 @@ Call accessors inside JSX or memos so Solid tracks them. Values keep their refer
 import { useFlagDetails } from "@priemskiyyy/prism-solid";
 import type { RegisteredKey } from "@priemskiyyy/prism-solid";
 
-export const FlagBadge = (props: { flagKey: RegisteredKey }) => {
+type FlagBadgeProps = { flagKey: RegisteredKey };
+
+export const FlagBadge = (props: FlagBadgeProps) => {
   const details = useFlagDetails(() => props.flagKey);
 
   return <span>{details().resolution}</span>;
@@ -134,10 +139,9 @@ A key can be a literal or an accessor. Passing `props.flagKey` directly reads th
 /** @jsxImportSource solid-js */
 import { usePrism } from "@priemskiyyy/prism-solid";
 
-export const WorkspaceButton = (props: {
-  userId: string;
-  workspaceId: string;
-}) => {
+type WorkspaceButtonProps = { userId: string; workspaceId: string };
+
+export const WorkspaceButton = (props: WorkspaceButtonProps) => {
   const flags = usePrism();
 
   const switchWorkspace = () => {
