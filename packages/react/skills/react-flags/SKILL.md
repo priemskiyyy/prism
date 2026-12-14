@@ -151,10 +151,13 @@ Use this only where showing the fallback first and the real value a moment later
 import { useFlag, useFlagDetails } from "@priemskiyyy/prism-react";
 
 export const Inbox = () => {
-  const resolution = useFlagDetails("layout", (details) => details.resolution);
+  const isPending = useFlagDetails(
+    "layout",
+    (details) => details.resolution === "pending",
+  );
   const layout = useFlag("layout");
 
-  if (resolution === "pending") {
+  if (isPending) {
     return <p>Loading…</p>;
   }
 
@@ -212,9 +215,9 @@ import { usePrism, usePrismStatus } from "@priemskiyyy/prism-react";
 
 export const FlagsRetry = () => {
   const flags = usePrism();
-  const state = usePrismStatus((status) => status.state);
+  const isFailed = usePrismStatus((status) => status.state === "error");
 
-  if (state !== "error") {
+  if (!isFailed) {
     return null;
   }
 
@@ -387,13 +390,21 @@ export const Composer = () => {
 
 Wrong:
 
-```tsx no-check
-const modern = useFlag("composer") as boolean;
+```tsx
+import { useFlag } from "@priemskiyyy/prism-react";
+
+export const Composer = () => {
+  const modern = useFlag("composer") as boolean;
+
+  return modern ? <p>New</p> : <p>Classic</p>;
+};
 ```
 
 Correct:
 
-```ts no-check
+```ts
+import type { flags } from "src/flags";
+
 declare module "@priemskiyyy/prism-react" {
   interface Register {
     prism: typeof flags;
