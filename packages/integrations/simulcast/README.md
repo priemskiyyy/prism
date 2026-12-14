@@ -3,6 +3,7 @@
 Refresh Prism from a Simulcast channel.
 
 ```ts
+import { Prism } from "@priemskiyyy/prism";
 import { z } from "zod";
 import { simulcastUpdates } from "@priemskiyyy/prism-simulcast";
 
@@ -13,7 +14,7 @@ const flags = new Prism({
   flags: definitions,
   updates: simulcastUpdates({
     client: realtime,
-    channel: (context) => `organizations:${context.organizationId}:flags`,
+    channel: (context) => `workspaces:${context.workspaceId}:flags`,
     decode: ({ data }) => FlagsChanged.safeParse(data).success,
   }),
 });
