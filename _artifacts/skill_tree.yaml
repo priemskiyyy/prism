@@ -286,11 +286,12 @@ skills:
     domain: tooling
     package: packages/devtools
     path: skills/flag-devtools/SKILL.md
-    description: "Use when adding the Prism devtools panel with
-      @priemskiyyy/prism-devtools: the floating PrismDevtools inspector in React
-      or mounted into any element, the prismDevtoolsPlugin for TanStack
-      Devtools, the embedded PrismDevtoolsPanel, schema-checked overrides, the
-      timeline, unmounting, and keeping the panel out of production bundles."
+    description: "Use when adding a panel to inspect and override Prism feature
+      flags during development with @priemskiyyy/prism-devtools: the floating
+      inspector in React or any framework, a TanStack Devtools plugin, an
+      inspector embedded in your own page, testing a variant locally, and
+      keeping the panel out of production. Not for overrides in tests
+      (test-flags) or overrides in code (prism-runtime)."
     sources:
       - src/index.ts
       - src/react.tsx

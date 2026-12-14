@@ -3,95 +3,95 @@
   "baseline": "71dcef6d50aabbb2ca3cc5ec2aa941be51360475",
   "items": {
     "skill:packages/adapters/http/skills/http-adapter/SKILL.md": {
-      "fingerprint": "d2139e32a791d735f55f6ddb3d3bc3ad25e2aef17ff6dd00838f948d7a94969f",
+      "fingerprint": "67b27b6695b1c24d97d6382bcb233b9d04e1dd9d341fd741753ef983699fabb3",
       "snapshot": {
         "docs/adapters/http.md": "8c419a173fdb2c964ddf87016f33a1615aa58b672c3b589ae98af565fd3fcc39",
-        "packages/adapters/http/skills/http-adapter/SKILL.md": "a3cbef6ea0811267f6872af226852362cb7cc263da03591b5ef5fe7bd5dd07f8",
+        "packages/adapters/http/skills/http-adapter/SKILL.md": "c59ba01b92df39bc8520caa9610ba9c94a33c0cf6c3f2dd9163dd78db58f3ff0",
         "packages/adapters/http/src/http.ts": "4918bff4b69082197a96ca872fbf85e70d15a4dbb90736cd7d5557dc16ae1d4c"
       },
-      "head": "ef1e06cb897f3b2d548880c48e4729ef086757ae",
+      "head": "3a90f3f40d91bfeab90f0a97f7dabea611a99b4e",
       "outcome": "updated",
-      "reason": "Replaced the nested status-code ternary with early returns.",
+      "reason": "Restructured for agent readers: task-language description with a Not for clause, a Rules list, action headings with one when sentence, fenced Wrong and Correct blocks for every CRITICAL and HIGH mistake, and checkable Completion items with a failure action.",
       "evidence": [
-        "Strict fence checker 0 diagnostics; vue-tsc and svelte-check on the skill components pass."
+        "Fact diff against HEAD shows every old fact kept; strict fence checker 128 fences 0 diagnostics; vue-tsc and svelte-check on the extracted components pass; intent validate passes."
       ]
     },
     "skill:packages/adapters/launchdarkly-web/skills/launchdarkly-adapter/SKILL.md": {
-      "fingerprint": "6db491a4c11f71f0440aa70c99075b876a22626de5bb4d632370aa009c48e13a",
+      "fingerprint": "cf4db200aa9d0b793c989d73bfa4b22d0cd1bb0455d93750dc9986ecaf227309",
       "snapshot": {
         "docs/adapters/launchdarkly.md": "c1f1b065cf6d63b282b6b938a4c8f2eb8654cffa7dc48d64d849e818d8a2b1d9",
-        "packages/adapters/launchdarkly-web/skills/launchdarkly-adapter/SKILL.md": "f4222c862ec00e5378e1a25d4fdedadc8467824f318e2dec72bd00b156668f23",
+        "packages/adapters/launchdarkly-web/skills/launchdarkly-adapter/SKILL.md": "b73439c2f7be958a19706f9905c0572677fcf2d1f48108f1dde35baba390baf8",
         "packages/adapters/launchdarkly-web/src/launchdarkly.ts": "18989f6b49a5da3cf5e8abef05aaf8999a8d1fd0307f05e98c946f96bcb50481"
       },
-      "head": "ef1e06cb897f3b2d548880c48e4729ef086757ae",
+      "head": "3a90f3f40d91bfeab90f0a97f7dabea611a99b4e",
       "outcome": "updated",
-      "reason": "Exposure prose points to a details subscription instead of an effect watching hook values.",
+      "reason": "Restructured for agent readers: task-language description with a Not for clause, a Rules list, action headings with one when sentence, fenced Wrong and Correct blocks for every CRITICAL and HIGH mistake, and checkable Completion items with a failure action.",
       "evidence": [
-        "Strict fence checker 0 diagnostics; vue-tsc and svelte-check on the skill components pass."
+        "Fact diff against HEAD shows every old fact kept; strict fence checker 128 fences 0 diagnostics; vue-tsc and svelte-check on the extracted components pass; intent validate passes."
       ]
     },
     "skill:packages/adapters/posthog/skills/posthog-adapter/SKILL.md": {
-      "fingerprint": "e95fafc9d97751526139c8c011a7e51809f8339cfaec4b560b2f90e7a2a77fec",
+      "fingerprint": "cf3bf704112d9cdbee5ef610f2fea71eec896b11962c4b901084e5d7b51acfe6",
       "snapshot": {
         "docs/adapters/posthog.md": "65bd813cc6fb64ec966c66a75f8b44c449ef82ef65b42769701fd5287c44f83d",
-        "packages/adapters/posthog/skills/posthog-adapter/SKILL.md": "4e133c9b8ce490857898edc0a4f302930abe5f269700e5513549e1775d868303",
+        "packages/adapters/posthog/skills/posthog-adapter/SKILL.md": "00f4a2430560339d22ebc682a0c323f2ecdfa1fd2a670914471dfb9cfce37afc",
         "packages/adapters/posthog/src/posthog.ts": "d0910f6d1cd571c3614098d8e6fddaf0038cb09fc41471ea9e35210e283366d7"
       },
-      "head": "ef1e06cb897f3b2d548880c48e4729ef086757ae",
+      "head": "3a90f3f40d91bfeab90f0a97f7dabea611a99b4e",
       "outcome": "updated",
-      "reason": "Derived the sign-in plan type from AppContext; exposure prose points to a details subscription.",
+      "reason": "Restructured for agent readers: task-language description with a Not for clause, a Rules list, action headings with one when sentence, fenced Wrong and Correct blocks for every CRITICAL and HIGH mistake, and checkable Completion items with a failure action.",
       "evidence": [
-        "Strict fence checker 0 diagnostics; vue-tsc and svelte-check on the skill components pass."
+        "Fact diff against HEAD shows every old fact kept; strict fence checker 128 fences 0 diagnostics; vue-tsc and svelte-check on the extracted components pass; intent validate passes."
       ]
     },
     "skill:packages/check/skills/check-provider-flags/SKILL.md": {
-      "fingerprint": "c9b1f9c05941d78810e69d70313e45c82babce2900725ffd9bde764418e16c82",
+      "fingerprint": "a09ddcba7664cf09424ab38c4f366c73eb02dd2536761e39ba74ab339ef74f84",
       "snapshot": {
         "docs/testing.md": "78f75aa06d757707ab2c4540f72c8c4bd5cfd3d1dc41b7ff97d7db5f40b23131",
-        "packages/check/skills/check-provider-flags/SKILL.md": "00a0bfe7bfdcf13dfd8fb63428b0be5fc0721d71f43061628c3af2204905d7eb",
+        "packages/check/skills/check-provider-flags/SKILL.md": "6150a7bc5eabd5ed87bb12c368d4908fe38a8e3ebee75789b1ded3f60f443e40",
         "packages/check/src/index.ts": "6d4f4a9c421faa8c3c85edc4601d755cfbe1b705a15bd5c9364636ac2c361617"
       },
-      "head": "ef1e06cb897f3b2d548880c48e4729ef086757ae",
-      "outcome": "no-change",
-      "reason": "docs/testing.md changed only the component-test queries; the provider check guidance is unaffected.",
+      "head": "3a90f3f40d91bfeab90f0a97f7dabea611a99b4e",
+      "outcome": "updated",
+      "reason": "Restructured for agent readers: task-language description with a Not for clause, a Rules list, action headings with one when sentence, fenced Wrong and Correct blocks for every CRITICAL and HIGH mistake, and checkable Completion items with a failure action.",
       "evidence": [
-        "Diff of docs/testing.md touches the memory and mock adapter examples only."
+        "Fact diff against HEAD shows every old fact kept; strict fence checker 128 fences 0 diagnostics; vue-tsc and svelte-check on the extracted components pass; intent validate passes."
       ]
     },
     "skill:packages/core/skills/declare-flags/SKILL.md": {
-      "fingerprint": "c8f63872424f74c03af1bce593cc138724b6d6e50a119a6b5fff947b9d4ec88e",
+      "fingerprint": "4ec0ffe9409cd4d10c95883388c4f411428dc331832bddab19033bfffbc056c6",
       "snapshot": {
         "docs/flags.md": "4adde17fbdcbfeaa54caff4c8010e9a47cd2c050da6f80b8a1316ee4b7300b66",
         "docs/schemas.md": "6efa0e41096c92cb352ea6b543b7fde6310d0d24d2cfbd29a5c77d4802711fa3",
         "docs/typescript.md": "9654e5e0c1ff19faadfb0657f1eed1a549515a12aac826b519c17f592be7d9a2",
-        "packages/core/skills/declare-flags/SKILL.md": "b1fda7cfb7a44cc85301c7ae8f09875f4bedb2978d36d3594635ee075b74a772",
+        "packages/core/skills/declare-flags/SKILL.md": "3d919a2da591ce166ad141fc5b2d3d7f6dfaf29c30d2bf608ea2f4e066263448",
         "packages/core/src/flag.ts": "92623725e103fd36e435f9f91153f5c128eb038f21aea9faf8e7974bc582a330"
       },
-      "head": "ef1e06cb897f3b2d548880c48e4729ef086757ae",
+      "head": "3a90f3f40d91bfeab90f0a97f7dabea611a99b4e",
       "outcome": "updated",
-      "reason": "Derived read-site parameter types with InferFlag and used satisfies for typed constants.",
+      "reason": "Restructured for agent readers: task-language description with a Not for clause, a Rules list, action headings with one when sentence, fenced Wrong and Correct blocks for every CRITICAL and HIGH mistake, and checkable Completion items with a failure action.",
       "evidence": [
-        "Strict fence checker 0 diagnostics; vue-tsc and svelte-check on the skill components pass."
+        "Fact diff against HEAD shows every old fact kept; strict fence checker 128 fences 0 diagnostics; vue-tsc and svelte-check on the extracted components pass; intent validate passes."
       ]
     },
     "skill:packages/core/skills/migrate-to-prism/SKILL.md": {
-      "fingerprint": "c6c58e94b449c93fa019820580c23ac9283292941ea63bcfe71ca96d1864d49b",
+      "fingerprint": "6474ecc90d3b9042e605e49be6d6e7be93ee2b3b4b9b0ac460ecb17d72d49e95",
       "snapshot": {
         "docs/adapters.md": "6fcccc0fb4de3398376c4dcccaa01459119bd85ab991a9c634b5f0d882841815",
         "docs/adapters/launchdarkly.md": "c1f1b065cf6d63b282b6b938a4c8f2eb8654cffa7dc48d64d849e818d8a2b1d9",
         "docs/adapters/posthog.md": "65bd813cc6fb64ec966c66a75f8b44c449ef82ef65b42769701fd5287c44f83d",
         "docs/react.md": "e56190ff0b9409407c069dcfc672303c36c9fa432cd97060768468441e07ceac",
-        "packages/core/skills/migrate-to-prism/SKILL.md": "e93daea7dba7fbcc00442f912f2267ee06697e9953e9faa3d160eafefdc1cd66"
+        "packages/core/skills/migrate-to-prism/SKILL.md": "2f0c8ba8448446c8d1d50f099220c75a5a4ef859bcfa1518cfe32cf7af5c5052"
       },
-      "head": "ef1e06cb897f3b2d548880c48e4729ef086757ae",
+      "head": "3a90f3f40d91bfeab90f0a97f7dabea611a99b4e",
       "outcome": "updated",
-      "reason": "Exposure example subscribes to the handle's details with an imported tracking call instead of an effect over hook values and a callback prop.",
+      "reason": "Restructured for agent readers: task-language description with a Not for clause, a Rules list, action headings with one when sentence, fenced Wrong and Correct blocks for every CRITICAL and HIGH mistake, and checkable Completion items with a failure action.",
       "evidence": [
-        "Strict fence checker 0 diagnostics; vue-tsc and svelte-check on the skill components pass."
+        "Fact diff against HEAD shows every old fact kept; strict fence checker 128 fences 0 diagnostics; vue-tsc and svelte-check on the extracted components pass; intent validate passes."
       ]
     },
     "skill:packages/core/skills/prism-runtime/SKILL.md": {
-      "fingerprint": "6f6c5aedbe22e9387908de9dd51b1fc4e0a4544b82cacf91b54195007f3e957a",
+      "fingerprint": "8611f8b1a10d5aaa0716467ba7779d0138660a10862361ba566ae72c68bf4508",
       "snapshot": {
         "docs/context.md": "d433296e8dc7b652efe7ab978b6128b5b470b54ddf819a68b21eb6461f4403e3",
         "docs/details.md": "420d5640f301c93af9f63448d60d1d12052d64569c0876ae74b91f7facc3bf41",
@@ -100,131 +100,134 @@
         "docs/runtime.md": "410b191a185ce01e42b21f131dc0206679d606fee3732aa83a4217ddc9094aa1",
         "docs/server-rendering.md": "f9359b9310ec18acf71bd7fcddc569463fc6d01c673bcb165369c033c090d709",
         "docs/updates.md": "048e2f1e2ac9f4717873b0c767f9cd8c1e2883492d3464bf900bb821943b737e",
-        "packages/core/skills/prism-runtime/SKILL.md": "b9beb6bdacf6838ff1657b22350a72f6412a1f466d56671d8163f95148324c4d",
-        "packages/core/skills/prism-runtime/references/errors.md": "270c8bd3bf7e7e9bc287410ef1951467f5e73fa7d85364a6fcd2f580d2c6da99",
-        "packages/core/skills/prism-runtime/references/server-rendering.md": "90be9b8cdf1f98d5ff6ceb84969e2c803c03a9c32f7c01817ac22e7cd662a16a",
+        "packages/core/skills/prism-runtime/SKILL.md": "4824be867ae050ac60aac84c92ef1ee9ed554429c288b327fbf92ef93c36c749",
+        "packages/core/skills/prism-runtime/references/errors.md": "0521299eabb24215a63de220c71b45598918762722d776ab31d2fc26032e7ac9",
+        "packages/core/skills/prism-runtime/references/live-updates.md": "420b3ea9a750b51f340d4aed529208422d3217383d98355eaab176797d2b7b20",
+        "packages/core/skills/prism-runtime/references/server-rendering.md": "b0fa5e1f2cff5a07580301341338a60c275166dc6f6985a01ea6faa1fd448637",
         "packages/core/src/Prism.ts": "3766094be11c0f715c99862ca8c6c694222170b338f473a236f6df7190bf973f"
       },
-      "head": "ef1e06cb897f3b2d548880c48e4729ef086757ae",
+      "head": "3a90f3f40d91bfeab90f0a97f7dabea611a99b4e",
       "outcome": "updated",
-      "reason": "Setup parses the API response; polling mistake no longer mirrors into a module-level let; override result moved to prose; errors reference checks the current status and explains the empty catch; hydration keys use satisfies.",
+      "reason": "Restructured for agent readers: task-language description with a Not for clause, a Rules list, action headings with one when sentence, fenced Wrong and Correct blocks for every CRITICAL and HIGH mistake, and checkable Completion items with a failure action.",
       "evidence": [
-        "Strict fence checker 0 diagnostics; vue-tsc and svelte-check on the skill components pass."
+        "Fact diff against HEAD shows every old fact kept; strict fence checker 128 fences 0 diagnostics; vue-tsc and svelte-check on the extracted components pass; intent validate passes."
       ]
     },
     "skill:packages/core/skills/test-flags/SKILL.md": {
-      "fingerprint": "4516def27ad762ccad46665f9b020d6f4b1d36f6e8cb76084b0430f2335452a5",
+      "fingerprint": "6920e7cee4e90af770b3a9a524006d9046d0e984d93106236a1b31af6184ba1a",
       "snapshot": {
         "docs/adapters/memory.md": "ff845159a6b5e8193051359991325a328bff3461d87a92e74d044948d06a3e1f",
         "docs/testing.md": "78f75aa06d757707ab2c4540f72c8c4bd5cfd3d1dc41b7ff97d7db5f40b23131",
         "packages/adapters/memory/src/memory.ts": "51a882ef953307116949999da44efc62eb9143acef6a69a500daeca93fe59424",
-        "packages/core/skills/test-flags/SKILL.md": "bd6d96426a2d80ab2d3df58d9cfc8d2e2814ef4cad2b330748c95390682282c9",
+        "packages/core/skills/test-flags/SKILL.md": "5fa713e2355ebf024d0040732dc50c95eeee69c0ee08e857af288cd55c28423e",
         "packages/core/src/mock.ts": "5f51a7570384116c7b1a9a2e64dd2f11af5d63d65edf141fcadfbff10d8e7053"
       },
-      "head": "ef1e06cb897f3b2d548880c48e4729ef086757ae",
+      "head": "3a90f3f40d91bfeab90f0a97f7dabea611a99b4e",
       "outcome": "updated",
-      "reason": "Component tests query by role with specific assertions.",
+      "reason": "Restructured for agent readers: task-language description with a Not for clause, a Rules list, action headings with one when sentence, fenced Wrong and Correct blocks for every CRITICAL and HIGH mistake, and checkable Completion items with a failure action.",
       "evidence": [
-        "Strict fence checker 0 diagnostics; vue-tsc and svelte-check on the skill components pass."
+        "Fact diff against HEAD shows every old fact kept; strict fence checker 128 fences 0 diagnostics; vue-tsc and svelte-check on the extracted components pass; intent validate passes."
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
-      "fingerprint": "e14a79e1063d497d9e8aa8cfe7fddd39cb96841de9909aeef2cc71192098c6eb",
+      "fingerprint": "760b52b0bc8bbfa13929f8c1f835cdaea55ccccccf0153309cb467626a1390fc",
       "snapshot": {
         "docs/writing-an-adapter.md": "dc567871809d7772486f5e20a76d6eac5ef9d9fc8cb473b73f92a615de198858",
         "packages/adapters/launchdarkly-web/src/launchdarkly.ts": "18989f6b49a5da3cf5e8abef05aaf8999a8d1fd0307f05e98c946f96bcb50481",
-        "packages/core/skills/write-adapter/SKILL.md": "8e49268f9dc368aa63db32ae9065b5e7fe84c8be32582388f2bbab4e64b19433",
+        "packages/core/skills/write-adapter/SKILL.md": "c655d58c499d3f078f5e8038b91dd78fd8f5d344b7620359ad013894d3459a2b",
         "packages/core/src/createFlagAdapter.ts": "43d1cc05b5f327de75d06e259c366de71d76d152fd3871619281a4f23c0a2158",
         "packages/core/src/testing.ts": "30d5bb12a107dee63e97f510ab1c476eb79e27d58d7c1e18978e9b53e08387c3",
         "packages/core/src/types/FlagAdapter.ts": "52e085d610b20d44ba20c98d283b0e5ee7f6741986412c0a34b0fc6ddab7e65e"
       },
-      "head": "71dcef6d50aabbb2ca3cc5ec2aa941be51360475",
+      "head": "3a90f3f40d91bfeab90f0a97f7dabea611a99b4e",
       "outcome": "updated",
-      "reason": "First batch: 14 skills authored and checked against the package sources",
+      "reason": "Restructured for agent readers: task-language description with a Not for clause, a Rules list, action headings with one when sentence, fenced Wrong and Correct blocks for every CRITICAL and HIGH mistake, and checkable Completion items with a failure action.",
       "evidence": [
-        "Changed: packages/core/skills/write-adapter/SKILL.md at 71dcef6d50aabbb2ca3cc5ec2aa941be51360475"
+        "Fact diff against HEAD shows every old fact kept; strict fence checker 128 fences 0 diagnostics; vue-tsc and svelte-check on the extracted components pass; intent validate passes."
       ]
     },
     "skill:packages/devtools/skills/flag-devtools/SKILL.md": {
-      "fingerprint": "e261705d567bbffb52aa1c77a6e3f0117534ba0eac852b6333a1d920f9472326",
+      "fingerprint": "274ffbc6ff048eb01eca678a5056d45221dea6c91bc5efd0b48ca83d5741e3cf",
       "snapshot": {
         "docs/devtools.md": "161dfe60cbaa4faba9836d04e85d6a3e82200f85b2335ad5b0ca8f6289df472d",
-        "packages/devtools/skills/flag-devtools/SKILL.md": "7133c830a51e47df5915e4a4213dd3472bf31e41369c15a0edd123cef0854848",
+        "packages/devtools/skills/flag-devtools/SKILL.md": "bdd34ea2c5f07ab0bd18c028d360ce3789663b6a8da471b80784a55da961aa8f",
         "packages/devtools/src/index.ts": "93e97e04d4ecad14537801ba64c0c6f5aa17b8c7a6e30a51afd2be55b7e02519",
         "packages/devtools/src/react.tsx": "8df180522422f46456357ba0aec6c7fadce9dc2f25166e50527e24f3f72f1cd8"
       },
-      "head": "71dcef6d50aabbb2ca3cc5ec2aa941be51360475",
+      "head": "3a90f3f40d91bfeab90f0a97f7dabea611a99b4e",
       "outcome": "updated",
-      "reason": "First batch: 14 skills authored and checked against the package sources",
+      "reason": "Restructured for agent readers: task-language description with a Not for clause, a Rules list, action headings with one when sentence, fenced Wrong and Correct blocks for every CRITICAL and HIGH mistake, and checkable Completion items with a failure action.",
       "evidence": [
-        "Changed: docs/devtools.md, packages/devtools/skills/flag-devtools/SKILL.md at 71dcef6d50aabbb2ca3cc5ec2aa941be51360475"
+        "Fact diff against HEAD shows every old fact kept; strict fence checker 128 fences 0 diagnostics; vue-tsc and svelte-check on the extracted components pass; intent validate passes."
       ]
     },
     "skill:packages/react/skills/react-flags/SKILL.md": {
-      "fingerprint": "4ac849d667f3b0149892b1bb1d2d34fe11e61661fd8dab496ff49f1784ec2ea2",
+      "fingerprint": "5aa605467648f22e700f8d2e44fbad9d3d9779cea34f4b1dcea5a82181cd10ff",
       "snapshot": {
         "docs/react-native.md": "bab96ca218dd0fc3fc8de45640f2440e89b7ac7543627684bc4454a9cb5d6da3",
         "docs/react.md": "e56190ff0b9409407c069dcfc672303c36c9fa432cd97060768468441e07ceac",
-        "packages/react/skills/react-flags/SKILL.md": "8badc3e6cd4c9c2125d36b4678f0258aadf6768ef9ad749e633cfd6b29c4b822",
+        "packages/react/skills/react-flags/SKILL.md": "7cd0a912a09d48ee2e3a8c3bceb05cc099dbcd70e1b425384cc0952088b2f8d5",
+        "packages/react/skills/react-flags/references/react-native.md": "83f1c8968bf08e61e3996e5683d6512f1aff113fe0fa2a1d6fa239397b591d72",
+        "packages/react/skills/react-flags/references/swapping-runtimes.md": "487f7d4ad3a450baa3ea1efd86a8921c6bcc97024270c3e1616d89692ee6b36f",
         "packages/react/src/hooks/useFlag.ts": "b7d61c5eab0d7d94bbd5417b34879f3666bea9f65e8bb5506c2d89aa1bc4e54c",
         "packages/react/src/hooks/useFlags.ts": "6a8f14ad5c79fcda82b0b30847844a9534336b5df4d21996ec274346e0028e21",
         "packages/react/src/index.ts": "1785790b9f53c28184c0535dbf010ef28bfecbab0cc205c568d1495f17497f29"
       },
-      "head": "ef1e06cb897f3b2d548880c48e4729ef086757ae",
+      "head": "3a90f3f40d91bfeab90f0a97f7dabea611a99b4e",
       "outcome": "updated",
-      "reason": "Exposure subscribes to the handle's details; runtime swap starts and disposes in the handler; named props types; new mistake for reacting to hook values with an effect.",
+      "reason": "Restructured for agent readers: task-language description with a Not for clause, a Rules list, action headings with one when sentence, fenced Wrong and Correct blocks for every CRITICAL and HIGH mistake, and checkable Completion items with a failure action.",
       "evidence": [
-        "Strict fence checker 0 diagnostics; vue-tsc and svelte-check on the skill components pass."
+        "Fact diff against HEAD shows every old fact kept; strict fence checker 128 fences 0 diagnostics; vue-tsc and svelte-check on the extracted components pass; intent validate passes."
       ]
     },
     "skill:packages/solid/skills/solid-flags/SKILL.md": {
-      "fingerprint": "bbe45b90ad470515e8c210f7ae8f474566e9d1347ec34dcf6ca75c9bfd6402ba",
+      "fingerprint": "c7c16289be81de342549f9c571e6727482bfc34284744273c8df0aa8389ef50a",
       "snapshot": {
         "docs/solid.md": "51ce62f440a51d0bd36cbbb1bbb4b72904ec38cca5c8308619ed57b3fa5bd710",
-        "packages/solid/skills/solid-flags/SKILL.md": "e7437b530e3d6029f06827ac620277fbca5084f8f4533ca7fc28aeff1dc8bb23",
+        "packages/solid/skills/solid-flags/SKILL.md": "f865cf77b6b295dbc5b46fb093796b5a139b6d5b380c3141bf8508871be56b38",
         "packages/solid/src/index.ts": "b22f9d390f326564cafee84415a4e08cb63032bc71855d64ee0a159497806387"
       },
-      "head": "ef1e06cb897f3b2d548880c48e4729ef086757ae",
+      "head": "3a90f3f40d91bfeab90f0a97f7dabea611a99b4e",
       "outcome": "updated",
-      "reason": "Three-branch render uses Switch/Match; named props types.",
+      "reason": "Restructured for agent readers: task-language description with a Not for clause, a Rules list, action headings with one when sentence, fenced Wrong and Correct blocks for every CRITICAL and HIGH mistake, and checkable Completion items with a failure action.",
       "evidence": [
-        "Strict fence checker 0 diagnostics; vue-tsc and svelte-check on the skill components pass."
+        "Fact diff against HEAD shows every old fact kept; strict fence checker 128 fences 0 diagnostics; vue-tsc and svelte-check on the extracted components pass; intent validate passes."
       ]
     },
     "skill:packages/svelte/skills/svelte-flags/SKILL.md": {
-      "fingerprint": "1f12bbd821676f2315eca3ecd78aa6e9e77982a677a383b015c3ccfaffacc4b2",
+      "fingerprint": "4f00a0bc563fb9a748d213c275aa0dd548bd15da21d4a56b8c227368b195d8ec",
       "snapshot": {
         "docs/svelte.md": "889808c5ad84221fea9dd3aca5417be5768ee0a818304a6fac0fabff428e0009",
-        "packages/svelte/skills/svelte-flags/SKILL.md": "120f6dba56eb72b59fe7c93ba992813ca64e30954bde51cad62ccc421ba47ddd",
+        "packages/svelte/skills/svelte-flags/SKILL.md": "72264c367e3dc67104ad098ee519ca8e08f60142e0d1a3fe460da7d7cad5c9bb",
         "packages/svelte/src/index.ts": "23f45eac41b24b2330173bb5948b251b0baa36626e572798f8e89ebce39fb019"
       },
-      "head": "ef1e06cb897f3b2d548880c48e4729ef086757ae",
+      "head": "3a90f3f40d91bfeab90f0a97f7dabea611a99b4e",
       "outcome": "updated",
-      "reason": "Named the props type.",
+      "reason": "Restructured for agent readers: task-language description with a Not for clause, a Rules list, action headings with one when sentence, fenced Wrong and Correct blocks for every CRITICAL and HIGH mistake, and checkable Completion items with a failure action.",
       "evidence": [
-        "Strict fence checker 0 diagnostics; vue-tsc and svelte-check on the skill components pass."
+        "Fact diff against HEAD shows every old fact kept; strict fence checker 128 fences 0 diagnostics; vue-tsc and svelte-check on the extracted components pass; intent validate passes."
       ]
     },
     "skill:packages/vue/skills/vue-flags/SKILL.md": {
-      "fingerprint": "64fa3365d6667ae9f2d702c5d25af1126999617396da8ed357028d8a7ffaa627",
+      "fingerprint": "8da837dee0ea941d800bb0ff4a777815d77f243beb8135691193225b559ac12b",
       "snapshot": {
         "docs/vue.md": "8ac6336307e6901bb00f683ab50288bc7e92e6f06be056614d8537e1ae08678e",
-        "packages/vue/skills/vue-flags/SKILL.md": "686c43c89480bb99e89aee6c430076d2d6437cc8f379a64aced8928303cd0577",
+        "packages/vue/skills/vue-flags/SKILL.md": "b02c2f63557cabbc77c5860a76a14cdb3807f58e623056b0430298e98fc6a9ea",
         "packages/vue/src/index.ts": "4c7c2ec8268f62a32e045cc3578c9aee2cd79a8791829f688d6210509a720cf6"
       },
-      "head": "ef1e06cb897f3b2d548880c48e4729ef086757ae",
+      "head": "3a90f3f40d91bfeab90f0a97f7dabea611a99b4e",
       "outcome": "updated",
-      "reason": "Single-use composables became components with named props types.",
+      "reason": "Restructured for agent readers: task-language description with a Not for clause, a Rules list, action headings with one when sentence, fenced Wrong and Correct blocks for every CRITICAL and HIGH mistake, and checkable Completion items with a failure action.",
       "evidence": [
-        "Strict fence checker 0 diagnostics; vue-tsc and svelte-check on the skill components pass."
+        "Fact diff against HEAD shows every old fact kept; strict fence checker 128 fences 0 diagnostics; vue-tsc and svelte-check on the extracted components pass; intent validate passes."
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "2352742c06c5d6b35027664a28075080220da6d1d7044a9db421f44d3c824837",
+      "fingerprint": "e9f2639386d371a9c77a492c8ee4b5e30abaa2d3a946c776d212f040bccea66c",
       "snapshot": {
         "_artifacts/domain_map.yaml": "ec4e4219c374b72a7034bcfc2ec24542b41a3537a56a659cf5ef2c5fc15404a8",
         "_artifacts/skill_spec.md": "a117b9587c0ec78bfb1eb1f24db76b6d78a02178a69aa3190e4ab24d85a1651c",
-        "_artifacts/skill_tree.yaml": "ae6a71f39715c77deb34a15ac68da8a2474dbcc39337d33d889a60020205470d",
+        "_artifacts/skill_tree.yaml": "a5b883ace66e3cad91ba244be288518e9aa0bcffaa232e710485aa31dc81adce",
         "docs/adapters.md": "6fcccc0fb4de3398376c4dcccaa01459119bd85ab991a9c634b5f0d882841815",
         "docs/adapters/http.md": "8c419a173fdb2c964ddf87016f33a1615aa58b672c3b589ae98af565fd3fcc39",
         "docs/adapters/launchdarkly.md": "c1f1b065cf6d63b282b6b938a4c8f2eb8654cffa7dc48d64d849e818d8a2b1d9",
@@ -248,46 +251,51 @@
         "docs/updates.md": "048e2f1e2ac9f4717873b0c767f9cd8c1e2883492d3464bf900bb821943b737e",
         "docs/vue.md": "8ac6336307e6901bb00f683ab50288bc7e92e6f06be056614d8537e1ae08678e",
         "docs/writing-an-adapter.md": "dc567871809d7772486f5e20a76d6eac5ef9d9fc8cb473b73f92a615de198858",
-        "packages/adapters/http/skills/http-adapter/SKILL.md": "a3cbef6ea0811267f6872af226852362cb7cc263da03591b5ef5fe7bd5dd07f8",
+        "packages/adapters/http/skills/http-adapter/SKILL.md": "c59ba01b92df39bc8520caa9610ba9c94a33c0cf6c3f2dd9163dd78db58f3ff0",
         "packages/adapters/http/src/http.ts": "4918bff4b69082197a96ca872fbf85e70d15a4dbb90736cd7d5557dc16ae1d4c",
-        "packages/adapters/launchdarkly-web/skills/launchdarkly-adapter/SKILL.md": "f4222c862ec00e5378e1a25d4fdedadc8467824f318e2dec72bd00b156668f23",
+        "packages/adapters/launchdarkly-web/skills/launchdarkly-adapter/SKILL.md": "b73439c2f7be958a19706f9905c0572677fcf2d1f48108f1dde35baba390baf8",
         "packages/adapters/launchdarkly-web/src/launchdarkly.ts": "18989f6b49a5da3cf5e8abef05aaf8999a8d1fd0307f05e98c946f96bcb50481",
         "packages/adapters/memory/src/memory.ts": "51a882ef953307116949999da44efc62eb9143acef6a69a500daeca93fe59424",
-        "packages/adapters/posthog/skills/posthog-adapter/SKILL.md": "4e133c9b8ce490857898edc0a4f302930abe5f269700e5513549e1775d868303",
+        "packages/adapters/posthog/skills/posthog-adapter/SKILL.md": "00f4a2430560339d22ebc682a0c323f2ecdfa1fd2a670914471dfb9cfce37afc",
         "packages/adapters/posthog/src/posthog.ts": "d0910f6d1cd571c3614098d8e6fddaf0038cb09fc41471ea9e35210e283366d7",
-        "packages/check/skills/check-provider-flags/SKILL.md": "00a0bfe7bfdcf13dfd8fb63428b0be5fc0721d71f43061628c3af2204905d7eb",
+        "packages/check/skills/check-provider-flags/SKILL.md": "6150a7bc5eabd5ed87bb12c368d4908fe38a8e3ebee75789b1ded3f60f443e40",
         "packages/check/src/index.ts": "6d4f4a9c421faa8c3c85edc4601d755cfbe1b705a15bd5c9364636ac2c361617",
-        "packages/core/skills/declare-flags/SKILL.md": "b1fda7cfb7a44cc85301c7ae8f09875f4bedb2978d36d3594635ee075b74a772",
-        "packages/core/skills/migrate-to-prism/SKILL.md": "e93daea7dba7fbcc00442f912f2267ee06697e9953e9faa3d160eafefdc1cd66",
-        "packages/core/skills/prism-runtime/SKILL.md": "b9beb6bdacf6838ff1657b22350a72f6412a1f466d56671d8163f95148324c4d",
-        "packages/core/skills/prism-runtime/references/errors.md": "270c8bd3bf7e7e9bc287410ef1951467f5e73fa7d85364a6fcd2f580d2c6da99",
-        "packages/core/skills/prism-runtime/references/server-rendering.md": "90be9b8cdf1f98d5ff6ceb84969e2c803c03a9c32f7c01817ac22e7cd662a16a",
-        "packages/core/skills/test-flags/SKILL.md": "bd6d96426a2d80ab2d3df58d9cfc8d2e2814ef4cad2b330748c95390682282c9",
-        "packages/core/skills/write-adapter/SKILL.md": "8e49268f9dc368aa63db32ae9065b5e7fe84c8be32582388f2bbab4e64b19433",
+        "packages/core/skills/declare-flags/SKILL.md": "3d919a2da591ce166ad141fc5b2d3d7f6dfaf29c30d2bf608ea2f4e066263448",
+        "packages/core/skills/migrate-to-prism/SKILL.md": "2f0c8ba8448446c8d1d50f099220c75a5a4ef859bcfa1518cfe32cf7af5c5052",
+        "packages/core/skills/prism-runtime/SKILL.md": "4824be867ae050ac60aac84c92ef1ee9ed554429c288b327fbf92ef93c36c749",
+        "packages/core/skills/prism-runtime/references/errors.md": "0521299eabb24215a63de220c71b45598918762722d776ab31d2fc26032e7ac9",
+        "packages/core/skills/prism-runtime/references/live-updates.md": "420b3ea9a750b51f340d4aed529208422d3217383d98355eaab176797d2b7b20",
+        "packages/core/skills/prism-runtime/references/server-rendering.md": "b0fa5e1f2cff5a07580301341338a60c275166dc6f6985a01ea6faa1fd448637",
+        "packages/core/skills/test-flags/SKILL.md": "5fa713e2355ebf024d0040732dc50c95eeee69c0ee08e857af288cd55c28423e",
+        "packages/core/skills/write-adapter/SKILL.md": "c655d58c499d3f078f5e8038b91dd78fd8f5d344b7620359ad013894d3459a2b",
         "packages/core/src/Prism.ts": "3766094be11c0f715c99862ca8c6c694222170b338f473a236f6df7190bf973f",
         "packages/core/src/createFlagAdapter.ts": "43d1cc05b5f327de75d06e259c366de71d76d152fd3871619281a4f23c0a2158",
         "packages/core/src/flag.ts": "92623725e103fd36e435f9f91153f5c128eb038f21aea9faf8e7974bc582a330",
         "packages/core/src/mock.ts": "5f51a7570384116c7b1a9a2e64dd2f11af5d63d65edf141fcadfbff10d8e7053",
         "packages/core/src/testing.ts": "30d5bb12a107dee63e97f510ab1c476eb79e27d58d7c1e18978e9b53e08387c3",
         "packages/core/src/types/FlagAdapter.ts": "52e085d610b20d44ba20c98d283b0e5ee7f6741986412c0a34b0fc6ddab7e65e",
-        "packages/devtools/skills/flag-devtools/SKILL.md": "7133c830a51e47df5915e4a4213dd3472bf31e41369c15a0edd123cef0854848",
+        "packages/devtools/skills/flag-devtools/SKILL.md": "bdd34ea2c5f07ab0bd18c028d360ce3789663b6a8da471b80784a55da961aa8f",
         "packages/devtools/src/index.ts": "93e97e04d4ecad14537801ba64c0c6f5aa17b8c7a6e30a51afd2be55b7e02519",
         "packages/devtools/src/react.tsx": "8df180522422f46456357ba0aec6c7fadce9dc2f25166e50527e24f3f72f1cd8",
-        "packages/react/skills/react-flags/SKILL.md": "8badc3e6cd4c9c2125d36b4678f0258aadf6768ef9ad749e633cfd6b29c4b822",
+        "packages/react/skills/react-flags/SKILL.md": "7cd0a912a09d48ee2e3a8c3bceb05cc099dbcd70e1b425384cc0952088b2f8d5",
+        "packages/react/skills/react-flags/references/react-native.md": "83f1c8968bf08e61e3996e5683d6512f1aff113fe0fa2a1d6fa239397b591d72",
+        "packages/react/skills/react-flags/references/swapping-runtimes.md": "487f7d4ad3a450baa3ea1efd86a8921c6bcc97024270c3e1616d89692ee6b36f",
         "packages/react/src/hooks/useFlag.ts": "b7d61c5eab0d7d94bbd5417b34879f3666bea9f65e8bb5506c2d89aa1bc4e54c",
         "packages/react/src/hooks/useFlags.ts": "6a8f14ad5c79fcda82b0b30847844a9534336b5df4d21996ec274346e0028e21",
         "packages/react/src/index.ts": "1785790b9f53c28184c0535dbf010ef28bfecbab0cc205c568d1495f17497f29",
-        "packages/solid/skills/solid-flags/SKILL.md": "e7437b530e3d6029f06827ac620277fbca5084f8f4533ca7fc28aeff1dc8bb23",
+        "packages/solid/skills/solid-flags/SKILL.md": "f865cf77b6b295dbc5b46fb093796b5a139b6d5b380c3141bf8508871be56b38",
         "packages/solid/src/index.ts": "b22f9d390f326564cafee84415a4e08cb63032bc71855d64ee0a159497806387",
-        "packages/svelte/skills/svelte-flags/SKILL.md": "120f6dba56eb72b59fe7c93ba992813ca64e30954bde51cad62ccc421ba47ddd",
+        "packages/svelte/skills/svelte-flags/SKILL.md": "72264c367e3dc67104ad098ee519ca8e08f60142e0d1a3fe460da7d7cad5c9bb",
         "packages/svelte/src/index.ts": "23f45eac41b24b2330173bb5948b251b0baa36626e572798f8e89ebce39fb019",
-        "packages/vue/skills/vue-flags/SKILL.md": "686c43c89480bb99e89aee6c430076d2d6437cc8f379a64aced8928303cd0577",
+        "packages/vue/skills/vue-flags/SKILL.md": "b02c2f63557cabbc77c5860a76a14cdb3807f58e623056b0430298e98fc6a9ea",
         "packages/vue/src/index.ts": "4c7c2ec8268f62a32e045cc3578c9aee2cd79a8791829f688d6210509a720cf6"
       },
-      "head": "ef1e06cb897f3b2d548880c48e4729ef086757ae",
+      "head": "3a90f3f40d91bfeab90f0a97f7dabea611a99b4e",
       "outcome": "updated",
-      "reason": "Style audit of skill examples and the matching docs examples.",
-      "evidence": ["Skill and docs diffs in this change."]
+      "reason": "Synced skill_tree.yaml with the rewritten SKILL.md descriptions through intent maintainer sync, and declared the new reference files (prism-runtime live-updates, react-flags react-native and swapping-runtimes).",
+      "evidence": [
+        "intent maintainer sync reports 0 files to sync; intent maintainer validate passes for 14 skill files."
+      ]
     },
     "source:CONTRIBUTING.md": {
       "fingerprint": "349e6518d2b6ed7c4ed2da973d1a588e5dc05d12f7eca7fe8dc96c35e55f454e",
