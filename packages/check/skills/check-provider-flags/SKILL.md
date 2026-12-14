@@ -135,13 +135,13 @@ test.skipIf(apiKey === undefined)(
 
 Wrong:
 
-```ts no-check
+```ts
 const apiKey = process.env.VITE_LAUNCHDARKLY_CLIENT_SIDE_ID;
 ```
 
 Correct:
 
-```ts no-check
+```ts
 const apiKey = process.env.LAUNCHDARKLY_API_KEY;
 ```
 
@@ -151,9 +151,11 @@ The LaunchDarkly client-side ID and the PostHog project key (`phc_…`) cannot l
 
 Wrong:
 
-```ts no-check
+```ts
+import { postHogFlags } from "@priemskiyyy/prism-check";
+
 const providerFlags = await postHogFlags({
-  apiKey,
+  apiKey: process.env.POSTHOG_PERSONAL_API_KEY ?? "",
   projectId: "12345",
   resources: { "new-composer": { flag: "new-composer", select: "enabled" } },
 });
@@ -161,11 +163,12 @@ const providerFlags = await postHogFlags({
 
 Correct:
 
-```ts no-check
+```ts
+import { postHogFlags } from "@priemskiyyy/prism-check";
 import { resources } from "src/posthogResources";
 
 const providerFlags = await postHogFlags({
-  apiKey,
+  apiKey: process.env.POSTHOG_PERSONAL_API_KEY ?? "",
   projectId: "12345",
   resources,
 });
@@ -177,13 +180,21 @@ Copying the PostHog resources into the test lets the check pass while the adapte
 
 Wrong:
 
-```ts no-check
+```ts
+import { vi } from "vitest";
+
 vi.stubGlobal("fetch", async () => Response.json({ items: [] }));
 ```
 
 Correct:
 
-```ts no-check
+```ts
+import { checkFlags, launchDarklyFlags } from "@priemskiyyy/prism-check";
+import { expect, test } from "vitest";
+import { definitions } from "src/flags";
+
+const apiKey = process.env.LAUNCHDARKLY_API_KEY;
+
 test.skipIf(apiKey === undefined)(
   "LaunchDarkly serves every declared flag",
   async () => {
