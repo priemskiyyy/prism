@@ -105,11 +105,14 @@ Create stores at the top of the script, while the component initializes. Stores 
 ### Keys from props
 
 ```svelte
+<!-- src/FlagBadge.svelte -->
 <script lang="ts">
   import { flagDetailsStore, getPrism } from "@priemskiyyy/prism-svelte";
   import type { RegisteredKey } from "@priemskiyyy/prism-svelte";
 
-  let { flagKey }: { flagKey: RegisteredKey } = $props();
+  type FlagBadgeProps = { flagKey: RegisteredKey };
+
+  let { flagKey }: FlagBadgeProps = $props();
 
   const flags = getPrism();
   const details = $derived(flagDetailsStore(flags.flag(flagKey)));
