@@ -752,6 +752,66 @@
       "evidence": [
         "Changed: scripts/verify-release.mjs at 75cfaacbfa39c681c20a13ce78b32dab038567fe"
       ]
+    },
+    "source:docs/examples.md": {
+      "fingerprint": "279cfbcf091289cf2dda1d5c909a02d0d8e01b506b9cc9716a374abfeecec326",
+      "snapshot": {
+        "docs/examples.md": "0580bff33046ae60e2f2ab8919b9a38a413d140b33f6b0b6269bac89587f21c3"
+      },
+      "head": "31ee6f61e0b62e6be225efb389f3de359c97bfbb",
+      "outcome": "no-change",
+      "reason": "The hosted demo shows its devtools in TanStack Devtools; no skill guidance changes.",
+      "evidence": [
+        "Changed: docs/examples.md at 31ee6f61e0b62e6be225efb389f3de359c97bfbb"
+      ]
+    },
+    "source:examples/courier.spec.ts": {
+      "fingerprint": "b8aa0c8ffaa82a37267c4da6936364c38c7e6af5b711b17205e28a50c61e1b63",
+      "snapshot": {
+        "examples/courier.spec.ts": "1efab08635d1053880f0f18ceecb8c98f859b67c3d5f9507535314f2ad929658"
+      },
+      "head": "31ee6f61e0b62e6be225efb389f3de359c97bfbb",
+      "outcome": "no-change",
+      "reason": "The hosted demo shows its devtools in TanStack Devtools; no skill guidance changes.",
+      "evidence": [
+        "Changed: examples/courier.spec.ts at 31ee6f61e0b62e6be225efb389f3de359c97bfbb"
+      ]
+    },
+    "source:examples/frameworks.spec.ts": {
+      "fingerprint": "2b975f588bda7325b582394d1b87ffd9e5d92aef1c7434a05226a076df5a676f",
+      "snapshot": {
+        "examples/frameworks.spec.ts": "a279810c1a5feedf80614c7767243277574b9a86d37f5c3795adc1c8a0da7894"
+      },
+      "head": "31ee6f61e0b62e6be225efb389f3de359c97bfbb",
+      "outcome": "no-change",
+      "reason": "The hosted demo shows its devtools in TanStack Devtools; no skill guidance changes.",
+      "evidence": [
+        "Changed: examples/frameworks.spec.ts at 31ee6f61e0b62e6be225efb389f3de359c97bfbb"
+      ]
+    },
+    "source:examples/react/src/Application.tsx": {
+      "fingerprint": "903b06359c3b481db4a93ffd0130e1a84b92359d23b66dd64e4148e897ee1e3a",
+      "snapshot": {
+        "examples/react/src/Application.tsx": "cbaf443d756509d41890dd7d3bfb463f995e831493856ba4d02d70c47aa14ac4"
+      },
+      "head": "31ee6f61e0b62e6be225efb389f3de359c97bfbb",
+      "outcome": "no-change",
+      "reason": "The hosted demo shows its devtools in TanStack Devtools; no skill guidance changes.",
+      "evidence": [
+        "Changed: examples/react/src/Application.tsx at 31ee6f61e0b62e6be225efb389f3de359c97bfbb"
+      ]
+    },
+    "source:vitest.config.ts": {
+      "fingerprint": "aed183fa7641e7ad454a8c8ae8ce6e563dab8e2e381f3eac0b050f61c55fafdf",
+      "snapshot": {
+        "vitest.config.ts": "b254f1aaa76d5d279c26860bc835ba5d09d5059a9df58ce63e586212a59371f9"
+      },
+      "head": "31ee6f61e0b62e6be225efb389f3de359c97bfbb",
+      "outcome": "no-change",
+      "reason": "The hosted demo shows its devtools in TanStack Devtools; no skill guidance changes.",
+      "evidence": [
+        "Changed: vitest.config.ts at 31ee6f61e0b62e6be225efb389f3de359c97bfbb"
+      ]
     }
   }
 }
