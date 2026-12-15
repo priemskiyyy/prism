@@ -53,7 +53,7 @@ The React example is a guided page with five sections:
 4. **Break the flag service.** Change rollout rules, publish a maintenance notice, corrupt a payload, add latency, fail a request or go offline, and watch the request log.
 5. **Watch it happen.** A timeline of status changes and flag updates as the runtime publishes them.
 
-Every provider runs inside the page against the same simulated backend, so the demo needs no account and sends nothing over the network. The demo includes TanStack Devtools with the Prism plugin, opened from the button in the corner.
+Every provider runs inside the page against the same simulated backend, so the demo needs no account and sends nothing over the network. The demo includes the Prism devtools panel, opened from the launcher in the bottom-right corner, and the same panel as a tab in TanStack Devtools, opened from the button in the bottom-left corner.
 
 ![The Prism devtools panel docked at the bottom of the page](/images/screenshots/devtools.png)
 
