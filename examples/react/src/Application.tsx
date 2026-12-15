@@ -1,5 +1,8 @@
 import type React from "react";
-import { prismDevtoolsPlugin } from "@priemskiyyy/prism-devtools/react";
+import {
+  PrismDevtools,
+  prismDevtoolsPlugin,
+} from "@priemskiyyy/prism-devtools/react";
 import { PrismProvider } from "@priemskiyyy/prism-react";
 import { TanStackDevtools } from "@tanstack/react-devtools";
 import { useEffect, useState } from "react";
@@ -152,6 +155,8 @@ export const Application: React.FunctionComponent<ApplicationProps> = ({
         </Section>
       </main>
       <Footer />
+      <PrismDevtools flags={runtime.flags} definitions={courierFlags} />
+      {/* The Prism launcher holds the bottom-right corner, so the TanStack trigger takes the bottom-left one. */}
       <TanStackDevtools
         plugins={[
           prismDevtoolsPlugin({
@@ -159,6 +164,7 @@ export const Application: React.FunctionComponent<ApplicationProps> = ({
             definitions: courierFlags,
           }),
         ]}
+        config={{ triggerMode: "fixed", position: "bottom-left" }}
       />
     </PrismProvider>
   );
