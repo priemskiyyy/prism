@@ -754,27 +754,27 @@
       ]
     },
     "source:docs/examples.md": {
-      "fingerprint": "279cfbcf091289cf2dda1d5c909a02d0d8e01b506b9cc9716a374abfeecec326",
+      "fingerprint": "f54d56bd7d283d683f65daf168384e7298defffd6ce7e98ccf5d63bd269cef07",
       "snapshot": {
-        "docs/examples.md": "0580bff33046ae60e2f2ab8919b9a38a413d140b33f6b0b6269bac89587f21c3"
+        "docs/examples.md": "7796f9c2024d3b54d804b626a0e0f25bb5236b8f923701d5b9ba89dafb727b57"
       },
-      "head": "31ee6f61e0b62e6be225efb389f3de359c97bfbb",
+      "head": "29fb6dd8eaab3d5710c42d0d1a88a128eb56be6e",
       "outcome": "no-change",
-      "reason": "The hosted demo shows its devtools in TanStack Devtools; no skill guidance changes.",
+      "reason": "The hosted demo shows the standalone Prism panel beside TanStack Devtools; no skill guidance changes.",
       "evidence": [
-        "Changed: docs/examples.md at 31ee6f61e0b62e6be225efb389f3de359c97bfbb"
+        "Changed: docs/examples.md at 29fb6dd8eaab3d5710c42d0d1a88a128eb56be6e"
       ]
     },
     "source:examples/courier.spec.ts": {
-      "fingerprint": "b8aa0c8ffaa82a37267c4da6936364c38c7e6af5b711b17205e28a50c61e1b63",
+      "fingerprint": "36b12762cec5eb2d0ebf1a32ce3f8e2cc185d80261e3bcab99f07b05dbcae7c6",
       "snapshot": {
-        "examples/courier.spec.ts": "1efab08635d1053880f0f18ceecb8c98f859b67c3d5f9507535314f2ad929658"
+        "examples/courier.spec.ts": "8e72999e51d37a1d5f5cbea64ecdd70c5f86b91cbeac79c54fdc3c75e659e9c1"
       },
-      "head": "31ee6f61e0b62e6be225efb389f3de359c97bfbb",
+      "head": "29fb6dd8eaab3d5710c42d0d1a88a128eb56be6e",
       "outcome": "no-change",
-      "reason": "The hosted demo shows its devtools in TanStack Devtools; no skill guidance changes.",
+      "reason": "The hosted demo shows the standalone Prism panel beside TanStack Devtools; no skill guidance changes.",
       "evidence": [
-        "Changed: examples/courier.spec.ts at 31ee6f61e0b62e6be225efb389f3de359c97bfbb"
+        "Changed: examples/courier.spec.ts at 29fb6dd8eaab3d5710c42d0d1a88a128eb56be6e"
       ]
     },
     "source:examples/frameworks.spec.ts": {
@@ -790,15 +790,15 @@
       ]
     },
     "source:examples/react/src/Application.tsx": {
-      "fingerprint": "903b06359c3b481db4a93ffd0130e1a84b92359d23b66dd64e4148e897ee1e3a",
+      "fingerprint": "734ef354b8ad6eda6482aaf251e24430ac6fb09cb2959e0ebfd663d598817a08",
       "snapshot": {
-        "examples/react/src/Application.tsx": "cbaf443d756509d41890dd7d3bfb463f995e831493856ba4d02d70c47aa14ac4"
+        "examples/react/src/Application.tsx": "d3fca8ea8f46eabf5900fccba1a38be634def8c9921448636b64099d3d9c79a7"
       },
-      "head": "31ee6f61e0b62e6be225efb389f3de359c97bfbb",
+      "head": "29fb6dd8eaab3d5710c42d0d1a88a128eb56be6e",
       "outcome": "no-change",
-      "reason": "The hosted demo shows its devtools in TanStack Devtools; no skill guidance changes.",
+      "reason": "The hosted demo shows the standalone Prism panel beside TanStack Devtools; no skill guidance changes.",
       "evidence": [
-        "Changed: examples/react/src/Application.tsx at 31ee6f61e0b62e6be225efb389f3de359c97bfbb"
+        "Changed: examples/react/src/Application.tsx at 29fb6dd8eaab3d5710c42d0d1a88a128eb56be6e"
       ]
     },
     "source:vitest.config.ts": {
