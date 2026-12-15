@@ -131,11 +131,15 @@ export default defineConfig({
             src: source("./examples/react/src"),
             "examples/shared": source("./examples/shared"),
           },
+          conditions: ["browser"],
         },
         test: {
           name: "example-react",
           include: ["examples/react/src/**/*.test.{ts,tsx}"],
           environment: "jsdom",
+          server: {
+            deps: { inline: [/solid-js/, /@tanstack\/(react-)?devtools/] },
+          },
         },
       },
       {

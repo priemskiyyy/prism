@@ -1,6 +1,7 @@
 import type React from "react";
-import { PrismDevtools } from "@priemskiyyy/prism-devtools/react";
+import { prismDevtoolsPlugin } from "@priemskiyyy/prism-devtools/react";
 import { PrismProvider } from "@priemskiyyy/prism-react";
+import { TanStackDevtools } from "@tanstack/react-devtools";
 import { useEffect, useState } from "react";
 import { INITIAL_MEMBERSHIP } from "examples/shared/courier/constants/initialMembership";
 import { findMembership } from "examples/shared/courier/directory/findMembership";
@@ -151,7 +152,14 @@ export const Application: React.FunctionComponent<ApplicationProps> = ({
         </Section>
       </main>
       <Footer />
-      <PrismDevtools flags={runtime.flags} definitions={courierFlags} />
+      <TanStackDevtools
+        plugins={[
+          prismDevtoolsPlugin({
+            flags: runtime.flags,
+            definitions: courierFlags,
+          }),
+        ]}
+      />
     </PrismProvider>
   );
 };

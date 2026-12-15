@@ -68,4 +68,37 @@ for (const { name, url } of PORTS) {
     ).toBe(false);
     expect(errors).toEqual([]);
   });
+
+  test(`${name} resizes the devtools panel from its free edge`, async ({
+    page,
+  }) => {
+    const errors = await open(page, url, 1280);
+
+    await page
+      .getByRole("button", { name: "Open Prism devtools", exact: true })
+      .click();
+
+    const devtools = page.getByRole("region", {
+      name: "Prism devtools",
+      exact: true,
+    });
+
+    const handle = devtools.getByRole("separator", { name: "Resize devtools" });
+    const before = await devtools.boundingBox();
+    const grip = await handle.boundingBox();
+
+    if (before === null || grip === null) {
+      throw new Error("Expected the devtools panel to be visible.");
+    }
+
+    await page.mouse.move(grip.x + grip.width / 2, grip.y + grip.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(grip.x + grip.width / 2, grip.y - 120, { steps: 6 });
+    await page.mouse.up();
+
+    const after = await devtools.boundingBox();
+
+    expect(after?.height).toBeGreaterThan(before.height + 100);
+    expect(errors).toEqual([]);
+  });
 }
