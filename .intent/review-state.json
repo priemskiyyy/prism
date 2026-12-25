@@ -45,17 +45,17 @@
       ]
     },
     "skill:packages/check/skills/check-provider-flags/SKILL.md": {
-      "fingerprint": "8c4515822c6fc4d7886575e0fa63320fe3b730a64a5ec70ee9c51c2254422daa",
+      "fingerprint": "e0a0814339e5bebd98622eb95720b4252717de541c8851db5cb84f27bce42de1",
       "snapshot": {
         "docs/testing.md": "21ff3b8f506741e9bd65e78ba493e94d63113c8228fa52a5e732452106190e32",
-        "packages/check/skills/check-provider-flags/SKILL.md": "ba22be19560c3952f086fa3e29d4470bf293058df8ab8d0685307988e3399bff",
+        "packages/check/skills/check-provider-flags/SKILL.md": "2c3c76ed046b21b6610add64874193cb7a5efd7ebbe0319fc9eb07b35ff15dd1",
         "packages/check/src/index.ts": "6d4f4a9c421faa8c3c85edc4601d755cfbe1b705a15bd5c9364636ac2c361617"
       },
-      "head": "df1ac33778f11b2e8bb6b3c8d16ea4ae36e688e7",
+      "head": "6a9d1d143c41b0060c7e715e59d8c98f1a63bf91",
       "outcome": "no-change",
-      "reason": "Documentation examples now compile: imports, literal placeholders and whole functions; the guidance is unchanged",
+      "reason": "The skill of prism-check only names its new version. The command and what it checks are the same.",
       "evidence": [
-        "node scripts/verify-snippets.mjs: 335 snippets compile across 77 files; intent maintainer validate passes"
+        "Changed: packages/check/skills/check-provider-flags/SKILL.md at 6a9d1d143c41b0060c7e715e59d8c98f1a63bf91"
       ]
     },
     "skill:packages/core/skills/declare-flags/SKILL.md": {
@@ -223,7 +223,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "dfd4d4817f122e2a52c89f325a9f04d14237d9ed8c0a676fdd2365cc0481d896",
+      "fingerprint": "e5b39640532c9f753b824b6a7319c75f0e5067aa784b8df624866867159d8343",
       "snapshot": {
         "_artifacts/domain_map.yaml": "ec4e4219c374b72a7034bcfc2ec24542b41a3537a56a659cf5ef2c5fc15404a8",
         "_artifacts/skill_spec.md": "a117b9587c0ec78bfb1eb1f24db76b6d78a02178a69aa3190e4ab24d85a1651c",
@@ -258,7 +258,7 @@
         "packages/adapters/memory/src/memory.ts": "51a882ef953307116949999da44efc62eb9143acef6a69a500daeca93fe59424",
         "packages/adapters/posthog/skills/posthog-adapter/SKILL.md": "25ac81d3bf7832e662fa51b6b225550eb1904f85fc3d484fbced2e4783609124",
         "packages/adapters/posthog/src/posthog.ts": "d0910f6d1cd571c3614098d8e6fddaf0038cb09fc41471ea9e35210e283366d7",
-        "packages/check/skills/check-provider-flags/SKILL.md": "ba22be19560c3952f086fa3e29d4470bf293058df8ab8d0685307988e3399bff",
+        "packages/check/skills/check-provider-flags/SKILL.md": "2c3c76ed046b21b6610add64874193cb7a5efd7ebbe0319fc9eb07b35ff15dd1",
         "packages/check/src/index.ts": "6d4f4a9c421faa8c3c85edc4601d755cfbe1b705a15bd5c9364636ac2c361617",
         "packages/core/skills/declare-flags/SKILL.md": "1c90b6fdc224dc0145fe5c403fa9e743debabda88b2d84c3dbabef92174b5f02",
         "packages/core/skills/migrate-to-prism/SKILL.md": "d9d4e018c11e9c4c6455eccd2cd907b37eeffdc0e58f6d9d92067d0f74819388",
@@ -290,11 +290,11 @@
         "packages/vue/skills/vue-flags/SKILL.md": "1427c9f46c7e0b163cea1d05276d5058ec840f0b2996c848ecc6b635fc582660",
         "packages/vue/src/index.ts": "4c7c2ec8268f62a32e045cc3578c9aee2cd79a8791829f688d6210509a720cf6"
       },
-      "head": "9dac36f1386b2b3227e9e33957db541e5740b6b9",
+      "head": "6a9d1d143c41b0060c7e715e59d8c98f1a63bf91",
       "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "reason": "The skill of prism-check only names its new version. The command and what it checks are the same.",
       "evidence": [
-        "Changed: packages/adapters/http/skills/http-adapter/SKILL.md, packages/core/skills/declare-flags/SKILL.md, packages/core/skills/migrate-to-prism/SKILL.md, packages/core/skills/prism-runtime/SKILL.md, packages/core/skills/test-flags/SKILL.md, packages/core/skills/write-adapter/SKILL.md, packages/react/skills/react-flags/SKILL.md, packages/solid/skills/solid-flags/SKILL.md, packages/svelte/skills/svelte-flags/SKILL.md, packages/vue/skills/vue-flags/SKILL.md at d9123ba4c8c8d8f7218bd353c448b642550ca4f4"
+        "Changed: packages/check/skills/check-provider-flags/SKILL.md at 6a9d1d143c41b0060c7e715e59d8c98f1a63bf91"
       ]
     },
     "source:CONTRIBUTING.md": {
@@ -682,15 +682,15 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "8013677ff2470a9006d88cb75235491928e0911117534e2da7f56cf6a937d913",
+      "fingerprint": "3ce066c7e3e46de0af2ae8bce6ffaa8464981fa81055f8a2c0b27ac8e4886fd1",
       "snapshot": {
-        "CHANGELOG.md": "f5ddd54a6f9d4b8e7e7a0f9006c0a46e23a0b68347c0935d97408dea20e3b2f6"
+        "CHANGELOG.md": "a759e3746bd454f6d1d00d9764a6e1840f8dda01f9e1d7e4354757263d93b3ca"
       },
-      "head": "d6f5660331ffc9dc55d43e80f34a893168f8358a",
+      "head": "6a9d1d143c41b0060c7e715e59d8c98f1a63bf91",
       "outcome": "no-change",
-      "reason": "Release preparation: versions and changelog only",
+      "reason": "The skill of prism-check only names its new version. The command and what it checks are the same.",
       "evidence": [
-        "Changed: CHANGELOG.md at d238d5956cd4c88aed4737495aa1205e60c095bb"
+        "Changed: CHANGELOG.md at 6a9d1d143c41b0060c7e715e59d8c98f1a63bf91"
       ]
     },
     "source:docs/installation.md": {
