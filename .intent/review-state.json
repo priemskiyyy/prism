@@ -812,6 +812,18 @@
       "evidence": [
         "Changed: vitest.config.ts at 31ee6f61e0b62e6be225efb389f3de359c97bfbb"
       ]
+    },
+    "source:pnpm-workspace.yaml": {
+      "fingerprint": "b01f542ff2710eddb755e7789251da4908abb4621bb83fc6623c66934c671963",
+      "snapshot": {
+        "pnpm-workspace.yaml": "0b702496a110d843ac7a589348fef9b48c4f7300b1d89f31378f50b2975c1ab8"
+      },
+      "head": "86940347e60df7427ac91497828fa44f6d524a1e",
+      "outcome": "no-change",
+      "reason": "Only versions of dependencies changed, and no skill names one of them.",
+      "evidence": [
+        "Changed: pnpm-workspace.yaml at 86940347e60df7427ac91497828fa44f6d524a1e"
+      ]
     }
   }
 }
