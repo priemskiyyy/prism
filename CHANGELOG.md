@@ -103,6 +103,10 @@
 
 - Initial npm preview, published under the `next` dist-tag.
 
+## @priemskiyyy/prism-check 0.1.1 - 2026-12-25
+
+- Uses `zod` 4.6.7 instead of 4.6.5, which can run out of memory while it checks an oversized collection. Nothing else changes.
+
 ## @priemskiyyy/prism-check 0.1.0 - 2026-12-14
 
 - Initial npm preview, published under the `next` dist-tag.

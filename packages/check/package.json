@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/prism-check",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Check a feature flag provider against the flags your code declares: missing, archived and stale flags, and values the flag's schema rejects. LaunchDarkly and PostHog.",
   "type": "module",
   "license": "MIT",

@@ -10,7 +10,7 @@ metadata:
   purpose: "Teach how to catch drift between flag declarations and the provider (renamed, archived or stale flags and variations that fail a schema) in a CI test, before production silently serves fallbacks."
   type: core
   library: "@priemskiyyy/prism-check"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/index.ts
   - priemskiyyy/prism:docs/testing.md
