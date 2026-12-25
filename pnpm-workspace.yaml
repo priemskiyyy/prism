@@ -16,7 +16,13 @@ onlyBuiltDependencies:
 # Known holes in what the examples and the tools bring along.
 overrides:
   cross-spawn@7: ^7.1.1
+  devalue@5: ^5.9.3
+  dompurify@3: ^3.5.0
+  node-forge@1: ^1.4.1
   seroval@1: ^1.6.8
   shell-quote@1: ^1.11.0
+  source-map-js@1: ^1.2.2
   vite@8: ^8.3.7
   vitepress>vite: 6.4.6
+  ws@7: ^7.5.14
+  ws@8: ^8.23.0
