@@ -4,9 +4,10 @@ import {
   getCurrentInstance,
   onMounted,
   shallowRef,
+  toValue,
   watch,
 } from "vue";
-import type { ComputedRef, ShallowRef } from "vue";
+import type { ComputedRef } from "vue";
 
 export function useObservableValue<T>(
   observable: () => ObservableValue<T>,
@@ -15,7 +16,8 @@ export function useObservableValue<T>(
     throw new Error("Prism composables must run during component setup.");
   }
 
-  const value: ShallowRef<T> = shallowRef(observable().get());
+  // It only says that something changed. A server never mounts, so a copy from the setup would stay behind there.
+  const version = shallowRef(0);
 
   onMounted(() => {
     watch(
@@ -32,7 +34,7 @@ export function useObservableValue<T>(
 
         const release = current.subscribe(() => {
           if (active) {
-            value.value = current.get();
+            version.value += 1;
           }
         });
 
@@ -43,11 +45,15 @@ export function useObservableValue<T>(
         }
 
         unsubscribe = release;
-        value.value = current.get();
+        version.value += 1;
       },
       { immediate: true, flush: "sync" },
     );
   });
 
-  return computed(() => value.value);
+  return computed(() => {
+    toValue(version);
+
+    return observable().get();
+  });
 }

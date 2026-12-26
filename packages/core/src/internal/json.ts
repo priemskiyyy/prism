@@ -74,6 +74,10 @@ export function copyJson(input: unknown): JsonValue {
   return copyObject(input);
 }
 
+// Its text says something else than its properties. A string with that name is data.
+const hasJsonMethod = (value: object) =>
+  typeof Reflect.get(value, "toJSON") === "function";
+
 const areItemsEqual = (left: unknown[], right: unknown[]) => {
   if (left.length !== right.length) {
     return false;
@@ -118,7 +122,7 @@ export const isJsonEqual = <T>(left: unknown, right: T): left is T => {
     return false;
   }
 
-  if ("toJSON" in left || "toJSON" in right) {
+  if (hasJsonMethod(left) || hasJsonMethod(right)) {
     return false;
   }
 

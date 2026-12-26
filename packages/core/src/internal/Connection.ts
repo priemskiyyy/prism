@@ -49,6 +49,7 @@ export class Connection<C> {
   #timeout: number;
   #identity: Promise<void> = Promise.resolve();
   #identityFailed = false;
+  #isReadOverdue = false;
   #read: Read | undefined;
   #next: Deferred<void> | undefined;
   #stopUpdates: Unsubscribe = noop;
@@ -167,13 +168,22 @@ export class Connection<C> {
       return this.#session.identify(context);
     });
 
-    identity.catch(() => {
-      if (this.#identity === identity) {
-        this.#identityFailed = true;
-      }
-    });
+    identity.then(
+      () => {
+        // The read that waited for it ran out of time, and no change event has to follow.
+        if (this.#identity === identity && this.#isReadOverdue) {
+          this.invalidate();
+        }
+      },
+      () => {
+        if (this.#identity === identity) {
+          this.#identityFailed = true;
+        }
+      },
+    );
     this.#identity = identity;
     this.#identityFailed = false;
+    this.#isReadOverdue = false;
   }
 
   #load(notify: Notify[]): Promise<void> {
@@ -203,7 +213,16 @@ export class Connection<C> {
     }
 
     try {
-      this.#stopUpdates = this.#updates(context, () => this.invalidate());
+      const stop = this.#updates(context, () => this.invalidate());
+
+      // `updates` can switch the context itself, and then the newer subscription is there already.
+      if (!isCurrent()) {
+        invokeIsolated(stop);
+
+        return;
+      }
+
+      this.#stopUpdates = stop;
     } catch (error) {
       reportUnhandledError(error);
     }
@@ -250,12 +269,14 @@ export class Connection<C> {
       done,
       adapterCalled: false,
       timer: setTimeout(() => {
+        this.#isReadOverdue = !read.adapterCalled;
         this.#settleRead(read, new PrismError({ code: "TIMEOUT" }));
         controller.abort();
       }, this.#timeout),
     };
 
     this.#read = read;
+    this.#isReadOverdue = false;
 
     if (this.#identityFailed) {
       this.#identify(context);

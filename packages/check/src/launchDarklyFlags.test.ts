@@ -119,3 +119,14 @@ describe("launchDarklyFlags", () => {
     await expect(failure).rejects.toMatchObject({ code: "NETWORK" });
   });
 });
+
+test("a base URL without a scheme rejects with a PrismError", async () => {
+  await expect(
+    launchDarklyFlags({
+      apiKey: "api-key",
+      projectKey: "web",
+      baseUrl: "app.eu.launchdarkly.com",
+    }),
+    "failures reject with a PrismError",
+  ).rejects.toMatchObject({ code: "INVALID_CONFIGURATION" });
+});

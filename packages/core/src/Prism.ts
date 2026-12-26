@@ -1,6 +1,8 @@
 import { Connection } from "src/internal/Connection";
+import { createDeferred } from "src/internal/createDeferred";
 import { FlagRecord } from "src/internal/FlagRecord";
 import { FlagValuesStore } from "src/internal/FlagValuesStore";
+import { invokeIsolated } from "src/internal/invokeIsolated";
 import { normalizeContext } from "src/internal/normalizeContext";
 import type { Notify } from "src/internal/publish";
 import { ValueStore } from "src/internal/ValueStore";
@@ -37,7 +39,7 @@ type State<C> = ActiveState<C> | { phase: "DISPOSED"; disposal: Promise<void> };
 const noop = () => {};
 
 const isReadTimeout = (timeout: number) =>
-  timeout > 0 && timeout <= MAXIMUM_READ_TIMEOUT;
+  timeout >= 1 && timeout <= MAXIMUM_READ_TIMEOUT;
 
 const createRecords = (flags: FlagDefinitions, onValueChange: () => Notify) => {
   const records = new Map<string, FlagRecord>();
@@ -130,8 +132,21 @@ export class Prism<S extends FlagDefinitions, C> {
       return state.connection.apply(next);
     }
 
+    const session = this.#adapter.open({
+      invalidate: () => this.#invalidate(),
+    });
+
+    // Whoever is called by `open` can end this runtime, or start it, before there is a session to release.
+    if (this.#state !== state) {
+      invokeIsolated(() => session.dispose());
+      this.#getConnection();
+
+      // The call from inside is the newer one, so this one is superseded like any other.
+      return;
+    }
+
     const connection = new Connection<C>({
-      session: this.#adapter.open({ invalidate: () => this.#invalidate() }),
+      session,
       context: next,
       records: [...this.#records.values()],
       status: this.#status,
@@ -159,19 +174,22 @@ export class Prism<S extends FlagDefinitions, C> {
       return state.disposal;
     }
 
-    const disposal = this.#close(state);
+    const { promise, resolve, reject } = createDeferred<void>();
 
-    this.#state = { phase: "DISPOSED", disposal };
-    this.#status.set(DISPOSED_PRISM_STATUS)();
+    // First, because closing aborts the read, and an abort listener can call this again.
+    this.#state = { phase: "DISPOSED", disposal: promise };
+    this.#close(state).then(resolve, reject);
 
     for (const record of this.#records.values()) {
       record.close();
     }
 
+    this.#status.set(DISPOSED_PRISM_STATUS)();
+
     this.#values.close();
     this.#status.close();
 
-    return disposal;
+    return promise;
   }
 
   #close(state: ActiveState<C>): Promise<void> {

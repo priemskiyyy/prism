@@ -91,3 +91,30 @@ test("reads primitive settings, reports missing keys and follows config changes"
     client.dispose();
   }
 });
+
+test("evaluates every read for the user of the context and lets go of the client", async () => {
+  const client = createClient();
+  const users: unknown[] = [];
+
+  client.on("flagEvaluated", ({ user }) => {
+    users.push(user);
+  });
+
+  const on = vi.spyOn(client, "on");
+  const off = vi.spyOn(client, "off");
+
+  const flags = new Prism({
+    flags: { enabled: flag(z.boolean(), { fallback: false }) },
+    adapter: configcat({
+      client,
+      user: (context: { id: string }) => ({ identifier: context.id }),
+    }),
+  });
+
+  await flags.start({ context: { id: "alice" } });
+  await flags.context({ id: "bob" });
+  await flags.dispose();
+  expect(users).toEqual([{ identifier: "alice" }, { identifier: "bob" }]);
+  expect(off.mock.calls).toEqual(on.mock.calls);
+  client.dispose();
+});

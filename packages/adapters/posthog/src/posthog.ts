@@ -18,6 +18,11 @@ const getResourceEvaluation = (
   client: PostHog,
   resource: PostHogResource,
 ): Evaluation | undefined => {
+  // The client looks a flag up with `in`, so it finds what every object has.
+  if (!client.featureFlags.getFlags().includes(resource.flag)) {
+    return undefined;
+  }
+
   const result = client.getFeatureFlagResult(
     resource.flag,
     FEATURE_FLAG_OPTIONS,

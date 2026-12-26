@@ -66,3 +66,26 @@ test("a Prism error from the client keeps its code and anything else is an evalu
   });
   await flags.dispose();
 });
+
+test("a request for a context that is gone is aborted", async () => {
+  const signals: AbortSignal[] = [];
+
+  const flags = new Prism({
+    adapter: http<Context>({
+      request: ({ context, signal }) => {
+        signals.push(signal);
+
+        return context.user === "a" ? new Promise(() => {}) : {};
+      },
+    }),
+    flags: { enabled: flag(z.boolean(), { fallback: false }) },
+  });
+
+  const startup = flags.start({ context: { user: "a" } });
+
+  await vi.waitFor(() => expect(signals).toHaveLength(1));
+  await flags.context({ user: "b" });
+  await startup;
+  expect(signals.map(({ aborted }) => aborted)).toEqual([true, false]);
+  await flags.dispose();
+});

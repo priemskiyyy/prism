@@ -1,4 +1,5 @@
 import type { JsonValue } from "@priemskiyyy/prism";
+import { createApiUrl } from "src/internal/createApiUrl";
 import { fetchJson } from "src/internal/fetchJson";
 import { readAllPages } from "src/internal/readAllPages";
 import type { ProviderFlag } from "src/types/ProviderFlag";
@@ -97,10 +98,11 @@ export const postHogFlags = async ({
   };
 
   const flagsUrl = (filters: Record<string, string>) => {
-    const url = new URL(
-      `/api/projects/${encodeURIComponent(projectId)}/feature_flags/`,
-      host,
-    );
+    const url = createApiUrl({
+      provider: "PostHog",
+      path: `/api/projects/${encodeURIComponent(projectId)}/feature_flags/`,
+      base: host,
+    });
 
     for (const [name, value] of Object.entries(filters)) {
       url.searchParams.set(name, value);

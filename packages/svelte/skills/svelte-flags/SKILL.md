@@ -165,6 +165,7 @@ Use `flagsStore` when a component needs most of the flags, or a value computed f
 ```
 
 - `flagsStore()` holds every flag by declaration key, read as `$flags.composer`.
+- Combine flags with a selector, and not with `derived([first, second], ...)`: that runs once for each store, so for a moment it pairs one flag of the new context with one of the old.
 - It notifies when any flag changes. Pass a selector to notify only when the selection does.
 
 ### Show a retry button when flags fail to load

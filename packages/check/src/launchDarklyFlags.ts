@@ -1,3 +1,4 @@
+import { createApiUrl } from "src/internal/createApiUrl";
 import { fetchJson } from "src/internal/fetchJson";
 import { readAllPages } from "src/internal/readAllPages";
 import type { ProviderFlag } from "src/types/ProviderFlag";
@@ -66,10 +67,11 @@ export const launchDarklyFlags = async ({
   };
 
   const flagsUrl = (filters: Record<string, string>) => {
-    const url = new URL(
-      `/api/v2/flags/${encodeURIComponent(projectKey)}`,
-      baseUrl,
-    );
+    const url = createApiUrl({
+      provider: "LaunchDarkly",
+      path: `/api/v2/flags/${encodeURIComponent(projectKey)}`,
+      base: baseUrl,
+    });
 
     url.searchParams.set("expand", "archiveChecks");
 

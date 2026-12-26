@@ -180,7 +180,7 @@ const switchTo = (workspaceId: string) => {
 
 ### Read every flag at once
 
-Use `useFlags` only when a component needs most of the flags.
+Use `useFlags` only when a component needs most of the flags, or when a watcher with `flush: "sync"` compares several.
 
 ```vue
 <script setup lang="ts">

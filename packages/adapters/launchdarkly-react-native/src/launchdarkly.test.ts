@@ -4,6 +4,7 @@ import type {
   LDIdentifyResult,
 } from "@launchdarkly/react-native-client-sdk";
 import { Prism, flag } from "@priemskiyyy/prism";
+import type { PrismErrorCode } from "@priemskiyyy/prism";
 import { testFlagAdapter } from "@priemskiyyy/prism/testing";
 import { launchdarkly } from "src/launchdarkly";
 import { expect, test, vi } from "vitest";
@@ -99,18 +100,28 @@ test("identifies through identifyResult, refreshes on change and releases its li
   expect(fixture.listeners.size).toBe(0);
 });
 
-test("an identify that was shed fails the read", async () => {
-  const fixture = createFixture({ status: "shed" });
+const FAILURES: [LDIdentifyResult, PrismErrorCode][] = [
+  [{ status: "shed" }, "EVALUATION_FAILED"],
+  [{ status: "error", error: new Error("no") }, "EVALUATION_FAILED"],
+  [{ status: "timeout", timeout: 5 }, "TIMEOUT"],
+];
 
-  const flags = new Prism({
-    adapter: launchdarkly({ client: fixture.client, context: fixture.context }),
-    flags: { enabled: flag(z.boolean(), { fallback: false }) },
-  });
+test.for(FAILURES)(
+  "an identify that ends as $0.status fails the read",
+  async ([result, code]) => {
+    const fixture = createFixture(result);
 
-  await expect(
-    flags.start({ context: { account: "A" } }),
-  ).rejects.toMatchObject({
-    code: "EVALUATION_FAILED",
-  });
-  await flags.dispose();
-});
+    const flags = new Prism({
+      adapter: launchdarkly({
+        client: fixture.client,
+        context: fixture.context,
+      }),
+      flags: { enabled: flag(z.boolean(), { fallback: false }) },
+    });
+
+    await expect(
+      flags.start({ context: { account: "A" } }),
+    ).rejects.toMatchObject({ code });
+    await flags.dispose();
+  },
+);

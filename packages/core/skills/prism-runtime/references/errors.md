@@ -92,4 +92,4 @@ export const retryWithBackoff = () => {
 
 ## Timeouts
 
-A read longer than `timeout`, 10 000 ms by default, fails with `TIMEOUT`, and its signal is aborted. The runtime stops waiting even when an adapter ignores the signal, so a hung request cannot keep the status in `loading`.
+A read longer than `timeout`, 10 000 ms by default, fails with `TIMEOUT`, and its signal is aborted. The runtime stops waiting even when an adapter ignores the signal, so a hung request cannot keep the status in `loading`. An identify that lands after that is followed by a read, without a retry of yours.

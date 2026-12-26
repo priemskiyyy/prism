@@ -2,6 +2,7 @@ import { createFlagAdapter, PrismError } from "@priemskiyyy/prism";
 import type { Evaluation, FlagAdapter } from "@priemskiyyy/prism";
 import type { StatsigClient, StatsigUser } from "@statsig/js-client";
 import { EVALUATION_OPTIONS } from "src/utils/constants/evaluationOptions";
+import { createValueOwners } from "src/utils/createValueOwners";
 
 export type StatsigResource =
   | { type: "gate"; name: string }
@@ -19,6 +20,18 @@ export type StatsigOptions<C> = {
 
 const isRecognizedReason = (reason: string) =>
   reason.endsWith(":Recognized") || reason === "LocalOverride";
+
+const hasParameter = (result: object, parameter: string) => {
+  if (!("value" in result)) {
+    return false;
+  }
+
+  return (
+    typeof result.value === "object" &&
+    result.value !== null &&
+    Object.hasOwn(result.value, parameter)
+  );
+};
 
 const getResourceEvaluation = (
   client: StatsigClient,
@@ -48,7 +61,8 @@ const getResourceEvaluation = (
 
   const value: unknown = result.get(resource.parameter);
 
-  if (value === undefined) {
+  // The client answers null for a parameter that is not there. Only a config and an experiment show what they have.
+  if (value === null && !hasParameter(result, resource.parameter)) {
     return undefined;
   }
 
@@ -67,11 +81,29 @@ export const statsig = <C>({
   return createFlagAdapter({
     name: "statsig",
     open: ({ invalidate }) => {
+      const owners = createValueOwners(client);
+
       client.on("values_updated", invalidate);
 
       return {
         identify: async (context) => {
-          await client.updateUserAsync(user(context));
+          const next = user(context);
+          const { success } = await client.updateUserAsync(next);
+
+          if (success) {
+            owners.remember(next);
+
+            return;
+          }
+
+          if (owners.canServe(next)) {
+            return;
+          }
+
+          throw new PrismError({
+            code: "NETWORK",
+            message: "Statsig could not fetch the values for the context.",
+          });
         },
         read: ({ flags }) => {
           const evaluations = new Map<string, Evaluation>();

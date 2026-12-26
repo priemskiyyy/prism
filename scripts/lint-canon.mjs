@@ -55,12 +55,12 @@ const eslint = new ESLint({
         "packages/core/src/{mock,testing}.ts",
       ],
     }),
-    ...node({ files: ["scripts/**/*.mjs", "*.config.js"] }),
+    ...node({ files: ["{scripts,evals}/**/*.mjs", "*.config.js"] }),
     formatting,
     {
       // They print what they found.
       files: [
-        "scripts/**/*.mjs",
+        "{scripts,evals}/**/*.mjs",
         "examples/server/src/main.ts",
         "examples/shared/courier/utils/reportError.ts",
       ],
@@ -81,6 +81,18 @@ const eslint = new ESLint({
         // It wants the name of the owner written as `priemski` and three times `y`.
         "regexp/prefer-quantifier": "off",
       },
+    },
+    {
+      // Each sorts an array that it has just made. Hermes has no toSorted in every version.
+      files: ["packages/adapters/*/src/utils/create{Flag,Value}Owners.ts"],
+      rules: { "canon/no-array-mutation": "off" },
+    },
+    {
+      // A listener changes it while the switch is awaited.
+      files: [
+        "packages/adapters/launchdarkly-react-native/src/launchdarkly.ts",
+      ],
+      rules: { "@typescript-eslint/no-unnecessary-condition": "off" },
     },
     {
       // Declaration merging needs an interface.
@@ -141,6 +153,17 @@ const eslint = new ESLint({
       rules: { "no-new": "off" },
     },
     {
+      // A model keeps lists and changes them. What it checks is changed by callbacks, which the rules do not see.
+      files: ["packages/core/src/laws/**/*.ts"],
+      rules: {
+        "canon/no-array-mutation": "off",
+        "canon/no-partial-union-checks": "off",
+        "canon/no-swallowed-errors": "off",
+        "@typescript-eslint/no-unnecessary-condition": "off",
+        "no-unmodified-loop-condition": "off",
+      },
+    },
+    {
       files: [
         "**/*.test.{ts,tsx}",
         "**/fixture.ts",
@@ -160,6 +183,15 @@ const eslint = new ESLint({
         "canon/no-array-mutation": "off",
         "canon/no-boolean-parameters": "off",
         "canon/no-swallowed-errors": "off",
+      },
+    },
+    {
+      // Tests read what a server was sent, which is any until it is looked at. The shipped sources and the conformance suite keep these rules.
+      files: ["**/*.test.{ts,tsx}"],
+      rules: {
+        "@typescript-eslint/no-unsafe-assignment": "off",
+        "@typescript-eslint/no-unsafe-member-access": "off",
+        "@typescript-eslint/no-unsafe-call": "off",
       },
     },
   ],

@@ -28,11 +28,22 @@ const getIssueMessage = (issue: StandardIssue | undefined) => {
   return `${message} at ${segments.join(".")}`;
 };
 
+const runSchema = <T>(schema: StandardSchema<T>, value: JsonValue) => {
+  try {
+    return schema["~standard"].validate(value);
+  } catch (cause) {
+    throw createValidationError(
+      cause instanceof Error ? cause.message : "The flag schema failed.",
+      cause,
+    );
+  }
+};
+
 const getSchemaValidator =
   <T extends JsonValue>(schema: StandardSchema<T>) =>
   (input: unknown): T => {
     const copy = copyJson(input);
-    const result = schema["~standard"].validate(copy);
+    const result = runSchema(schema, copy);
 
     if ("then" in result) {
       Promise.resolve(result).catch(() => {});

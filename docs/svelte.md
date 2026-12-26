@@ -73,7 +73,7 @@ Create stores while the component initializes, at the top of the script. A selec
 
 Handles work without context and anywhere in your code: `flagStore(flags.flag("composer"))`.
 
-`flagsStore()` holds every flag, keyed by its declaration key, so `$flags.composer` reads one of them. It notifies when any flag changes; pass a selector, such as `flagsStore(({ composer, uploads }) => composer && uploads.maxFiles > 1)`, to notify only when the selection does.
+`flagsStore()` holds every flag, keyed by its declaration key, so `$flags.composer` reads one of them. It notifies when any flag changes; pass a selector, such as `flagsStore(({ composer, uploads }) => composer && uploads.maxFiles > 1)`, to notify only when the selection does. Read flags that belong together this way, and not with `derived([first, second], ...)`: Svelte runs that once for each store, so for a moment it pairs one flag of the new context with one of the old.
 
 ## Keys from props
 

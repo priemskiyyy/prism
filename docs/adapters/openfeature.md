@@ -31,7 +31,7 @@ const adapter = openFeature({
 
 The web SDK evaluates against one context per domain. The adapter sets each new context on the client's domain and waits for the provider to reconcile, which is when most providers fetch the flags for that user. A provider that ends up in the `ERROR` state fails the read with `EVALUATION_FAILED`, and the next read retries.
 
-Give the client a [domain](https://openfeature.dev/docs/reference/concepts/domain), such as `"flags"` above. Without one, the adapter sets the global context, which other clients in the page share.
+Give the client a [domain](https://openfeature.dev/docs/reference/concepts/domain), such as `"flags"` above, and register the provider for that same domain. A provider that is only the default one does not hear of a context that is set on another domain. Without one, the adapter sets the global context, which other clients in the page share.
 
 ## Servers
 

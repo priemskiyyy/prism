@@ -99,8 +99,11 @@ for (const [name, version] of Object.entries(compilers)) {
   dependencies[name] = `npm:typescript@${version}`;
 }
 
-// The newest that the peer range of `/testing` promises. The tests of the workspace run it on 5.
-dependencies.vitest = "4.1.10";
+dependencies.vitest = exactVersion("vitest");
+dependencies.vite = exactVersion("vite");
+
+// The oldest that starts in the peer range of `/testing`: 4.0.0 fails by itself. The newest is the one of the workspace.
+const OLDEST_VITEST = "4.0.1";
 
 const exportsToCheck = [];
 const packed = [];
@@ -192,17 +195,42 @@ await writeFile(
   join(directory, "package.json"),
   JSON.stringify({ private: true, type: "module", dependencies }, null, 2),
 );
-execFileSync(
-  "pnpm",
-  [
-    "install",
-    "--prefer-offline",
-    "--ignore-workspace",
-    "--ignore-scripts",
-    "--config.auto-install-peers=false",
-  ],
-  { cwd: directory, stdio: "inherit" },
+
+const oldVitestDirectory = join(directory, "vitest-oldest");
+
+await mkdir(oldVitestDirectory);
+await writeFile(
+  join(oldVitestDirectory, "package.json"),
+  JSON.stringify({
+    private: true,
+    type: "module",
+    dependencies: {
+      ...Object.fromEntries(
+        packed
+          .filter(({ name }) =>
+            ["@priemskiyyy/prism", "@priemskiyyy/prism-memory"].includes(name),
+          )
+          .map(({ name, tarball }) => [name, `file:../${tarball}`]),
+      ),
+      vitest: OLDEST_VITEST,
+    },
+  }),
 );
+
+for (const cwd of [directory, oldVitestDirectory]) {
+  execFileSync(
+    "pnpm",
+    [
+      "install",
+      "--prefer-offline",
+      "--ignore-workspace",
+      "--ignore-scripts",
+      "--config.auto-install-peers=false",
+      "--config.strict-peer-dependencies=true",
+    ],
+    { cwd, stdio: "inherit" },
+  );
+}
 
 const testingEntry = "@priemskiyyy/prism/testing";
 
@@ -219,20 +247,40 @@ for (const specifier of ${JSON.stringify(exportsToCheck.filter((entry) => entry 
 }
 `,
 );
-await writeFile(
-  join(directory, "imports.test.ts"),
-  `
+
+for (const [cwd, version] of [
+  [directory, dependencies.vitest],
+  [oldVitestDirectory, OLDEST_VITEST],
+]) {
+  await writeFile(
+    join(cwd, "conformance.test.ts"),
+    `
 import { expect, test } from "vitest";
+import { version } from "vitest/node";
+import { memory } from "@priemskiyyy/prism-memory";
 import { testFlagAdapter } from "${testingEntry}";
-test("imports the public conformance helper inside Vitest", () => {
-  expect(testFlagAdapter).toBeTypeOf("function");
+test("runs on the Vitest that was asked for", () => {
+  expect(version).toBe("${version}");
+});
+testFlagAdapter({
+  name: "memory",
+  create: () => ({
+    adapter: memory({ values: ({ user }) => ({ enabled: user === "a" }) }),
+    context: { user: "a" },
+    nextContext: { user: "b" },
+    flags: [{ key: "enabled", fallback: false }],
+    verify: (evaluations, { user }) => {
+      expect(evaluations).toEqual({ enabled: { value: user === "a" } });
+    },
+  }),
 });
 `,
-);
-await writeFile(
-  join(directory, "vitest.config.mjs"),
-  `export default { test: { include: ["imports.test.ts"], environment: "node" } };`,
-);
+  );
+  await writeFile(
+    join(cwd, "vitest.config.mjs"),
+    `export default { test: { include: ["conformance.test.ts"], environment: "node" } };`,
+  );
+}
 
 const sharedConsumer = `
 import { z } from "zod";
@@ -411,14 +459,14 @@ execFileSync(process.execPath, ["imports.mjs"], {
   cwd: directory,
   stdio: "inherit",
 });
-execFileSync(
-  "pnpm",
-  ["exec", "vitest", "run", "--config", "vitest.config.mjs"],
-  {
-    cwd: directory,
-    stdio: "inherit",
-  },
-);
+
+for (const cwd of [directory, oldVitestDirectory]) {
+  execFileSync(
+    "pnpm",
+    ["exec", "vitest", "run", "--config", "vitest.config.mjs"],
+    { cwd, stdio: "inherit" },
+  );
+}
 
 for (const [file, module, resolution] of [
   ["consumer.ts", "NodeNext", "NodeNext"],
@@ -442,17 +490,26 @@ for (const [file, module, resolution] of [
   );
 
   await Promise.all(
-    Object.keys(compilers).map((compiler) =>
-      execFileAsync(
-        process.execPath,
-        [join("node_modules", compiler, "bin/tsc"), "-p", "."],
-        { cwd: directory },
-      ).catch((error) => {
-        throw new Error(
-          `${file} does not compile with ${compiler}:\n${error.stdout}`,
-          { cause: error },
-        );
-      }),
+    // Most applications leave the option off, and it changes what a type accepts.
+    Object.keys(compilers).flatMap((compiler) =>
+      ["true", "false"].map((isExact) =>
+        execFileAsync(
+          process.execPath,
+          [
+            join("node_modules", compiler, "bin/tsc"),
+            "-p",
+            ".",
+            "--exactOptionalPropertyTypes",
+            isExact,
+          ],
+          { cwd: directory },
+        ).catch((error) => {
+          throw new Error(
+            `${file} does not compile with ${compiler}, exactOptionalPropertyTypes ${isExact}:\n${error.stdout}`,
+            { cause: error },
+          );
+        }),
+      ),
     ),
   );
 

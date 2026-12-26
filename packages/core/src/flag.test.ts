@@ -1,8 +1,17 @@
 import { flag } from "src/flag";
 import { PrismError } from "src/PrismError";
 import { LayoutSchema } from "src/testing/fixtures";
+import type { StandardSchema } from "src/types/StandardSchema";
 import { describe, expect, test } from "vitest";
 import { z } from "zod";
+
+const UrlSchema: StandardSchema<string> = {
+  "~standard": {
+    version: 1,
+    vendor: "test",
+    validate: (value) => ({ value: new URL(String(value)).href }),
+  },
+};
 
 describe("flag declarations", () => {
   test("validates values through the schema", () => {
@@ -91,6 +100,13 @@ describe("flag declarations", () => {
     const Async = z.string().refine(async () => true);
 
     expect(() => flag(Async, { fallback: "a" })).toThrow(PrismError);
+    expect(() => flag(Async, { fallback: "a" })).toThrow(
+      expect.objectContaining({
+        cause: expect.objectContaining({
+          message: "Flag schemas must validate synchronously.",
+        }),
+      }),
+    );
     expect(() =>
       flag(z.number(), { fallback: Number.POSITIVE_INFINITY }),
     ).toThrow("fallback");
@@ -101,5 +117,16 @@ describe("flag declarations", () => {
       "remote",
     );
     expect(flag(z.boolean(), { fallback: false })).not.toHaveProperty("key");
+  });
+
+  test("a schema that throws refuses the value with a VALIDATION error", () => {
+    const endpoint = flag(UrlSchema, { fallback: "https://example.com/" });
+
+    expect(() => endpoint.validate("not a url")).toThrow(
+      expect.objectContaining({
+        code: "VALIDATION",
+        cause: expect.any(TypeError),
+      }),
+    );
   });
 });

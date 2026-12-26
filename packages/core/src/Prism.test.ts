@@ -89,6 +89,18 @@ describe("construction and handles", () => {
       ).toThrow(PrismError);
     }
   });
+
+  test("a timeout below one millisecond is rejected", () => {
+    expect(
+      () =>
+        new Prism({
+          adapter: createMockAdapter(),
+          flags: { enabled: flag(z.boolean(), { fallback: false }) },
+          timeout: 0.5,
+        }),
+      "the message itself says between 1 and the maximum",
+    ).toThrow(PrismError);
+  });
 });
 
 describe("values", () => {
@@ -272,6 +284,30 @@ describe("values", () => {
       uploads?: number;
     }>();
     expect(values).toEqual({ enabled: false });
+    await flags.dispose();
+  });
+
+  test("a values subscription made while a batch is announced does not replay it", async () => {
+    const flags = new Prism({
+      adapter: createMockAdapter({
+        evaluate: () => ({ enabled: { value: true } }),
+      }),
+      flags: { enabled: flag(z.boolean(), { fallback: false }) },
+    });
+
+    const heard = vi.fn();
+    const seen: unknown[] = [];
+
+    flags.flag("enabled").subscribe(() => {
+      seen.push(flags.values.get());
+      flags.values.subscribe(heard);
+    });
+    await flags.start({ context: {} });
+    expect(seen).toEqual([{ enabled: true }]);
+    expect(
+      heard,
+      "the snapshot was current when the listener subscribed",
+    ).not.toHaveBeenCalled();
     await flags.dispose();
   });
 });
@@ -693,6 +729,27 @@ describe("reads and publication", () => {
     expect(flags.flag("enabled").get()).toBe(false);
     await flags.dispose();
   });
+
+  test("a value with a toJSON key keeps its reference while it is equal", async () => {
+    const flags = new Prism({
+      adapter: createMockAdapter({
+        evaluate: () => ({ config: { value: { toJSON: "x" } } }),
+      }),
+      flags: {
+        config: flag(z.record(z.string(), z.string()), { fallback: {} }),
+      },
+    });
+
+    await flags.start({ context: {} });
+
+    const before = flags.flag("config").get();
+
+    await flags.refresh();
+    expect(flags.flag("config").get(), "the provider sent the same value").toBe(
+      before,
+    );
+    await flags.dispose();
+  });
 });
 
 describe("context and scheduling", () => {
@@ -890,6 +947,73 @@ describe("context and scheduling", () => {
     await flushMicrotasks();
     expect(adapter.controller.reads).toHaveLength(3);
   });
+
+  test("everybody who asks during a read shares the next one, and each way out answers all of them", async () => {
+    const adapter = createMockAdapter<{ user: string }>({ manualReads: true });
+
+    const flags = new Prism({
+      adapter,
+      flags: { enabled: flag(z.boolean(), { fallback: false }) },
+    });
+
+    const getOutcome = (call: Promise<void>) =>
+      call.then(
+        () => "done",
+        (error: unknown) => (error instanceof PrismError ? error.code : error),
+      );
+
+    const startup = flags.start({ context: { user: "a" } });
+
+    await flushMicrotasks();
+
+    const shared = [flags.refresh(), flags.refresh()].map(getOutcome);
+
+    readAt(adapter.controller, 0).resolve();
+    await startup;
+    await flushMicrotasks();
+    expect(adapter.controller.reads).toHaveLength(2);
+
+    const superseded = [flags.refresh(), flags.refresh()].map(getOutcome);
+    const replacement = flags.context({ user: "b" });
+
+    expect(await Promise.all([...shared, ...superseded])).toEqual([
+      "done",
+      "done",
+      "done",
+      "done",
+    ]);
+    await flushMicrotasks();
+
+    const disposed = [flags.refresh(), flags.refresh()].map(getOutcome);
+
+    replacement.catch(() => {});
+    await flags.dispose();
+    expect(await Promise.all(disposed)).toEqual(["DISPOSED", "DISPOSED"]);
+    expect(adapter.controller.reads).toHaveLength(3);
+  });
+
+  test("an equal context after a failed read reads again", async () => {
+    const adapter = createMockAdapter<{ user: string }>({ manualReads: true });
+
+    const flags = new Prism({
+      adapter,
+      flags: { enabled: flag(z.boolean(), { fallback: false }) },
+    });
+
+    const startup = flags.start({ context: { user: "a" } });
+
+    await flushMicrotasks();
+    readAt(adapter.controller, 0).reject(new PrismError({ code: "NETWORK" }));
+    await expect(startup).rejects.toMatchObject({ code: "NETWORK" });
+
+    const retry = flags.context({ user: "a" });
+
+    await flushMicrotasks();
+    readAt(adapter.controller, 1).resolve({ enabled: { value: true } });
+    await retry;
+    expect(flags.flag("enabled").get()).toBe(true);
+    await flags.dispose();
+  });
 });
 
 describe("overrides", () => {
@@ -1014,6 +1138,152 @@ describe("disposal", () => {
     await expect(flags.start({ context: {} })).resolves.toBeUndefined();
     expect(second).not.toHaveBeenCalled();
     expect(flags.flag("second").get()).toBe(true);
+  });
+
+  test("a runtime disposed while the adapter opens stays disposed and releases the session", async () => {
+    const adapter = createMockAdapter();
+    let disposal: Promise<void> | undefined;
+
+    const flags = new Prism({
+      adapter: {
+        name: "opening",
+        open: (observer) => {
+          const session = adapter.open(observer);
+
+          disposal = flags.dispose();
+
+          return session;
+        },
+      },
+      flags: { enabled: flag(z.boolean(), { fallback: false }) },
+    });
+
+    const startup = flags.start({ context: {} }).then(
+      () => "resolved",
+      (error: unknown) => (error instanceof PrismError ? error.code : error),
+    );
+
+    const outcome = await startup;
+
+    await disposal;
+
+    const { disposals } = adapter.controller;
+
+    await flags.dispose();
+    expect(
+      { outcome, disposals },
+      "start on a disposed runtime rejects, and an opened session is released",
+    ).toEqual({ outcome: "DISPOSED", disposals: 1 });
+  });
+
+  test("a start from inside of the adapter's open is the newer one, and opens one session that stays", async () => {
+    const adapter = createMockAdapter<{ user: string }>();
+    let isInside = false;
+    let inner = Promise.resolve();
+
+    const flags = new Prism({
+      flags: { enabled: flag(z.boolean(), { fallback: false }) },
+      adapter: {
+        name: "opening",
+        open: (observer) => {
+          if (!isInside) {
+            isInside = true;
+            inner = flags.start({ context: { user: "b" } });
+          }
+
+          return adapter.open(observer);
+        },
+      },
+    });
+
+    await flags.start({ context: { user: "a" } });
+    await inner;
+    expect(
+      adapter.controller.identifies.map(({ context }) => context.user),
+    ).toEqual(["b"]);
+    expect(adapter.controller.opens - adapter.controller.disposals).toBe(1);
+    await flags.dispose();
+    expect(adapter.controller.disposals).toBe(adapter.controller.opens);
+  });
+
+  test("dispose called by an abort listener returns the same promise and disposes once", async () => {
+    const dispose = vi.fn();
+    let inner: Promise<void> | undefined;
+
+    const flags = new Prism({
+      flags: { enabled: flag(z.boolean(), { fallback: false }) },
+      adapter: {
+        name: "aborting",
+        open: () => ({
+          identify: () => {},
+          read: ({ signal }) => {
+            signal.addEventListener("abort", () => {
+              inner = flags.dispose();
+            });
+
+            return new Promise(() => {});
+          },
+          dispose,
+        }),
+      },
+    });
+
+    flags.start({ context: {} }).catch(() => {});
+    await flushMicrotasks();
+
+    const outer = flags.dispose();
+
+    await outer;
+    await inner;
+    expect(
+      dispose,
+      "one runtime releases its session once",
+    ).toHaveBeenCalledTimes(1);
+    expect(inner).toBe(outer);
+  });
+
+  test("override throws DISPOSED in a listener that hears the disposal", async () => {
+    const flags = new Prism({
+      adapter: createMockAdapter(),
+      flags: { enabled: flag(z.boolean(), { fallback: false }) },
+    });
+
+    const outcomes: unknown[] = [];
+
+    flags.status.subscribe(({ state }) => {
+      if (state !== "disposed") {
+        return;
+      }
+
+      try {
+        flags.flag("enabled").override(true);
+        outcomes.push("installed");
+      } catch (error) {
+        outcomes.push(error instanceof PrismError ? error.code : error);
+      }
+    });
+    await flags.dispose();
+    expect(outcomes, "the status already says disposed").toEqual(["DISPOSED"]);
+  });
+
+  test("releasing an override after dispose keeps the values snapshot", async () => {
+    const flags = new Prism({
+      adapter: createMockAdapter(),
+      flags: { enabled: flag(z.boolean(), { fallback: false }) },
+    });
+
+    const release = flags.flag("enabled").override(true);
+
+    await flags.dispose();
+
+    const before = flags.values.get();
+
+    release();
+    expect(flags.flag("enabled").get()).toBe(true);
+    expect(
+      flags.values.get(),
+      "no value changed, so the reference must not",
+    ).toBe(before);
   });
 });
 
@@ -1142,6 +1412,35 @@ describe("adapter identity", () => {
     expect(adapter.controller.disposals).toBe(1);
     expect(adapter.controller.reads).toHaveLength(0);
   });
+
+  test("an identify that lands after its read timed out is read at once", async () => {
+    vi.useFakeTimers();
+
+    const adapter = createMockAdapter<{ user: string }>({
+      evaluate: ({ context }) => evaluations({ enabled: context.user === "a" }),
+      manualIdentifies: true,
+    });
+
+    const flags = new Prism({
+      adapter,
+      flags: { enabled: flag(z.boolean(), { fallback: false }) },
+      timeout: 100,
+    });
+
+    const startup = flags.start({ context: { user: "a" } });
+    const failure = expect(startup).rejects.toMatchObject({ code: "TIMEOUT" });
+
+    await vi.advanceTimersByTimeAsync(100);
+    await failure;
+    expect(flags.status.get().state).toBe("error");
+    identifyAt(adapter.controller, 0).resolve();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(flags.flag("enabled").get()).toBe(true);
+    expect(flags.status.get()).toEqual({ state: "ready", refreshing: false });
+    expect(adapter.controller.identifies).toHaveLength(1);
+    expect(adapter.controller.reads).toHaveLength(1);
+    await flags.dispose();
+  });
 });
 
 describe("misbehaving external code", () => {
@@ -1250,6 +1549,34 @@ describe("misbehaving external code", () => {
     });
     await flushMicrotasks();
     expect(stop).toHaveBeenCalledTimes(1);
+  });
+
+  test("switching the context from inside the updates callback leaves only the subscription of the new context", async () => {
+    const live = new Set<string>();
+
+    const flags = new Prism({
+      adapter: createMockAdapter<{ user: string }>(),
+      flags: { enabled: flag(z.boolean(), { fallback: false }) },
+      updates: ({ user }) => {
+        live.add(user);
+
+        // A session channel that tells at once that somebody else has signed in.
+        if (user === "a") {
+          flags.context({ user: "b" }).catch(() => {});
+        }
+
+        return () => {
+          live.delete(user);
+        };
+      },
+    });
+
+    await flags.start({ context: { user: "a" } });
+    expect([...live]).toEqual(["b"]);
+    await flags.context({ user: "c" });
+    expect([...live]).toEqual(["c"]);
+    await flags.dispose();
+    expect([...live]).toEqual([]);
   });
 
   test("a read result that is not an object fails the read instead of hanging", async () => {

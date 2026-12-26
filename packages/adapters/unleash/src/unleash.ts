@@ -79,7 +79,24 @@ export const unleash = <C>({
 
       return {
         identify: async (context) => {
-          await client.updateContext(toContext(context));
+          let updates = 0;
+
+          const countUpdate = () => {
+            updates += 1;
+          };
+
+          client.on("update", countUpdate);
+
+          try {
+            await client.updateContext(toContext(context));
+
+            // A poll that starts meanwhile aborts the fetch, and then this resolves with the toggles of before. Nothing new can also mean that nothing changed, which one more fetch tells.
+            if (updates === 0 && client.getError() === undefined) {
+              await client.updateToggles();
+            }
+          } finally {
+            client.off("update", countUpdate);
+          }
 
           const error: unknown = client.getError();
 
