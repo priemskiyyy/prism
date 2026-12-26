@@ -17,17 +17,17 @@
       ]
     },
     "skill:packages/adapters/launchdarkly-web/skills/launchdarkly-adapter/SKILL.md": {
-      "fingerprint": "9ff21a0519e203215bb3574e1e58c387ea6e0a2431394279a548d63060daa79b",
+      "fingerprint": "b90b34fcc8e73c56b5274789b2a5f810fcbebaa5172206f6b7f1891998e78c6d",
       "snapshot": {
-        "docs/adapters/launchdarkly.md": "6326ad270fa0b54636084ce3527f64617db984fef2d198d0d65d5962d34e2bf3",
+        "docs/adapters/launchdarkly.md": "ffcd5c912b28249070d1b34432cfa77b7b9bc371bebc56fcc37849db7b088f3e",
         "packages/adapters/launchdarkly-web/skills/launchdarkly-adapter/SKILL.md": "f5c6d7811f44d34e30e45eba422f416a30f600f6a86c24408d5bb5a23c807615",
         "packages/adapters/launchdarkly-web/src/launchdarkly.ts": "18989f6b49a5da3cf5e8abef05aaf8999a8d1fd0307f05e98c946f96bcb50481"
       },
-      "head": "2340aec451ad132a9a04f7f697f6287931b3cff9",
+      "head": "37c35f7f861f61df31c6665495f30ab50927451e",
       "outcome": "no-change",
-      "reason": "Retries of a failed switch are a quarter of a second apart. No skill gives a time.",
+      "reason": "A first retry of a failed switch does not wait, and later ones are a quarter of a second apart. No skill describes retries.",
       "evidence": [
-        "Changed: docs/adapters/launchdarkly.md at 2340aec451ad132a9a04f7f697f6287931b3cff9"
+        "Changed: docs/adapters/launchdarkly.md at 37c35f7f861f61df31c6665495f30ab50927451e"
       ]
     },
     "skill:packages/adapters/posthog/skills/posthog-adapter/SKILL.md": {
@@ -75,19 +75,19 @@
       ]
     },
     "skill:packages/core/skills/migrate-to-prism/SKILL.md": {
-      "fingerprint": "776a79f2fd3aa70a08264ba3eab351a1a4f13b06c1c5db56e08b69ad56c72268",
+      "fingerprint": "eeadbe4699498d3a5476eb2fc736efc16aacaf09fe9b76be89936e2eefe42d51",
       "snapshot": {
         "docs/adapters.md": "3ae7c0e60a9ed961bf945830bd12af9f5d6d523226f1bdac4c1a996cb5470d77",
-        "docs/adapters/launchdarkly.md": "6326ad270fa0b54636084ce3527f64617db984fef2d198d0d65d5962d34e2bf3",
+        "docs/adapters/launchdarkly.md": "ffcd5c912b28249070d1b34432cfa77b7b9bc371bebc56fcc37849db7b088f3e",
         "docs/adapters/posthog.md": "816e4e48ff5c0fff82625e7b0e55a0b7865a34ab97b900c4b6cd42eb00127790",
         "docs/react.md": "378b81fa161e9a1fbf6d5db4b593ed1c69886f911e0c6da2ad4b98bee58372ad",
         "packages/core/skills/migrate-to-prism/SKILL.md": "d9d4e018c11e9c4c6455eccd2cd907b37eeffdc0e58f6d9d92067d0f74819388"
       },
-      "head": "2340aec451ad132a9a04f7f697f6287931b3cff9",
+      "head": "37c35f7f861f61df31c6665495f30ab50927451e",
       "outcome": "no-change",
-      "reason": "Retries of a failed switch are a quarter of a second apart. No skill gives a time.",
+      "reason": "A first retry of a failed switch does not wait, and later ones are a quarter of a second apart. No skill describes retries.",
       "evidence": [
-        "Changed: docs/adapters/launchdarkly.md at 2340aec451ad132a9a04f7f697f6287931b3cff9"
+        "Changed: docs/adapters/launchdarkly.md at 37c35f7f861f61df31c6665495f30ab50927451e"
       ]
     },
     "skill:packages/core/skills/prism-runtime/SKILL.md": {
@@ -223,14 +223,14 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "b71d402363a03fb16032d5d0f92e02b74580cca5d55549abcb69a708bb1b3a0d",
+      "fingerprint": "f7f7a0770dba2e51a439d9851b963de9ef67d8cc671747b8bc64125039ea06dd",
       "snapshot": {
         "_artifacts/domain_map.yaml": "ec4e4219c374b72a7034bcfc2ec24542b41a3537a56a659cf5ef2c5fc15404a8",
         "_artifacts/skill_spec.md": "a117b9587c0ec78bfb1eb1f24db76b6d78a02178a69aa3190e4ab24d85a1651c",
         "_artifacts/skill_tree.yaml": "a5b883ace66e3cad91ba244be288518e9aa0bcffaa232e710485aa31dc81adce",
         "docs/adapters.md": "3ae7c0e60a9ed961bf945830bd12af9f5d6d523226f1bdac4c1a996cb5470d77",
         "docs/adapters/http.md": "138c52456f4f84f3a6ff5377eedffa2db8ed21a445f327b41e3c67f8cd3335c2",
-        "docs/adapters/launchdarkly.md": "6326ad270fa0b54636084ce3527f64617db984fef2d198d0d65d5962d34e2bf3",
+        "docs/adapters/launchdarkly.md": "ffcd5c912b28249070d1b34432cfa77b7b9bc371bebc56fcc37849db7b088f3e",
         "docs/adapters/memory.md": "8d23da2c4103a6e2d84b23da099a519a0df8dec7cbc25dfa5e9b383b222edb9e",
         "docs/adapters/posthog.md": "816e4e48ff5c0fff82625e7b0e55a0b7865a34ab97b900c4b6cd42eb00127790",
         "docs/context.md": "ab5e8f9527794d34591e56f7fc260f70fd41d42a79ea3a953ce1023b1882e519",
@@ -290,11 +290,11 @@
         "packages/vue/skills/vue-flags/SKILL.md": "b551e01b852a18b152a4bdd5315c443faf23efb333147f04d174519691f7ab42",
         "packages/vue/src/index.ts": "4c7c2ec8268f62a32e045cc3578c9aee2cd79a8791829f688d6210509a720cf6"
       },
-      "head": "2340aec451ad132a9a04f7f697f6287931b3cff9",
+      "head": "37c35f7f861f61df31c6665495f30ab50927451e",
       "outcome": "no-change",
-      "reason": "Retries of a failed switch are a quarter of a second apart. No skill gives a time.",
+      "reason": "A first retry of a failed switch does not wait, and later ones are a quarter of a second apart. No skill describes retries.",
       "evidence": [
-        "Changed: docs/adapters/launchdarkly.md at 2340aec451ad132a9a04f7f697f6287931b3cff9"
+        "Changed: docs/adapters/launchdarkly.md at 37c35f7f861f61df31c6665495f30ab50927451e"
       ]
     },
     "source:CONTRIBUTING.md": {
@@ -334,15 +334,15 @@
       ]
     },
     "source:docs/adapters/growthbook.md": {
-      "fingerprint": "c31f9dfe5eb7e7119f147e8164f7d449efbe75aa07f10c85283d6ad34f135cc9",
+      "fingerprint": "e1b4508eb2b2b55b0d42884f4a4c25affe56e3252849d0e3fed2a953ae7731f8",
       "snapshot": {
-        "docs/adapters/growthbook.md": "ab1077af0b934e83529a5eeda544552bf6c30c4bcd2d673f4d0766d2c62eebe0"
+        "docs/adapters/growthbook.md": "60b37a2ba4dc9fd01a1c1d61c3b7310ba771b1c269a7689152042c964347141d"
       },
-      "head": "2340aec451ad132a9a04f7f697f6287931b3cff9",
+      "head": "37c35f7f861f61df31c6665495f30ab50927451e",
       "outcome": "no-change",
-      "reason": "Retries of a failed switch are a quarter of a second apart. No skill gives a time.",
+      "reason": "A first retry of a failed switch does not wait, and later ones are a quarter of a second apart. No skill describes retries.",
       "evidence": [
-        "Changed: docs/adapters/growthbook.md at 2340aec451ad132a9a04f7f697f6287931b3cff9"
+        "Changed: docs/adapters/growthbook.md at 37c35f7f861f61df31c6665495f30ab50927451e"
       ]
     },
     "source:docs/adapters/openfeature.md": {
@@ -3250,27 +3250,27 @@
       ]
     },
     "source:packages/adapters/growthbook/src/failures.test.ts": {
-      "fingerprint": "f98722f9d27b81fcb533a0a4e99e2d0129b6a11ea4a7bd70e7cc03679442e83b",
+      "fingerprint": "4cbb704ff5caacf5445ea014c1ee22ea2b24d35342b0c1835c1a8a9680a1dd82",
       "snapshot": {
-        "packages/adapters/growthbook/src/failures.test.ts": "7d4d8f5c5fbdd2308be571dce44338ca0057e6d980b8d8194c463922edd0484e"
+        "packages/adapters/growthbook/src/failures.test.ts": "2996d77b5754f7d5e3b4bca347a064708d2cdf89903ce8ad15714adadac31da3"
       },
-      "head": "2340aec451ad132a9a04f7f697f6287931b3cff9",
+      "head": "37c35f7f861f61df31c6665495f30ab50927451e",
       "outcome": "no-change",
-      "reason": "Retries of a failed switch are a quarter of a second apart. No skill gives a time.",
+      "reason": "A first retry of a failed switch does not wait, and later ones are a quarter of a second apart. No skill describes retries.",
       "evidence": [
-        "Changed: packages/adapters/growthbook/src/failures.test.ts at 2340aec451ad132a9a04f7f697f6287931b3cff9"
+        "Changed: packages/adapters/growthbook/src/failures.test.ts at 37c35f7f861f61df31c6665495f30ab50927451e"
       ]
     },
     "source:packages/adapters/growthbook/src/growthbook.ts": {
-      "fingerprint": "019bc9b0eed629698514bdf4fecf55b15c4b35cd1d9ae546cdc50a0e2e72bb08",
+      "fingerprint": "583cf6298dcd45be25c87c3e4bc26b4471bccac3f0aaa866180677591f36f7af",
       "snapshot": {
-        "packages/adapters/growthbook/src/growthbook.ts": "c5ee9fd2d4ac70da993806b318cb24505d9a036026a1e82ab659136ddba77cfd"
+        "packages/adapters/growthbook/src/growthbook.ts": "beafb5275370db4764fa8f6fa4f5821b391e9b27f130641d70103bb66ca0464d"
       },
-      "head": "262cec84aed01e31a3a92f2946a7fcb02ada5591",
+      "head": "37c35f7f861f61df31c6665495f30ab50927451e",
       "outcome": "no-change",
-      "reason": "The adapters for LaunchDarkly React Native, Statsig and GrowthBook keep what worked before. No skill describes these cases.",
+      "reason": "A first retry of a failed switch does not wait, and later ones are a quarter of a second apart. No skill describes retries.",
       "evidence": [
-        "Changed: packages/adapters/growthbook/src/growthbook.ts at 262cec84aed01e31a3a92f2946a7fcb02ada5591"
+        "Changed: packages/adapters/growthbook/src/growthbook.ts at 37c35f7f861f61df31c6665495f30ab50927451e"
       ]
     },
     "source:packages/adapters/growthbook/src/utils/constants/unansweredSources.ts": {
@@ -3286,27 +3286,27 @@
       ]
     },
     "source:packages/adapters/launchdarkly-react-native/src/launchdarkly.ts": {
-      "fingerprint": "6f0e5cb79169fd76c7a22a24d2ab44915d7e626d79e9c76dc3a212d42cbbc074",
+      "fingerprint": "5e51eae8a4fd2a78f064e2203bbf59e78008db7b4fa5c01ddfb307a0bc44cc2a",
       "snapshot": {
-        "packages/adapters/launchdarkly-react-native/src/launchdarkly.ts": "158c45b9b22714f12fb5c6e6fcab613aecadc2c9d256b5abbc01adfee0c476c1"
+        "packages/adapters/launchdarkly-react-native/src/launchdarkly.ts": "b95522a78de4813fca0ea7ac7afd4eb3b6091fe0474784beaa04dc38c99f953f"
       },
-      "head": "65df8409fc00b336a98324206c3f3f779658587c",
+      "head": "37c35f7f861f61df31c6665495f30ab50927451e",
       "outcome": "no-change",
-      "reason": "The size of an adapter in the docs and an early return. No skill names either.",
+      "reason": "A first retry of a failed switch does not wait, and later ones are a quarter of a second apart. No skill describes retries.",
       "evidence": [
-        "Changed: packages/adapters/launchdarkly-react-native/src/launchdarkly.ts at 65df8409fc00b336a98324206c3f3f779658587c"
+        "Changed: packages/adapters/launchdarkly-react-native/src/launchdarkly.ts at 37c35f7f861f61df31c6665495f30ab50927451e"
       ]
     },
     "source:packages/adapters/launchdarkly-react-native/src/sdk.test.ts": {
-      "fingerprint": "383de65e6c7f4970dbcb49631cb1634b4866f6147bf91abc83a7ff0f4086dfa7",
+      "fingerprint": "3a8cdb5ddeeba1fdeef9f5f41f43d0cd855d5363b15fd4f77e1cd4b8ecf71d92",
       "snapshot": {
-        "packages/adapters/launchdarkly-react-native/src/sdk.test.ts": "aaf441328130fe3ffb6befc3b3c0f0ddb81b81b3ecebd1ad1a3c590fabd0d7a1"
+        "packages/adapters/launchdarkly-react-native/src/sdk.test.ts": "a8baf3291727fef8642eec7a8603de6e667519aeb0249c0364f33011a68c51be"
       },
-      "head": "2340aec451ad132a9a04f7f697f6287931b3cff9",
+      "head": "37c35f7f861f61df31c6665495f30ab50927451e",
       "outcome": "no-change",
-      "reason": "Retries of a failed switch are a quarter of a second apart. No skill gives a time.",
+      "reason": "A first retry of a failed switch does not wait, and later ones are a quarter of a second apart. No skill describes retries.",
       "evidence": [
-        "Changed: packages/adapters/launchdarkly-react-native/src/sdk.test.ts at 2340aec451ad132a9a04f7f697f6287931b3cff9"
+        "Changed: packages/adapters/launchdarkly-react-native/src/sdk.test.ts at 37c35f7f861f61df31c6665495f30ab50927451e"
       ]
     },
     "source:packages/adapters/launchdarkly-react-native/src/utils/createFlagOwners.ts": {
@@ -3790,15 +3790,15 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "da97b640a60e5684b3c9bae6f8407bb92dfa3b8be4931399db81b1ddf680c600",
+      "fingerprint": "baf94ae5e294e964ed239ccfbd0d342d670572633e28204f43e9486cfa3af9ac",
       "snapshot": {
-        "scripts/mutants.mjs": "e50eba820949fd57b534a30f3a4560c330cd1343eae68d9b05c2685cbba45447"
+        "scripts/mutants.mjs": "39bded7f2bb26089ada65f4d8991330fd39b2af0546888d21e3fe347a791fd4c"
       },
-      "head": "19098083a1f36d2f013a675113c0b527ffcd7aa2",
+      "head": "37c35f7f861f61df31c6665495f30ab50927451e",
       "outcome": "no-change",
-      "reason": "The size of an adapter in the docs. No skill names it.",
+      "reason": "A first retry of a failed switch does not wait, and later ones are a quarter of a second apart. No skill describes retries.",
       "evidence": [
-        "Changed: scripts/mutants.mjs at 19098083a1f36d2f013a675113c0b527ffcd7aa2"
+        "Changed: scripts/mutants.mjs at 37c35f7f861f61df31c6665495f30ab50927451e"
       ]
     },
     "source:scripts/mutate.config.mjs": {
@@ -3838,27 +3838,27 @@
       ]
     },
     "source:packages/adapters/growthbook/src/utils/createRetryPause.ts": {
-      "fingerprint": "080634d1bac0a364e2cf41e18d6d3dad5839c990e4406fe4a6d35fddafec8aff",
+      "fingerprint": "8d75b345df0635bc7feed28bdfe21b806c9385720a8a47c06ce861437fe58dbe",
       "snapshot": {
-        "packages/adapters/growthbook/src/utils/createRetryPause.ts": "351e3ebbaf662c0fd271c714430a20cbb3468eb74d1bd968c873969545f42db1"
+        "packages/adapters/growthbook/src/utils/createRetryPause.ts": "be5572657d86408023f68095457548ce71f1f5f0136f7364b986f757a8b229f4"
       },
-      "head": "2340aec451ad132a9a04f7f697f6287931b3cff9",
+      "head": "37c35f7f861f61df31c6665495f30ab50927451e",
       "outcome": "no-change",
-      "reason": "Retries of a failed switch are a quarter of a second apart. No skill gives a time.",
+      "reason": "A first retry of a failed switch does not wait, and later ones are a quarter of a second apart. No skill describes retries.",
       "evidence": [
-        "Changed: packages/adapters/growthbook/src/utils/createRetryPause.ts at 2340aec451ad132a9a04f7f697f6287931b3cff9"
+        "Changed: packages/adapters/growthbook/src/utils/createRetryPause.ts at 37c35f7f861f61df31c6665495f30ab50927451e"
       ]
     },
     "source:packages/adapters/launchdarkly-react-native/src/utils/createRetryPause.ts": {
-      "fingerprint": "af91be275647a7a43ec43fdb2d0f35cb98d59117689ff57655089f2f0910e5d0",
+      "fingerprint": "3626964b8468213cd8f01fa6bf2b16d4bbae08d801ee18d5bdb157e6edfa25ce",
       "snapshot": {
-        "packages/adapters/launchdarkly-react-native/src/utils/createRetryPause.ts": "351e3ebbaf662c0fd271c714430a20cbb3468eb74d1bd968c873969545f42db1"
+        "packages/adapters/launchdarkly-react-native/src/utils/createRetryPause.ts": "be5572657d86408023f68095457548ce71f1f5f0136f7364b986f757a8b229f4"
       },
-      "head": "2340aec451ad132a9a04f7f697f6287931b3cff9",
+      "head": "37c35f7f861f61df31c6665495f30ab50927451e",
       "outcome": "no-change",
-      "reason": "Retries of a failed switch are a quarter of a second apart. No skill gives a time.",
+      "reason": "A first retry of a failed switch does not wait, and later ones are a quarter of a second apart. No skill describes retries.",
       "evidence": [
-        "Changed: packages/adapters/launchdarkly-react-native/src/utils/createRetryPause.ts at 2340aec451ad132a9a04f7f697f6287931b3cff9"
+        "Changed: packages/adapters/launchdarkly-react-native/src/utils/createRetryPause.ts at 37c35f7f861f61df31c6665495f30ab50927451e"
       ]
     },
     "source:packages/adapters/launchdarkly-react-native/src/utils/readClient.ts": {
