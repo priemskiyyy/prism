@@ -298,15 +298,15 @@
       ]
     },
     "source:CONTRIBUTING.md": {
-      "fingerprint": "349e6518d2b6ed7c4ed2da973d1a588e5dc05d12f7eca7fe8dc96c35e55f454e",
+      "fingerprint": "fc38fb3fe3bb588d7303762651268c6dc71490cdca084e55cf124965768f4f36",
       "snapshot": {
-        "CONTRIBUTING.md": "a717b8913b07881fb82b9677ec01eb8c236b92f134c87978cdb69558b8853167"
+        "CONTRIBUTING.md": "f61e4eb971edc012facb5c4270f847d128072f7abeb4210357e74d0673645f42"
       },
-      "head": "09fa202f62f84ce384323b3502a81f7f3c9a78d1",
+      "head": "f71e1870b75edd9df7a26fddddb398c661909593",
       "outcome": "no-change",
-      "reason": "Contributor guide and check script only; no skill teaches them",
+      "reason": "Development tools, their settings and types that the build removes. No name, type or behavior that a skill describes changed.",
       "evidence": [
-        "Changed: CONTRIBUTING.md at 09fa202f62f84ce384323b3502a81f7f3c9a78d1"
+        "Changed: CONTRIBUTING.md at f71e1870b75edd9df7a26fddddb398c661909593"
       ]
     },
     "source:README.md": {
@@ -730,15 +730,15 @@
       ]
     },
     "source:scripts/verify-packages.mjs": {
-      "fingerprint": "f89dd9c63023eca44e4d49c9255a0e9d94954b5a16f345e3f7889fba361020b7",
+      "fingerprint": "31651afac6250f27353723fa00747e0880afe129fb323e7dcf7c79ea51244863",
       "snapshot": {
-        "scripts/verify-packages.mjs": "a8536ca5f491feb0d26acf74fddffe0f0ebe15e4e37fe2b0120f4b8de8b1497f"
+        "scripts/verify-packages.mjs": "aea8cf4b9e7f87377e046c73a1ea683f86633915d8ce69384b8eb5f0c88e1694"
       },
-      "head": "75cfaacbfa39c681c20a13ce78b32dab038567fe",
+      "head": "f71e1870b75edd9df7a26fddddb398c661909593",
       "outcome": "no-change",
-      "reason": "Release tooling and its documentation. No skill covers releasing.",
+      "reason": "Development tools, their settings and types that the build removes. No name, type or behavior that a skill describes changed.",
       "evidence": [
-        "Changed: scripts/verify-packages.mjs at 75cfaacbfa39c681c20a13ce78b32dab038567fe"
+        "Changed: scripts/verify-packages.mjs at f71e1870b75edd9df7a26fddddb398c661909593"
       ]
     },
     "source:scripts/verify-release.mjs": {
@@ -814,15 +814,471 @@
       ]
     },
     "source:pnpm-workspace.yaml": {
-      "fingerprint": "b01f542ff2710eddb755e7789251da4908abb4621bb83fc6623c66934c671963",
+      "fingerprint": "ec7514b76cab404833aea0d7cf56dbace94540aa9a9081e0cfefa6d88a02b6c8",
       "snapshot": {
-        "pnpm-workspace.yaml": "0b702496a110d843ac7a589348fef9b48c4f7300b1d89f31378f50b2975c1ab8"
+        "pnpm-workspace.yaml": "260216a2bb13c3a157f5255c910f969d31e3f91f6b85817888a1e6f4b4c875d3"
       },
-      "head": "86940347e60df7427ac91497828fa44f6d524a1e",
+      "head": "f71e1870b75edd9df7a26fddddb398c661909593",
       "outcome": "no-change",
-      "reason": "Only versions of dependencies changed, and no skill names one of them.",
+      "reason": "Development tools, their settings and types that the build removes. No name, type or behavior that a skill describes changed.",
       "evidence": [
-        "Changed: pnpm-workspace.yaml at 86940347e60df7427ac91497828fa44f6d524a1e"
+        "Changed: pnpm-workspace.yaml at f71e1870b75edd9df7a26fddddb398c661909593"
+      ]
+    },
+    "source:.github/workflows/ci.yml": {
+      "fingerprint": "03c40ed0f6191bf7d8e0c98fc2113ba63e85ec1f573c5485bf954ae0195fee91",
+      "snapshot": {
+        ".github/workflows/ci.yml": "27b183f64634b7bbc2abfc2137ff3321d187ad50c81fa8bff88da31d067a899a"
+      },
+      "head": "f71e1870b75edd9df7a26fddddb398c661909593",
+      "outcome": "no-change",
+      "reason": "Development tools, their settings and types that the build removes. No name, type or behavior that a skill describes changed.",
+      "evidence": [
+        "Changed: .github/workflows/ci.yml at f71e1870b75edd9df7a26fddddb398c661909593"
+      ]
+    },
+    "source:benchmarks/runtime.bench.ts": {
+      "fingerprint": "6ffe66d5da32898a49d5a9439a72e35348559bddecf7a0da6a92686f5aa9f8ca",
+      "snapshot": {
+        "benchmarks/runtime.bench.ts": "453121cd6638ae4cefed44a6d014318ce36c15a167159f8852cdd82f348172dc"
+      },
+      "head": "f71e1870b75edd9df7a26fddddb398c661909593",
+      "outcome": "no-change",
+      "reason": "Development tools, their settings and types that the build removes. No name, type or behavior that a skill describes changed.",
+      "evidence": [
+        "Changed: benchmarks/runtime.bench.ts at f71e1870b75edd9df7a26fddddb398c661909593"
+      ]
+    },
+    "source:docs/tsconfig.json": {
+      "fingerprint": "667fc334ae293fc7144ad611aaaf976fc10d27dfd8284822078ea6c054eb8f26",
+      "snapshot": {
+        "docs/tsconfig.json": "b9259ddbc23adc1f1bd1a62dc476441f097d3b61d47ae94ce13ee69c4181f3fe"
+      },
+      "head": "f71e1870b75edd9df7a26fddddb398c661909593",
+      "outcome": "no-change",
+      "reason": "Development tools, their settings and types that the build removes. No name, type or behavior that a skill describes changed.",
+      "evidence": [
+        "Changed: docs/tsconfig.json at f71e1870b75edd9df7a26fddddb398c661909593"
+      ]
+    },
+    "source:examples/expo/tsconfig.json": {
+      "fingerprint": "091ec1b62ed1f3c015902d804b5de147c84e46af7434ebea2e59c7a17bd2e209",
+      "snapshot": {
+        "examples/expo/tsconfig.json": "357cb23cb429cbd93452aa7284fa09059294ab1acc407254bcfe218b40d68e14"
+      },
+      "head": "f71e1870b75edd9df7a26fddddb398c661909593",
+      "outcome": "no-change",
+      "reason": "Development tools, their settings and types that the build removes. No name, type or behavior that a skill describes changed.",
+      "evidence": [
+        "Changed: examples/expo/tsconfig.json at f71e1870b75edd9df7a26fddddb398c661909593"
+      ]
+    },
+    "source:examples/react/tsconfig.json": {
+      "fingerprint": "dd78332611b06cc24d1c6ad192b161a2f79e9af71d1984f27fb1382e7eb66299",
+      "snapshot": {
+        "examples/react/tsconfig.json": "0c1c50240ef352f22efb980a8720a108e5614212eb705e3060f7f9c84e471c68"
+      },
+      "head": "f71e1870b75edd9df7a26fddddb398c661909593",
+      "outcome": "no-change",
+      "reason": "Development tools, their settings and types that the build removes. No name, type or behavior that a skill describes changed.",
+      "evidence": [
+        "Changed: examples/react/tsconfig.json at f71e1870b75edd9df7a26fddddb398c661909593"
+      ]
+    },
+    "source:examples/server/tsconfig.json": {
+      "fingerprint": "efce88f9029ee3d0ba44cfae3010e755b73f46787660077644cce2a14d746a55",
+      "snapshot": {
+        "examples/server/tsconfig.json": "8e31c62edfa51759d76b0eb244cfb6aca13331331cd38789f71ecd106005249f"
+      },
+      "head": "f71e1870b75edd9df7a26fddddb398c661909593",
+      "outcome": "no-change",
+      "reason": "Development tools, their settings and types that the build removes. No name, type or behavior that a skill describes changed.",
+      "evidence": [
+        "Changed: examples/server/tsconfig.json at f71e1870b75edd9df7a26fddddb398c661909593"
+      ]
+    },
+    "source:examples/shared/tsconfig.json": {
+      "fingerprint": "7867662bc697ea8978e1c688bf5675b13589e28632f2a37d85818a94aba0c084",
+      "snapshot": {
+        "examples/shared/tsconfig.json": "4f252d6b5526cbc2f12cb94e8b25db3b019c18900073df25904286581efc9ad0"
+      },
+      "head": "f71e1870b75edd9df7a26fddddb398c661909593",
+      "outcome": "no-change",
+      "reason": "Development tools, their settings and types that the build removes. No name, type or behavior that a skill describes changed.",
+      "evidence": [
+        "Changed: examples/shared/tsconfig.json at f71e1870b75edd9df7a26fddddb398c661909593"
+      ]
+    },
+    "source:examples/solid/tsconfig.json": {
+      "fingerprint": "e9bbd9421b76ba5caf8535417474080c3e2a085f476deccf45cc957cfb16fd38",
+      "snapshot": {
+        "examples/solid/tsconfig.json": "286e7aba8ead87da21058bf8373f3e1e02db7c3537de387c9e5474d7179ee580"
+      },
+      "head": "f71e1870b75edd9df7a26fddddb398c661909593",
+      "outcome": "no-change",
+      "reason": "Development tools, their settings and types that the build removes. No name, type or behavior that a skill describes changed.",
+      "evidence": [
+        "Changed: examples/solid/tsconfig.json at f71e1870b75edd9df7a26fddddb398c661909593"
+      ]
+    },
+    "source:examples/svelte/src/components/Courier/ChannelNav.svelte": {
+      "fingerprint": "98d6168ad6a5b9f38db1e4a98848cc314ae0996bcad90aff91ea55ce208a50f1",
+      "snapshot": {
+        "examples/svelte/src/components/Courier/ChannelNav.svelte": "27cc8b6878513ff373f0290ab4281d042899cfb68238691ce0e1229f5fc28267"
+      },
+      "head": "f71e1870b75edd9df7a26fddddb398c661909593",
+      "outcome": "no-change",
+      "reason": "Development tools, their settings and types that the build removes. No name, type or behavior that a skill describes changed.",
+      "evidence": [
+        "Changed: examples/svelte/src/components/Courier/ChannelNav.svelte at f71e1870b75edd9df7a26fddddb398c661909593"
+      ]
+    },
+    "source:examples/svelte/src/components/Courier/ConversationList.svelte": {
+      "fingerprint": "336031567ebf32e002b92c07ad99781ee634f9231aff6c47461e95ea91910609",
+      "snapshot": {
+        "examples/svelte/src/components/Courier/ConversationList.svelte": "902cd9301d5adbd14b330da0c5becaa24eb3bb59617587d077f8b5b9ecc0b2cc"
+      },
+      "head": "f71e1870b75edd9df7a26fddddb398c661909593",
+      "outcome": "no-change",
+      "reason": "Development tools, their settings and types that the build removes. No name, type or behavior that a skill describes changed.",
+      "evidence": [
+        "Changed: examples/svelte/src/components/Courier/ConversationList.svelte at f71e1870b75edd9df7a26fddddb398c661909593"
+      ]
+    },
+    "source:examples/svelte/src/components/Courier/WorkspaceTabs.svelte": {
+      "fingerprint": "4d69bb05f6e316b484b8a36ace6de37eb2f075d0efc38376bb3b345170bd96f4",
+      "snapshot": {
+        "examples/svelte/src/components/Courier/WorkspaceTabs.svelte": "54dcf77c94eaa00288796defe3aa7729c541288ec3d062399f95c6b6da334963"
+      },
+      "head": "f71e1870b75edd9df7a26fddddb398c661909593",
+      "outcome": "no-change",
+      "reason": "Development tools, their settings and types that the build removes. No name, type or behavior that a skill describes changed.",
+      "evidence": [
+        "Changed: examples/svelte/src/components/Courier/WorkspaceTabs.svelte at f71e1870b75edd9df7a26fddddb398c661909593"
+      ]
+    },
+    "source:examples/svelte/tsconfig.json": {
+      "fingerprint": "69605ef3ed24178973047b3f165ca4deb05f4ebeac200ea3548de7e79dcb3b59",
+      "snapshot": {
+        "examples/svelte/tsconfig.json": "63ea2074ead7f198f722f38260b46c5f576a8204a1a88d446e0adea211c26d42"
+      },
+      "head": "f71e1870b75edd9df7a26fddddb398c661909593",
+      "outcome": "no-change",
+      "reason": "Development tools, their settings and types that the build removes. No name, type or behavior that a skill describes changed.",
+      "evidence": [
+        "Changed: examples/svelte/tsconfig.json at f71e1870b75edd9df7a26fddddb398c661909593"
+      ]
+    },
+    "source:examples/vue/tsconfig.json": {
+      "fingerprint": "a2423faeb2d6335eac983238ef8e0a9f3e7fcc3454a729b4cf2e8a80423cfbaf",
+      "snapshot": {
+        "examples/vue/tsconfig.json": "8c85f25a235ce6631e2b223b85a9b8c27ea536efbcfae18939a30e289885227d"
+      },
+      "head": "f71e1870b75edd9df7a26fddddb398c661909593",
+      "outcome": "no-change",
+      "reason": "Development tools, their settings and types that the build removes. No name, type or behavior that a skill describes changed.",
+      "evidence": [
+        "Changed: examples/vue/tsconfig.json at f71e1870b75edd9df7a26fddddb398c661909593"
+      ]
+    },
+    "source:packages/adapters/configcat/tsconfig.json": {
+      "fingerprint": "3d688e4650c60c5b2a1fd42d543286b05c4e44217af59adf9467f75e9cae3d59",
+      "snapshot": {
+        "packages/adapters/configcat/tsconfig.json": "7d3ed30364893e930c6c9f5f420c03306bfcd26db72b0bf00ee23608cc82836f"
+      },
+      "head": "f71e1870b75edd9df7a26fddddb398c661909593",
+      "outcome": "no-change",
+      "reason": "Development tools, their settings and types that the build removes. No name, type or behavior that a skill describes changed.",
+      "evidence": [
+        "Changed: packages/adapters/configcat/tsconfig.json at f71e1870b75edd9df7a26fddddb398c661909593"
+      ]
+    },
+    "source:packages/adapters/growthbook/tsconfig.json": {
+      "fingerprint": "674e60c9cb0b0c838bea00e1dae4275f7e4db402417021c0139678b37a8139ae",
+      "snapshot": {
+        "packages/adapters/growthbook/tsconfig.json": "7d3ed30364893e930c6c9f5f420c03306bfcd26db72b0bf00ee23608cc82836f"
+      },
+      "head": "f71e1870b75edd9df7a26fddddb398c661909593",
+      "outcome": "no-change",
+      "reason": "Development tools, their settings and types that the build removes. No name, type or behavior that a skill describes changed.",
+      "evidence": [
+        "Changed: packages/adapters/growthbook/tsconfig.json at f71e1870b75edd9df7a26fddddb398c661909593"
+      ]
+    },
+    "source:packages/adapters/http/tsconfig.json": {
+      "fingerprint": "8d8509bf6636e4e55caac0d93919f6d5ae28d3857f4356a9fde4188295312b89",
+      "snapshot": {
+        "packages/adapters/http/tsconfig.json": "7d3ed30364893e930c6c9f5f420c03306bfcd26db72b0bf00ee23608cc82836f"
+      },
+      "head": "f71e1870b75edd9df7a26fddddb398c661909593",
+      "outcome": "no-change",
+      "reason": "Development tools, their settings and types that the build removes. No name, type or behavior that a skill describes changed.",
+      "evidence": [
+        "Changed: packages/adapters/http/tsconfig.json at f71e1870b75edd9df7a26fddddb398c661909593"
+      ]
+    },
+    "source:packages/adapters/launchdarkly-react-native/tsconfig.json": {
+      "fingerprint": "be627ff902ef093bd32204093630cd1167cd2335d8e597efe8b787327f428968",
+      "snapshot": {
+        "packages/adapters/launchdarkly-react-native/tsconfig.json": "7d3ed30364893e930c6c9f5f420c03306bfcd26db72b0bf00ee23608cc82836f"
+      },
+      "head": "f71e1870b75edd9df7a26fddddb398c661909593",
+      "outcome": "no-change",
+      "reason": "Development tools, their settings and types that the build removes. No name, type or behavior that a skill describes changed.",
+      "evidence": [
+        "Changed: packages/adapters/launchdarkly-react-native/tsconfig.json at f71e1870b75edd9df7a26fddddb398c661909593"
+      ]
+    },
+    "source:packages/adapters/launchdarkly-web/tsconfig.json": {
+      "fingerprint": "42fe96f8f263d1d29f6114bcf1dfbd90f103b597dcc44291ef404c32113555b9",
+      "snapshot": {
+        "packages/adapters/launchdarkly-web/tsconfig.json": "7d3ed30364893e930c6c9f5f420c03306bfcd26db72b0bf00ee23608cc82836f"
+      },
+      "head": "f71e1870b75edd9df7a26fddddb398c661909593",
+      "outcome": "no-change",
+      "reason": "Development tools, their settings and types that the build removes. No name, type or behavior that a skill describes changed.",
+      "evidence": [
+        "Changed: packages/adapters/launchdarkly-web/tsconfig.json at f71e1870b75edd9df7a26fddddb398c661909593"
+      ]
+    },
+    "source:packages/adapters/memory/tsconfig.json": {
+      "fingerprint": "ef88d5f04ba03e38177567a0e99af6df50fa1e214f1eda9e2fb0b98ee33d2c7f",
+      "snapshot": {
+        "packages/adapters/memory/tsconfig.json": "7d3ed30364893e930c6c9f5f420c03306bfcd26db72b0bf00ee23608cc82836f"
+      },
+      "head": "f71e1870b75edd9df7a26fddddb398c661909593",
+      "outcome": "no-change",
+      "reason": "Development tools, their settings and types that the build removes. No name, type or behavior that a skill describes changed.",
+      "evidence": [
+        "Changed: packages/adapters/memory/tsconfig.json at f71e1870b75edd9df7a26fddddb398c661909593"
+      ]
+    },
+    "source:packages/adapters/openfeature-web/tsconfig.json": {
+      "fingerprint": "dbbe175edffacea959135e701c7206f8138cea4a85fb52c8d128c199f70a3389",
+      "snapshot": {
+        "packages/adapters/openfeature-web/tsconfig.json": "7d3ed30364893e930c6c9f5f420c03306bfcd26db72b0bf00ee23608cc82836f"
+      },
+      "head": "f71e1870b75edd9df7a26fddddb398c661909593",
+      "outcome": "no-change",
+      "reason": "Development tools, their settings and types that the build removes. No name, type or behavior that a skill describes changed.",
+      "evidence": [
+        "Changed: packages/adapters/openfeature-web/tsconfig.json at f71e1870b75edd9df7a26fddddb398c661909593"
+      ]
+    },
+    "source:packages/adapters/openfeature/tsconfig.json": {
+      "fingerprint": "d782dfaa00d345bbfd31371965cfa7c706b034f7f482eff3cf0d214f4057554f",
+      "snapshot": {
+        "packages/adapters/openfeature/tsconfig.json": "7d3ed30364893e930c6c9f5f420c03306bfcd26db72b0bf00ee23608cc82836f"
+      },
+      "head": "f71e1870b75edd9df7a26fddddb398c661909593",
+      "outcome": "no-change",
+      "reason": "Development tools, their settings and types that the build removes. No name, type or behavior that a skill describes changed.",
+      "evidence": [
+        "Changed: packages/adapters/openfeature/tsconfig.json at f71e1870b75edd9df7a26fddddb398c661909593"
+      ]
+    },
+    "source:packages/adapters/posthog/tsconfig.json": {
+      "fingerprint": "bba00ab07e2901716f51eaaddd9a477e7cd71014e3ca5cc1b7c1c75ae853ab25",
+      "snapshot": {
+        "packages/adapters/posthog/tsconfig.json": "7d3ed30364893e930c6c9f5f420c03306bfcd26db72b0bf00ee23608cc82836f"
+      },
+      "head": "f71e1870b75edd9df7a26fddddb398c661909593",
+      "outcome": "no-change",
+      "reason": "Development tools, their settings and types that the build removes. No name, type or behavior that a skill describes changed.",
+      "evidence": [
+        "Changed: packages/adapters/posthog/tsconfig.json at f71e1870b75edd9df7a26fddddb398c661909593"
+      ]
+    },
+    "source:packages/adapters/statsig/tsconfig.json": {
+      "fingerprint": "dc7408515bc30715c55c599a4ca5fbf029ab9fa0ff880ce722c6662c63860b0b",
+      "snapshot": {
+        "packages/adapters/statsig/tsconfig.json": "7d3ed30364893e930c6c9f5f420c03306bfcd26db72b0bf00ee23608cc82836f"
+      },
+      "head": "f71e1870b75edd9df7a26fddddb398c661909593",
+      "outcome": "no-change",
+      "reason": "Development tools, their settings and types that the build removes. No name, type or behavior that a skill describes changed.",
+      "evidence": [
+        "Changed: packages/adapters/statsig/tsconfig.json at f71e1870b75edd9df7a26fddddb398c661909593"
+      ]
+    },
+    "source:packages/adapters/unleash/tsconfig.json": {
+      "fingerprint": "334596fc0385144210341a023ec54aeaee852380dd2487357edd62fb9c8764d1",
+      "snapshot": {
+        "packages/adapters/unleash/tsconfig.json": "7d3ed30364893e930c6c9f5f420c03306bfcd26db72b0bf00ee23608cc82836f"
+      },
+      "head": "f71e1870b75edd9df7a26fddddb398c661909593",
+      "outcome": "no-change",
+      "reason": "Development tools, their settings and types that the build removes. No name, type or behavior that a skill describes changed.",
+      "evidence": [
+        "Changed: packages/adapters/unleash/tsconfig.json at f71e1870b75edd9df7a26fddddb398c661909593"
+      ]
+    },
+    "source:packages/check/tsconfig.json": {
+      "fingerprint": "033aab144823dde68dfea0738cb83d3697bdd06fe138bd4cc7ce4a98b52311cd",
+      "snapshot": {
+        "packages/check/tsconfig.json": "8ec38a296ac4b7f8c21bf43f290a455aefb18370cb128c6c413a70b36908fbe6"
+      },
+      "head": "f71e1870b75edd9df7a26fddddb398c661909593",
+      "outcome": "no-change",
+      "reason": "Development tools, their settings and types that the build removes. No name, type or behavior that a skill describes changed.",
+      "evidence": [
+        "Changed: packages/check/tsconfig.json at f71e1870b75edd9df7a26fddddb398c661909593"
+      ]
+    },
+    "source:packages/core/src/internal/json.ts": {
+      "fingerprint": "ed1b369241f64d1a1a63d425beeee65ca9bec73683f7287012906ca6c5bfec85",
+      "snapshot": {
+        "packages/core/src/internal/json.ts": "d07b20639b45485fda435c115a5a08d75be255a9f595b59d641821e3ffc8d6eb"
+      },
+      "head": "f71e1870b75edd9df7a26fddddb398c661909593",
+      "outcome": "no-change",
+      "reason": "Development tools, their settings and types that the build removes. No name, type or behavior that a skill describes changed.",
+      "evidence": [
+        "Changed: packages/core/src/internal/json.ts at f71e1870b75edd9df7a26fddddb398c661909593"
+      ]
+    },
+    "source:packages/core/tsconfig.json": {
+      "fingerprint": "3ccafeb8f0dee456114834f6583eaddefd540851ea9dd06e2eabadafc8e3618f",
+      "snapshot": {
+        "packages/core/tsconfig.json": "8ec38a296ac4b7f8c21bf43f290a455aefb18370cb128c6c413a70b36908fbe6"
+      },
+      "head": "f71e1870b75edd9df7a26fddddb398c661909593",
+      "outcome": "no-change",
+      "reason": "Development tools, their settings and types that the build removes. No name, type or behavior that a skill describes changed.",
+      "evidence": [
+        "Changed: packages/core/tsconfig.json at f71e1870b75edd9df7a26fddddb398c661909593"
+      ]
+    },
+    "source:packages/devtools/tsconfig.json": {
+      "fingerprint": "f97428618dbe0227ded3b4be46844d0d34fc36c28fe35ed387b02b55415ddb19",
+      "snapshot": {
+        "packages/devtools/tsconfig.json": "8ec38a296ac4b7f8c21bf43f290a455aefb18370cb128c6c413a70b36908fbe6"
+      },
+      "head": "f71e1870b75edd9df7a26fddddb398c661909593",
+      "outcome": "no-change",
+      "reason": "Development tools, their settings and types that the build removes. No name, type or behavior that a skill describes changed.",
+      "evidence": [
+        "Changed: packages/devtools/tsconfig.json at f71e1870b75edd9df7a26fddddb398c661909593"
+      ]
+    },
+    "source:packages/integrations/simulcast/tsconfig.json": {
+      "fingerprint": "d50f483bf21d2b7931c8a2383fec9804e394e175af45836a488ef5700d86372a",
+      "snapshot": {
+        "packages/integrations/simulcast/tsconfig.json": "7d3ed30364893e930c6c9f5f420c03306bfcd26db72b0bf00ee23608cc82836f"
+      },
+      "head": "f71e1870b75edd9df7a26fddddb398c661909593",
+      "outcome": "no-change",
+      "reason": "Development tools, their settings and types that the build removes. No name, type or behavior that a skill describes changed.",
+      "evidence": [
+        "Changed: packages/integrations/simulcast/tsconfig.json at f71e1870b75edd9df7a26fddddb398c661909593"
+      ]
+    },
+    "source:packages/react/src/hooks/internal/trackFlagReads.ts": {
+      "fingerprint": "6afd518bc3d4ed90298d42ba0d00798a35815c6ec51bd0f54c088ad05d50e292",
+      "snapshot": {
+        "packages/react/src/hooks/internal/trackFlagReads.ts": "e6da772c6b0192b2d2ef39f7d3bf45a055d562748e91b97088c82bca9ff83183"
+      },
+      "head": "f71e1870b75edd9df7a26fddddb398c661909593",
+      "outcome": "no-change",
+      "reason": "Development tools, their settings and types that the build removes. No name, type or behavior that a skill describes changed.",
+      "evidence": [
+        "Changed: packages/react/src/hooks/internal/trackFlagReads.ts at f71e1870b75edd9df7a26fddddb398c661909593"
+      ]
+    },
+    "source:packages/react/tsconfig.json": {
+      "fingerprint": "4c97335222c02995d9855c436d2bbebe3ee0f512023ee2dfb9d7c1c33c008e57",
+      "snapshot": {
+        "packages/react/tsconfig.json": "8ec38a296ac4b7f8c21bf43f290a455aefb18370cb128c6c413a70b36908fbe6"
+      },
+      "head": "f71e1870b75edd9df7a26fddddb398c661909593",
+      "outcome": "no-change",
+      "reason": "Development tools, their settings and types that the build removes. No name, type or behavior that a skill describes changed.",
+      "evidence": [
+        "Changed: packages/react/tsconfig.json at f71e1870b75edd9df7a26fddddb398c661909593"
+      ]
+    },
+    "source:packages/solid/tsconfig.json": {
+      "fingerprint": "a5350ed8d222c6bd1d4f911c95e80ee730850629fd0fbdcfca24257da2714f1b",
+      "snapshot": {
+        "packages/solid/tsconfig.json": "8ec38a296ac4b7f8c21bf43f290a455aefb18370cb128c6c413a70b36908fbe6"
+      },
+      "head": "f71e1870b75edd9df7a26fddddb398c661909593",
+      "outcome": "no-change",
+      "reason": "Development tools, their settings and types that the build removes. No name, type or behavior that a skill describes changed.",
+      "evidence": [
+        "Changed: packages/solid/tsconfig.json at f71e1870b75edd9df7a26fddddb398c661909593"
+      ]
+    },
+    "source:packages/svelte/tsconfig.json": {
+      "fingerprint": "3e3c7b43641359fc23cc5ab417054280f232d2708e0ac6c7f8602f1f62e18be0",
+      "snapshot": {
+        "packages/svelte/tsconfig.json": "6163ed18faa01373dc1a16af7624bb8d4f09f953676fbb78858dd2843a643cb8"
+      },
+      "head": "f71e1870b75edd9df7a26fddddb398c661909593",
+      "outcome": "no-change",
+      "reason": "Development tools, their settings and types that the build removes. No name, type or behavior that a skill describes changed.",
+      "evidence": [
+        "Changed: packages/svelte/tsconfig.json at f71e1870b75edd9df7a26fddddb398c661909593"
+      ]
+    },
+    "source:packages/vue/src/composables/internal/useObservableValue.ts": {
+      "fingerprint": "579a003e7bc4e36fe29379b9782a97866cbda75c7d804959ac646de4fc8b4ec3",
+      "snapshot": {
+        "packages/vue/src/composables/internal/useObservableValue.ts": "f4c3d0a5534a717c481e7bdf5583dd7770e1d5a2f8c7a2a25edc14d73f7ed470"
+      },
+      "head": "f71e1870b75edd9df7a26fddddb398c661909593",
+      "outcome": "no-change",
+      "reason": "Development tools, their settings and types that the build removes. No name, type or behavior that a skill describes changed.",
+      "evidence": [
+        "Changed: packages/vue/src/composables/internal/useObservableValue.ts at f71e1870b75edd9df7a26fddddb398c661909593"
+      ]
+    },
+    "source:packages/vue/tsconfig.json": {
+      "fingerprint": "b4a9303e65ea401e56f00c43a7cdebf4d006836eb10506dba7e401e82e489052",
+      "snapshot": {
+        "packages/vue/tsconfig.json": "8ec38a296ac4b7f8c21bf43f290a455aefb18370cb128c6c413a70b36908fbe6"
+      },
+      "head": "f71e1870b75edd9df7a26fddddb398c661909593",
+      "outcome": "no-change",
+      "reason": "Development tools, their settings and types that the build removes. No name, type or behavior that a skill describes changed.",
+      "evidence": [
+        "Changed: packages/vue/tsconfig.json at f71e1870b75edd9df7a26fddddb398c661909593"
+      ]
+    },
+    "source:scripts/check.mjs": {
+      "fingerprint": "6f899aa651556bf878d04099fc98e365a21a5af3518e7243f95ea1329c09352e",
+      "snapshot": {
+        "scripts/check.mjs": "ad47bf15de78c432a4cfe900e5dd2656eb190bc3c5556e815c52998817a2431c"
+      },
+      "head": "f71e1870b75edd9df7a26fddddb398c661909593",
+      "outcome": "no-change",
+      "reason": "Development tools, their settings and types that the build removes. No name, type or behavior that a skill describes changed.",
+      "evidence": [
+        "Changed: scripts/check.mjs at f71e1870b75edd9df7a26fddddb398c661909593"
+      ]
+    },
+    "source:scripts/packages.mjs": {
+      "fingerprint": "20939156e55adfffbe9b0a14379241c73d9b707d9527f4dd9352b34ddec772c0",
+      "snapshot": {
+        "scripts/packages.mjs": "d13b403bce120604f689955f99e330b7585d822a1aa929ec8c72630fb5bb7044"
+      },
+      "head": "f71e1870b75edd9df7a26fddddb398c661909593",
+      "outcome": "no-change",
+      "reason": "Development tools, their settings and types that the build removes. No name, type or behavior that a skill describes changed.",
+      "evidence": [
+        "Changed: scripts/packages.mjs at f71e1870b75edd9df7a26fddddb398c661909593"
+      ]
+    },
+    "source:scripts/verify-no-any.mjs": {
+      "fingerprint": "d15e5814cb9cd2d7a27fd34575e502bae931bdcf9896f3f9dd1bbb7317de4b2f",
+      "snapshot": {
+        "scripts/verify-no-any.mjs": "48b7ba25caab5ac35c215564814b33bb6d3c6e00e384ee284159a0142ef23bcd"
+      },
+      "head": "f71e1870b75edd9df7a26fddddb398c661909593",
+      "outcome": "no-change",
+      "reason": "Development tools, their settings and types that the build removes. No name, type or behavior that a skill describes changed.",
+      "evidence": [
+        "Changed: scripts/verify-no-any.mjs at f71e1870b75edd9df7a26fddddb398c661909593"
       ]
     }
   }
