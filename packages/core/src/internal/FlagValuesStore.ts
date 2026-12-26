@@ -28,7 +28,20 @@ export class FlagValuesStore {
   observe(): ObservableValue<Values> {
     return {
       get: () => this.#get(),
-      subscribe: (listener) => this.#store.observable.subscribe(listener),
+      subscribe: (listener) => {
+        // The store learns of a batch when it is announced, and this one may know it already.
+        let known = this.#get();
+
+        return this.#store.observable.subscribe((values) => {
+          if (values === known) {
+            return;
+          }
+
+          known = values;
+
+          return listener(values);
+        });
+      },
     };
   }
 

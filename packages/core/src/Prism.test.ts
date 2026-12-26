@@ -286,6 +286,30 @@ describe("values", () => {
     expect(values).toEqual({ enabled: false });
     await flags.dispose();
   });
+
+  test("a values subscription made while a batch is announced does not replay it", async () => {
+    const flags = new Prism({
+      adapter: createMockAdapter({
+        evaluate: () => ({ enabled: { value: true } }),
+      }),
+      flags: { enabled: flag(z.boolean(), { fallback: false }) },
+    });
+
+    const heard = vi.fn();
+    const seen: unknown[] = [];
+
+    flags.flag("enabled").subscribe(() => {
+      seen.push(flags.values.get());
+      flags.values.subscribe(heard);
+    });
+    await flags.start({ context: {} });
+    expect(seen).toEqual([{ enabled: true }]);
+    expect(
+      heard,
+      "the snapshot was current when the listener subscribed",
+    ).not.toHaveBeenCalled();
+    await flags.dispose();
+  });
 });
 
 describe("reads and publication", () => {
