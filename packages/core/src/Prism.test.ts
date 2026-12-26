@@ -1027,6 +1027,42 @@ describe("disposal", () => {
     expect(second).not.toHaveBeenCalled();
     expect(flags.flag("second").get()).toBe(true);
   });
+
+  test("a runtime disposed while the adapter opens stays disposed and releases the session", async () => {
+    const adapter = createMockAdapter();
+    let disposal: Promise<void> | undefined;
+
+    const flags = new Prism({
+      adapter: {
+        name: "opening",
+        open: (observer) => {
+          const session = adapter.open(observer);
+
+          disposal = flags.dispose();
+
+          return session;
+        },
+      },
+      flags: { enabled: flag(z.boolean(), { fallback: false }) },
+    });
+
+    const startup = flags.start({ context: {} }).then(
+      () => "resolved",
+      (error: unknown) => (error instanceof PrismError ? error.code : error),
+    );
+
+    const outcome = await startup;
+
+    await disposal;
+
+    const { disposals } = adapter.controller;
+
+    await flags.dispose();
+    expect(
+      { outcome, disposals },
+      "start on a disposed runtime rejects, and an opened session is released",
+    ).toEqual({ outcome: "DISPOSED", disposals: 1 });
+  });
 });
 
 describe("adapter identity", () => {

@@ -1,6 +1,7 @@
 import { Connection } from "src/internal/Connection";
 import { FlagRecord } from "src/internal/FlagRecord";
 import { FlagValuesStore } from "src/internal/FlagValuesStore";
+import { invokeIsolated } from "src/internal/invokeIsolated";
 import { normalizeContext } from "src/internal/normalizeContext";
 import type { Notify } from "src/internal/publish";
 import { ValueStore } from "src/internal/ValueStore";
@@ -130,8 +131,17 @@ export class Prism<S extends FlagDefinitions, C> {
       return state.connection.apply(next);
     }
 
+    const session = this.#open();
+
+    // Whoever is called by `open` can end this runtime, or start it, before there is a session to release.
+    if (this.#state !== state) {
+      invokeIsolated(() => session.dispose());
+
+      return this.#getConnection().apply(next);
+    }
+
     const connection = new Connection<C>({
-      session: this.#adapter.open({ invalidate: () => this.#invalidate() }),
+      session,
       context: next,
       records: [...this.#records.values()],
       status: this.#status,
