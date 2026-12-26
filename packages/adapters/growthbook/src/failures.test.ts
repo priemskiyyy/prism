@@ -115,3 +115,36 @@ test("the user of before is served from the cache after a switch that failed", a
   await flags.dispose();
   client.destroy();
 });
+
+test("a feature blocked by a prerequisite is missing, not a validation error", async () => {
+  const client = new GrowthBook({
+    features: {
+      parent: { defaultValue: false },
+      admin: {
+        defaultValue: true,
+        rules: [
+          {
+            parentConditions: [
+              { id: "parent", condition: { value: true }, gate: true },
+            ],
+          },
+        ],
+      },
+    },
+  });
+
+  const flags = createFlags(client);
+
+  try {
+    await flags.start({ context: { id: "alice" } });
+    expect(client.getFeatureValue("admin", "the default")).toBe("the default");
+
+    expect(
+      flags.flag("admin").details.get(),
+      "GrowthBook answers null for a blocked feature, which means `use your default`, and the adapter passes the null on as a value",
+    ).toEqual({ value: false, resolution: "missing" });
+  } finally {
+    await flags.dispose();
+    client.destroy();
+  }
+});

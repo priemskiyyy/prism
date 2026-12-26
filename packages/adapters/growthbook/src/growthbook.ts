@@ -1,6 +1,7 @@
 import type { Attributes, GrowthBook } from "@growthbook/growthbook";
 import { createFlagAdapter, PrismError } from "@priemskiyyy/prism";
 import type { Evaluation, FlagAdapter } from "@priemskiyyy/prism";
+import { UNANSWERED_SOURCES } from "src/utils/constants/unansweredSources";
 
 export type GrowthBookOptions<C> = {
   client: GrowthBook;
@@ -55,7 +56,7 @@ export const growthbook = <C>({
           for (const { key } of flags) {
             const result = client.evalFeature(key);
 
-            if (result.source === "unknownFeature") {
+            if (UNANSWERED_SOURCES.has(result.source)) {
               continue;
             }
 
