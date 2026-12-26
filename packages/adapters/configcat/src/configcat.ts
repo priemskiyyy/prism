@@ -21,7 +21,10 @@ export const configcat = <C>({
         identify: async () => {
           await client.waitForReady();
         },
-        read: ({ context, flags }) => {
+        read: async ({ context, flags }) => {
+          // A lazy client downloads its config when it is asked, and a snapshot never asks. This evaluates nothing.
+          await client.getAllKeysAsync();
+
           const snapshot = client.snapshot();
           const configcatUser = user(context);
           const evaluations = new Map<string, Evaluation>();
