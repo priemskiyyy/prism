@@ -686,7 +686,8 @@ export const mutants = [
     replace: "",
   },
   {
-    describes: "launchdarkly-react-native keeps somebody who tries again waiting for too long",
+    describes:
+      "launchdarkly-react-native keeps somebody who tries again waiting for too long",
     file: "packages/adapters/launchdarkly-react-native/src/utils/createRetryPause.ts",
     find: "const PAUSE = 250;",
     replace: "const PAUSE = 1_000;",
