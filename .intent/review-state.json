@@ -418,15 +418,15 @@
       ]
     },
     "source:docs/performance.md": {
-      "fingerprint": "98c3157ee43c5def139275e976df3b81970b13adc5da4f3180e0331d5183dd11",
+      "fingerprint": "1242346b4087a31d0aed473f471dee23742b793404ab61e1b7bdb9b574e6c433",
       "snapshot": {
-        "docs/performance.md": "c2091c8ccab7a0e4cd899c9bae09d53b76859bbcdb8dad080965efd55f561adf"
+        "docs/performance.md": "39fe97e2f1daa5cdf4a8931490e659d2ca5e3390bb42fea75aee7597d201d307"
       },
-      "head": "2f46918e0bd3c6814f2942a1f9723319f94ddf1b",
-      "outcome": "updated",
-      "reason": "write-adapter: an SDK can resolve a switch that failed. prism-runtime: a late identify is followed by a read. svelte-flags and vue-flags: how to read several flags together. The other skills were read beside the changed adapters and describe nothing that changed.",
+      "head": "65df8409fc00b336a98324206c3f3f779658587c",
+      "outcome": "no-change",
+      "reason": "The size of an adapter in the docs and an early return. No skill names either.",
       "evidence": [
-        "Changed: docs/performance.md at 2f46918e0bd3c6814f2942a1f9723319f94ddf1b"
+        "Changed: docs/performance.md at 65df8409fc00b336a98324206c3f3f779658587c"
       ]
     },
     "source:docs/recipes.md": {
@@ -3286,15 +3286,15 @@
       ]
     },
     "source:packages/adapters/launchdarkly-react-native/src/launchdarkly.ts": {
-      "fingerprint": "6ecb61bd28446dea71c924213af6f4e865485d7eaa6bdaa043151b6c7291dba2",
+      "fingerprint": "6f0e5cb79169fd76c7a22a24d2ab44915d7e626d79e9c76dc3a212d42cbbc074",
       "snapshot": {
-        "packages/adapters/launchdarkly-react-native/src/launchdarkly.ts": "1c313889332179a3dc7133341a3b7a2399328e1442c7abc4042c35844e4b35dd"
+        "packages/adapters/launchdarkly-react-native/src/launchdarkly.ts": "158c45b9b22714f12fb5c6e6fcab613aecadc2c9d256b5abbc01adfee0c476c1"
       },
-      "head": "262cec84aed01e31a3a92f2946a7fcb02ada5591",
+      "head": "65df8409fc00b336a98324206c3f3f779658587c",
       "outcome": "no-change",
-      "reason": "The adapters for LaunchDarkly React Native, Statsig and GrowthBook keep what worked before. No skill describes these cases.",
+      "reason": "The size of an adapter in the docs and an early return. No skill names either.",
       "evidence": [
-        "Changed: packages/adapters/launchdarkly-react-native/src/launchdarkly.ts at 262cec84aed01e31a3a92f2946a7fcb02ada5591"
+        "Changed: packages/adapters/launchdarkly-react-native/src/launchdarkly.ts at 65df8409fc00b336a98324206c3f3f779658587c"
       ]
     },
     "source:packages/adapters/launchdarkly-react-native/src/sdk.test.ts": {
