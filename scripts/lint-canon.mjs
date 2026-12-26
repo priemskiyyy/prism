@@ -55,12 +55,12 @@ const eslint = new ESLint({
         "packages/core/src/{mock,testing}.ts",
       ],
     }),
-    ...node({ files: ["scripts/**/*.mjs", "*.config.js"] }),
+    ...node({ files: ["{scripts,evals}/**/*.mjs", "*.config.js"] }),
     formatting,
     {
       // They print what they found.
       files: [
-        "scripts/**/*.mjs",
+        "{scripts,evals}/**/*.mjs",
         "examples/server/src/main.ts",
         "examples/shared/courier/utils/reportError.ts",
       ],
@@ -139,6 +139,17 @@ const eslint = new ESLint({
       // The constructor has to refuse the wrong options, and nothing else is asked of it.
       files: ["tests/types/**/*.ts"],
       rules: { "no-new": "off" },
+    },
+    {
+      // A model keeps lists and changes them. What it checks is changed by callbacks, which the rules do not see.
+      files: ["packages/core/src/laws/**/*.ts"],
+      rules: {
+        "canon/no-array-mutation": "off",
+        "canon/no-partial-union-checks": "off",
+        "canon/no-swallowed-errors": "off",
+        "@typescript-eslint/no-unnecessary-condition": "off",
+        "no-unmodified-loop-condition": "off",
+      },
     },
     {
       files: [

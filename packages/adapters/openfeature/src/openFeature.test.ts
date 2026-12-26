@@ -1,4 +1,8 @@
-import { OpenFeature, TypedInMemoryProvider } from "@openfeature/server-sdk";
+import {
+  OpenFeature,
+  ProviderEvents,
+  TypedInMemoryProvider,
+} from "@openfeature/server-sdk";
 import type { EvaluationContext } from "@openfeature/server-sdk";
 import { Prism, flag } from "@priemskiyyy/prism";
 import { testFlagAdapter } from "@priemskiyyy/prism/testing";
@@ -105,4 +109,34 @@ test("evaluates each declared kind with the mapped context and follows configura
   });
   await expect.poll(() => flags.flag("enabled").get()).toBe(true);
   await flags.dispose();
+});
+
+test("a flag that the provider has switched off is missing, and nothing listens after disposal", async () => {
+  const { provider, client } = await createFixture();
+
+  provider.putConfiguration({
+    enabled: { variants: { on: true }, defaultVariant: "on", disabled: true },
+  });
+
+  const flags = new Prism({
+    flags: { enabled: flag(z.boolean(), { fallback: false }) },
+    adapter: openFeature({
+      client,
+      context: (context: { user: string }) => ({ targetingKey: context.user }),
+    }),
+  });
+
+  await flags.start({ context: { user: "A" } });
+  expect(flags.flag("enabled").details.get()).toEqual({
+    value: false,
+    resolution: "missing",
+  });
+  await flags.dispose();
+  expect(
+    [
+      ProviderEvents.Ready,
+      ProviderEvents.ConfigurationChanged,
+      ProviderEvents.Stale,
+    ].map((event) => client.getHandlers(event)),
+  ).toEqual([[], [], []]);
 });

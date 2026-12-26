@@ -47,6 +47,7 @@ Run `pnpm dev:docs` for the documentation site, or read the guides here on GitHu
 - [Writing an adapter](writing-an-adapter.md)
 - [Performance](performance.md)
 - [Architecture](internals/architecture.md)
+- [What is verified](verification.md)
 
 ## Publishing the site
 

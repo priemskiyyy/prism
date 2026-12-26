@@ -31,6 +31,9 @@ the file you touch.
   `Register`, because an application extends it. Comments only say what the code
   cannot. No em dashes in code, comments or prose.
 - A public name, type or answer changes only when the owner says so.
+- `packages/core/src/laws` says what is true whatever happens. After a change of
+  the core or an adapter, run `pnpm attack`. A fixed bug gets a mistake in
+  `scripts/mutants.mjs`.
 - A new test is watched failing before it is trusted, and a gate in `scripts/`
   is tried on something broken. When the implementation came first, break it on
   purpose and confirm that the test goes red.

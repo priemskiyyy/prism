@@ -1,4 +1,8 @@
-import { InMemoryProvider, OpenFeature } from "@openfeature/web-sdk";
+import {
+  InMemoryProvider,
+  OpenFeature,
+  ProviderEvents,
+} from "@openfeature/web-sdk";
 import type { EvaluationContext, Logger } from "@openfeature/web-sdk";
 import { Prism, flag } from "@priemskiyyy/prism";
 import { testFlagAdapter } from "@priemskiyyy/prism/testing";
@@ -104,6 +108,7 @@ test("sets the provider context once per Prism context and follows configuration
 
   await flags.start({ context: { user: "A" } });
   expect(OpenFeature.getContext(domain)).toEqual({ targetingKey: "A" });
+  expect(OpenFeature.getContext()).toEqual({});
   expect(flags.flag("enabled").details.get()).toMatchObject({
     value: true,
     variant: "on",
@@ -143,4 +148,34 @@ test("a context the provider fails to apply fails the read and the next read ret
   await flags.refresh();
   expect(flags.flag("enabled").get()).toBe(true);
   await flags.dispose();
+});
+
+test("a flag that the provider has switched off is missing, and nothing listens after disposal", async () => {
+  const { provider, client } = await createFixture();
+
+  await provider.putConfiguration({
+    enabled: { variants: { on: true }, defaultVariant: "on", disabled: true },
+  });
+
+  const flags = new Prism({
+    flags: { enabled: flag(z.boolean(), { fallback: false }) },
+    adapter: openFeature({
+      client,
+      context: (context: { user: string }) => ({ targetingKey: context.user }),
+    }),
+  });
+
+  await flags.start({ context: { user: "A" } });
+  expect(flags.flag("enabled").details.get()).toEqual({
+    value: false,
+    resolution: "missing",
+  });
+  await flags.dispose();
+  expect(
+    [
+      ProviderEvents.Ready,
+      ProviderEvents.ConfigurationChanged,
+      ProviderEvents.Stale,
+    ].map((event) => client.getHandlers(event)),
+  ).toEqual([[], [], []]);
 });

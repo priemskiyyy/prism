@@ -232,6 +232,7 @@ export default defineConfig({
           { text: "Writing an adapter", link: "/writing-an-adapter" },
           { text: "Performance", link: "/performance" },
           { text: "Architecture", link: "/internals/architecture" },
+          { text: "What is verified", link: "/verification" },
         ],
       },
     ],

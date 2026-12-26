@@ -1,0 +1,24 @@
+name: nightly
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "43 2 * * *"
+permissions:
+  contents: read
+jobs:
+  # What takes minutes, which is too long for every push. The same command runs on your machine.
+  attack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.5"
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm attack

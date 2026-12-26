@@ -100,6 +100,13 @@ describe("flag declarations", () => {
     const Async = z.string().refine(async () => true);
 
     expect(() => flag(Async, { fallback: "a" })).toThrow(PrismError);
+    expect(() => flag(Async, { fallback: "a" })).toThrow(
+      expect.objectContaining({
+        cause: expect.objectContaining({
+          message: "Flag schemas must validate synchronously.",
+        }),
+      }),
+    );
     expect(() =>
       flag(z.number(), { fallback: Number.POSITIVE_INFINITY }),
     ).toThrow("fallback");

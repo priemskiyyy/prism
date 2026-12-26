@@ -947,6 +947,73 @@ describe("context and scheduling", () => {
     await flushMicrotasks();
     expect(adapter.controller.reads).toHaveLength(3);
   });
+
+  test("everybody who asks during a read shares the next one, and each way out answers all of them", async () => {
+    const adapter = createMockAdapter<{ user: string }>({ manualReads: true });
+
+    const flags = new Prism({
+      adapter,
+      flags: { enabled: flag(z.boolean(), { fallback: false }) },
+    });
+
+    const getOutcome = (call: Promise<void>) =>
+      call.then(
+        () => "done",
+        (error: unknown) => (error instanceof PrismError ? error.code : error),
+      );
+
+    const startup = flags.start({ context: { user: "a" } });
+
+    await flushMicrotasks();
+
+    const shared = [flags.refresh(), flags.refresh()].map(getOutcome);
+
+    readAt(adapter.controller, 0).resolve();
+    await startup;
+    await flushMicrotasks();
+    expect(adapter.controller.reads).toHaveLength(2);
+
+    const superseded = [flags.refresh(), flags.refresh()].map(getOutcome);
+    const replacement = flags.context({ user: "b" });
+
+    expect(await Promise.all([...shared, ...superseded])).toEqual([
+      "done",
+      "done",
+      "done",
+      "done",
+    ]);
+    await flushMicrotasks();
+
+    const disposed = [flags.refresh(), flags.refresh()].map(getOutcome);
+
+    replacement.catch(() => {});
+    await flags.dispose();
+    expect(await Promise.all(disposed)).toEqual(["DISPOSED", "DISPOSED"]);
+    expect(adapter.controller.reads).toHaveLength(3);
+  });
+
+  test("an equal context after a failed read reads again", async () => {
+    const adapter = createMockAdapter<{ user: string }>({ manualReads: true });
+
+    const flags = new Prism({
+      adapter,
+      flags: { enabled: flag(z.boolean(), { fallback: false }) },
+    });
+
+    const startup = flags.start({ context: { user: "a" } });
+
+    await flushMicrotasks();
+    readAt(adapter.controller, 0).reject(new PrismError({ code: "NETWORK" }));
+    await expect(startup).rejects.toMatchObject({ code: "NETWORK" });
+
+    const retry = flags.context({ user: "a" });
+
+    await flushMicrotasks();
+    readAt(adapter.controller, 1).resolve({ enabled: { value: true } });
+    await retry;
+    expect(flags.flag("enabled").get()).toBe(true);
+    await flags.dispose();
+  });
 });
 
 describe("overrides", () => {

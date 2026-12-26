@@ -23,6 +23,14 @@ Trust typed configuration. Validate data that crosses a boundary: remote values,
 
 Core behavior tests live next to the file they cover. Every adapter runs `testFlagAdapter` from `@priemskiyyy/prism/testing` and adds provider-specific tests beside it. A test that cannot fail is not a test; assert the behavior the change protects.
 
+Test an adapter with the released SDK over a fake network where that is possible, and read in its source what it does by itself after a restart, offline and after a switch that failed. A fake shares the mistakes of whoever wrote it.
+
+`packages/core/src/laws` holds what must be true whatever happens: random stories against a second account of the documentation (`person.oracle.property.test.ts`), every short order with one more call from inside of each callback (`orders.test.ts`, deeper with `PRISM_DEPTH`) and races (`races.tear.ts`, with Bun). When a law fails, play the shortest story by hand and read the documentation first: the model can be wrong too. A change of a promise changes `truth/foldStory.ts` in the same commit.
+
+`pnpm test:mutation` plants the mistakes of `scripts/mutants.mjs`, one at a time and only in what Vitest loads. A rule that is new, or a bug that is fixed, gets one. `pnpm test:mutation statsig` runs only those with that word. `pnpm attack` runs the laws at length and the mistakes, and is what CI runs each night.
+
+[What is verified](docs/verification.md) says what was never tried. Move a line from there only when it really ran.
+
 A change that claims to be faster comes with numbers. `pnpm build && pnpm bench` runs `benchmarks/` against the built packages; run it before and after the change on the same machine.
 
 Do not publish, change remote flags or commit credentials while testing.
