@@ -61,7 +61,7 @@ Minified and gzipped, without peer dependencies:
 | `@priemskiyyy/prism-vue`      | 0.7 KB                                           |
 | `@priemskiyyy/prism-solid`    | 0.7 KB                                           |
 | `@priemskiyyy/prism-svelte`   | 0.6 KB                                           |
-| An adapter                    | 0.2 to 1.2 KB, without its SDK                   |
+| An adapter                    | 0.2 to 1.3 KB, without its SDK                   |
 | `@priemskiyyy/prism-devtools` | 5.9 KB                                           |
 
 ## Keeping it fast
