@@ -22,7 +22,7 @@ const createResponse = ({ custom }: User) => ({
   dynamic_configs: {
     uploads: {
       name: "uploads",
-      value: { max_files: 20 },
+      value: { max_files: 20, theme: null },
       rule_id: "rule",
       secondary_exposures: [],
     },
@@ -31,11 +31,14 @@ const createResponse = ({ custom }: User) => ({
 });
 
 // The released client with its own cache, over a fake network.
-const createClient = async () => {
-  const network = { online: true };
+const createClient = async (
+  key = `client-${crypto.randomUUID()}`,
+  isOnline = true,
+) => {
+  const network = { online: isOnline };
 
   const client = new StatsigClient(
-    `client-${crypto.randomUUID()}`,
+    key,
     { userID: "anonymous", custom: { workspace: "none" } },
     {
       loggingEnabled: "disabled",
@@ -119,4 +122,108 @@ test("a failed fetch for a new user fails the read, and the next read retries it
     await flags.dispose();
     await client.shutdown();
   }
+});
+
+test("a parameter the object does not have is missing", async () => {
+  const { client } = await createClient();
+
+  const flags = new Prism({
+    flags: { maxFiles: flag(z.number(), { fallback: 1 }) },
+    adapter: statsig({
+      client,
+      user: ({ id }: { id: string }) => ({
+        userID: id,
+        custom: { workspace: "acme" },
+      }),
+      resources: {
+        maxFiles: { type: "config", name: "uploads", parameter: "absent" },
+      },
+    }),
+  });
+
+  try {
+    await flags.start({ context: { id: "alice" } });
+
+    expect(
+      flags.flag("maxFiles").details.get().resolution,
+      "the client answers null, not undefined, for an absent parameter, and null then fails the schema of the flag",
+    ).toBe("missing");
+  } finally {
+    await flags.dispose();
+    await client.shutdown();
+  }
+});
+
+test("a parameter that is null is an answer", async () => {
+  const { client } = await createClient();
+
+  const flags = new Prism({
+    flags: { theme: flag(z.string().nullable(), { fallback: "light" }) },
+    adapter: statsig({
+      client,
+      user: ({ id }: { id: string }) => ({
+        userID: id,
+        custom: { workspace: "acme" },
+      }),
+      resources: {
+        theme: { type: "config", name: "uploads", parameter: "theme" },
+      },
+    }),
+  });
+
+  await flags.start({ context: { id: "alice" } });
+  expect(flags.flag("theme").details.get()).toMatchObject({
+    value: null,
+    resolution: "resolved",
+  });
+  await flags.dispose();
+  await client.shutdown();
+});
+
+test("after a restart without a network, a user keeps what Statsig cached, and nobody without an id does", async () => {
+  vi.spyOn(console, "error").mockImplementation(() => {});
+
+  const key = `client-${crypto.randomUUID()}`;
+
+  const createAnonymousFlags = (client: StatsigClient) =>
+    new Prism({
+      flags: { admin: flag(z.boolean(), { fallback: false }) },
+      adapter: statsig({
+        client,
+        user: ({ workspace }: { workspace: string }) => ({
+          custom: { workspace },
+        }),
+        resources: { admin: { type: "gate", name: "admin" } },
+      }),
+    });
+
+  const before = await createClient(key);
+  const flagsBefore = createFlags(before.client);
+
+  await flagsBefore.start({ context: { id: "alice", workspace: "acme" } });
+  await flagsBefore.dispose();
+
+  const anonymousBefore = createAnonymousFlags(before.client);
+
+  await anonymousBefore.start({ context: { workspace: "acme" } });
+  await anonymousBefore.dispose();
+  await before.client.shutdown();
+
+  const { client } = await createClient(key, false);
+  const flags = createFlags(client);
+
+  await flags.start({ context: { id: "alice", workspace: "acme" } });
+  expect(flags.flag("admin").details.get()).toEqual({
+    value: true,
+    resolution: "resolved",
+  });
+  await flags.dispose();
+
+  const anonymous = createAnonymousFlags(client);
+
+  await expect(
+    anonymous.start({ context: { workspace: "globex" } }),
+  ).rejects.toMatchObject({ code: "NETWORK" });
+  await anonymous.dispose();
+  await client.shutdown();
 });

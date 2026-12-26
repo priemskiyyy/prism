@@ -21,6 +21,18 @@ export type StatsigOptions<C> = {
 const isRecognizedReason = (reason: string) =>
   reason.endsWith(":Recognized") || reason === "LocalOverride";
 
+const hasParameter = (result: object, parameter: string) => {
+  if (!("value" in result)) {
+    return false;
+  }
+
+  return (
+    typeof result.value === "object" &&
+    result.value !== null &&
+    Object.hasOwn(result.value, parameter)
+  );
+};
+
 const getResourceEvaluation = (
   client: StatsigClient,
   resource: StatsigResource,
@@ -49,7 +61,8 @@ const getResourceEvaluation = (
 
   const value: unknown = result.get(resource.parameter);
 
-  if (value === undefined) {
+  // The client answers null for a parameter that is not there. Only a config and an experiment show what they have.
+  if (value === null && !hasParameter(result, resource.parameter)) {
     return undefined;
   }
 
