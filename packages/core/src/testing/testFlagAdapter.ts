@@ -30,17 +30,20 @@ export const testFlagAdapter = <C>({
       await fixture.cleanup?.();
     });
 
-    const identifyAndRead = async (context: C) => {
-      await session.identify(context);
-
-      return session.read({
+    const read = (context: C) =>
+      session.read({
         context,
         flags: fixture.flags,
         signal: new AbortController().signal,
       });
+
+    const identifyAndRead = async (context: C) => {
+      await session.identify(context);
+
+      return read(context);
     };
 
-    return { ...fixture, session, identifyAndRead };
+    return { ...fixture, session, read, identifyAndRead };
   };
 
   describe(`${name} adapter conformance`, () => {
@@ -64,7 +67,10 @@ export const testFlagAdapter = <C>({
       expect(fixture.session.dispose()).toBe(disposal);
       await disposal;
       await expect(
-        fixture.identifyAndRead(fixture.context),
+        (async () => fixture.session.identify(fixture.context))(),
+      ).rejects.toMatchObject({ code: "DISPOSED" });
+      await expect(
+        (async () => fixture.read(fixture.context))(),
       ).rejects.toMatchObject({ code: "DISPOSED" });
     });
   });
