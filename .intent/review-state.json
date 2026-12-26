@@ -682,27 +682,27 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "2708124b6a4c32754f50a6883fe109579a57ac97d14a4f9234932ab6c411fd6b",
+      "fingerprint": "572c71dcf77f05b294524b144e79234fd86c7c5b189b720a225dd5bc22109b22",
       "snapshot": {
-        "CHANGELOG.md": "19c0c8144293104227af17fa55f54215fae90557dff0225e49ee4b6a3f15ab49"
+        "CHANGELOG.md": "bdea0ed8528d40896fb86f6abdc195fac9c892d0340031bd76d7d022efc9ac30"
       },
-      "head": "262cec84aed01e31a3a92f2946a7fcb02ada5591",
+      "head": "e411b28aad9c31a9f1059f591ef5752fb76ceba7",
       "outcome": "no-change",
-      "reason": "The adapters for LaunchDarkly React Native, Statsig and GrowthBook keep what worked before. No skill describes these cases.",
+      "reason": "The conformance suite accepts Vitest 5 too. No skill names a version of Vitest.",
       "evidence": [
-        "Changed: CHANGELOG.md at 262cec84aed01e31a3a92f2946a7fcb02ada5591"
+        "Changed: CHANGELOG.md at e411b28aad9c31a9f1059f591ef5752fb76ceba7"
       ]
     },
     "source:docs/installation.md": {
-      "fingerprint": "32e72f6853f6dbe9ba96251bc2101e94af0c3195c4ec80b8ce3b49002db129f5",
+      "fingerprint": "6601a0d6c666dc14c9b1a8a60450d2ba9305974ae57146423d541f24520dcd96",
       "snapshot": {
-        "docs/installation.md": "7b3d5319718ab19d1bb12b398153b2288048ae005eeda6bdf1114c47a484a0ff"
+        "docs/installation.md": "ed6fb3be2773a95fe1de899e5361ecfb0988c9917bbd9290538e52dc296b1007"
       },
-      "head": "e4637e74d7bdc696d0c54ae5e2d02d81392b5274",
+      "head": "e411b28aad9c31a9f1059f591ef5752fb76ceba7",
       "outcome": "no-change",
-      "reason": "Install commands only: the packages install from the default dist-tag",
+      "reason": "The conformance suite accepts Vitest 5 too. No skill names a version of Vitest.",
       "evidence": [
-        "Changed: docs/installation.md at 2f2237e8deb79cad67be0325b9d94fe01ff05439"
+        "Changed: docs/installation.md at e411b28aad9c31a9f1059f591ef5752fb76ceba7"
       ]
     },
     "source:.github/workflows/publish.yml": {
@@ -730,15 +730,15 @@
       ]
     },
     "source:scripts/verify-packages.mjs": {
-      "fingerprint": "8716d561d1148f091d73716c2c79f67e9cc9deb7e412984de379d1f8674b953e",
+      "fingerprint": "ec9f8984ee316028e2c9e08fbb22f4ab98f6032575c95d35c02252c4faabee65",
       "snapshot": {
-        "scripts/verify-packages.mjs": "ec4ad5fbeb4e86d0deec077de571f67a2fd4544291a4832f017b3ffce0a7abb6"
+        "scripts/verify-packages.mjs": "922cf8ffcce3c12836ca7aa161c858e0eac5222862a1ca3f7b68c9ac5e9d7c56"
       },
-      "head": "262cec84aed01e31a3a92f2946a7fcb02ada5591",
+      "head": "e411b28aad9c31a9f1059f591ef5752fb76ceba7",
       "outcome": "no-change",
-      "reason": "The adapters for LaunchDarkly React Native, Statsig and GrowthBook keep what worked before. No skill describes these cases.",
+      "reason": "The conformance suite accepts Vitest 5 too. No skill names a version of Vitest.",
       "evidence": [
-        "Changed: scripts/verify-packages.mjs at 262cec84aed01e31a3a92f2946a7fcb02ada5591"
+        "Changed: scripts/verify-packages.mjs at e411b28aad9c31a9f1059f591ef5752fb76ceba7"
       ]
     },
     "source:scripts/verify-release.mjs": {
@@ -3526,15 +3526,15 @@
       ]
     },
     "source:docs/verification.md": {
-      "fingerprint": "69ccae45067cc63b7b67c71a2a8b35e254f9716697f06af8e8afb4798019572c",
+      "fingerprint": "73134c96a97ab233064941449ac928e9ebf76459bbb8d2ce3ad57475cabf8a0a",
       "snapshot": {
-        "docs/verification.md": "c011e97a96fd8d9839d0addda0fc4a9dc65d6b43a207f95acf6b5c163156ba0c"
+        "docs/verification.md": "8d8422c98ddea387351451480f87037cf3544a20226e2aed2a8ae7c70d961ad5"
       },
-      "head": "262cec84aed01e31a3a92f2946a7fcb02ada5591",
+      "head": "e411b28aad9c31a9f1059f591ef5752fb76ceba7",
       "outcome": "no-change",
-      "reason": "The adapters for LaunchDarkly React Native, Statsig and GrowthBook keep what worked before. No skill describes these cases.",
+      "reason": "The conformance suite accepts Vitest 5 too. No skill names a version of Vitest.",
       "evidence": [
-        "Changed: docs/verification.md at 262cec84aed01e31a3a92f2946a7fcb02ada5591"
+        "Changed: docs/verification.md at e411b28aad9c31a9f1059f591ef5752fb76ceba7"
       ]
     },
     "source:evals/README.md": {
