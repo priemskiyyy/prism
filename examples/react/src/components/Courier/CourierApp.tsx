@@ -1,11 +1,11 @@
-import type React from "react";
 import clsx from "clsx";
-import { useState } from "react";
 import { getCourierContext } from "examples/shared/courier/directory/getCourierContext";
 import type { Membership } from "examples/shared/courier/types/Membership";
 import type { UserId } from "examples/shared/courier/types/UserId";
 import type { WorkspaceId } from "examples/shared/courier/types/WorkspaceId";
 import { CARD_CLASS_NAME } from "examples/shared/ui/styles/cardStyles";
+import { useState } from "react";
+import type React from "react";
 import { MaintenanceBanner } from "src/components/Courier/MaintenanceBanner";
 import { StatusBar } from "src/components/Courier/StatusBar";
 import { UserSwitcher } from "src/components/Courier/UserSwitcher";

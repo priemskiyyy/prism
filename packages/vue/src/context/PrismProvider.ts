@@ -1,7 +1,7 @@
-import { computed, defineComponent, provide } from "vue";
-import type { PropType } from "vue";
 import type { RegisteredPrism } from "src/types/Register";
 import { PRISM_CONTEXT } from "src/utils/constants/prismContext";
+import { computed, defineComponent, provide } from "vue";
+import type { PropType } from "vue";
 
 export type PrismProviderProps = { flags: RegisteredPrism };
 

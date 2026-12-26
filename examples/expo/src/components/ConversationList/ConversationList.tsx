@@ -1,7 +1,7 @@
-import type React from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
 import { CHANNEL_LABELS } from "examples/shared/courier/constants/channels";
 import type { Inbox } from "examples/shared/courier/types/Inbox";
+import type React from "react";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 import { COLORS } from "src/utils/constants/colors";
 
 type ConversationListProps = {

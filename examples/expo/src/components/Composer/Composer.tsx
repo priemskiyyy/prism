@@ -1,6 +1,6 @@
+import { useFlag } from "@priemskiyyy/prism-react";
 import type React from "react";
 import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
-import { useFlag } from "@priemskiyyy/prism-react";
 import { COLORS } from "src/utils/constants/colors";
 
 type ComposerProps = {

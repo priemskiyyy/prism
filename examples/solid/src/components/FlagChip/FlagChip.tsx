@@ -1,11 +1,11 @@
-import { Show } from "solid-js";
-import type { Component } from "solid-js";
 import { useFlagDetails } from "@priemskiyyy/prism-solid";
 import type { RegisteredKey } from "@priemskiyyy/prism-solid";
 import { ICONS } from "examples/shared/ui/constants/icons";
 import { RESOLUTION_TONES } from "examples/shared/ui/constants/tones";
 import { dotStyles } from "examples/shared/ui/styles/dotStyles";
 import { FLAG_CHIP_CLASS_NAME } from "examples/shared/ui/styles/flagChipStyles";
+import type { Component } from "solid-js";
+import { Show } from "solid-js";
 import { BaseIcon } from "src/components/BaseIcon/BaseIcon";
 
 type FlagChipProps = { flagKey: RegisteredKey };

@@ -1,8 +1,8 @@
-import { z } from "zod";
 import { findCourierContext } from "examples/shared/courier/directory/findCourierContext";
 import type { FlagBackend } from "examples/shared/courier/types/FlagBackend";
 import type { NetworkExchange } from "examples/shared/courier/types/NetworkExchange";
 import { pickEvaluations } from "examples/shared/courier/utils/pickEvaluations";
+import { z } from "zod";
 
 const EvaluationRequest = z.object({
   context: z.object({ userId: z.string(), workspaceId: z.string() }),

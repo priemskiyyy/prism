@@ -1,5 +1,3 @@
-import { StrictMode, useState } from "react";
-import type { PropsWithChildren } from "react";
 import { Prism, PrismError, flag } from "@priemskiyyy/prism";
 import { createMockAdapter } from "@priemskiyyy/prism/mock";
 import {
@@ -9,12 +7,14 @@ import {
   renderHook,
   screen,
 } from "@testing-library/react";
+import type { PropsWithChildren } from "react";
+import { StrictMode, useState } from "react";
 import { renderToString } from "react-dom/server";
-import { afterEach, describe, expect, test } from "vitest";
-import { z } from "zod";
 import { PrismProvider } from "src/context/PrismProvider";
 import { useFlags } from "src/hooks/useFlags";
 import type { RegisteredValues } from "src/types/Register";
+import { afterEach, describe, expect, test } from "vitest";
+import { z } from "zod";
 
 afterEach(cleanup);
 

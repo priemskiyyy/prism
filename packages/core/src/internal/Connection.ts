@@ -1,4 +1,3 @@
-import { PrismError, toPrismError } from "src/PrismError";
 import { createDeferred } from "src/internal/createDeferred";
 import type { Deferred } from "src/internal/createDeferred";
 import type { FlagRecord } from "src/internal/FlagRecord";
@@ -8,6 +7,7 @@ import { publish } from "src/internal/publish";
 import type { Notify } from "src/internal/publish";
 import { reportUnhandledError } from "src/internal/reportUnhandledError";
 import type { ValueStore } from "src/internal/ValueStore";
+import { PrismError, toPrismError } from "src/PrismError";
 import type { DeclaredFlag } from "src/types/DeclaredFlag";
 import type { Evaluation } from "src/types/Evaluation";
 import type { FlagSession } from "src/types/FlagSession";

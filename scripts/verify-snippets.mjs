@@ -277,7 +277,7 @@ const written = new Map();
 
 // Each page is one application: its fences are the files a reader writes.
 const checkPage = (file, page) => {
-  const directory = path.join(output, file.replace(/[^a-zA-Z0-9]+/g, "_"));
+  const directory = path.join(output, file.replace(/[^a-z0-9]+/gi, "_"));
   const modules = new Map();
 
   for (const snippet of page) {
@@ -294,7 +294,7 @@ const checkPage = (file, page) => {
     // A Solid application sets `jsxImportSource` once, in its tsconfig.
     const isSolid =
       snippet.body.some((line) =>
-        /from "(solid-js|@priemskiyyy\/prism-solid)"/.test(line),
+        /from "(?:solid-js|@priemskiyyy\/prism-solid)"/.test(line),
       ) && !snippet.body.some((line) => line.includes("@jsxImportSource"));
 
     const fileName = path.join(

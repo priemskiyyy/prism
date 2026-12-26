@@ -1,8 +1,8 @@
-import type { ComputedRef, MaybeRefOrGetter } from "vue";
 import type { FlagHandle, JsonValue } from "@priemskiyyy/prism";
 import { useFlagHandle } from "src/composables/internal/useFlagHandle";
 import { useObservableValue } from "src/composables/internal/useObservableValue";
 import type { RegisteredKey, RegisteredValue } from "src/types/Register";
+import type { ComputedRef, MaybeRefOrGetter } from "vue";
 
 export function useFlag<K extends RegisteredKey>(
   key: MaybeRefOrGetter<K>,

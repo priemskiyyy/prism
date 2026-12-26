@@ -1,7 +1,7 @@
 import type { ObservableValue, PrismStatus } from "@priemskiyyy/prism";
-import type { Readable } from "svelte/store";
 import { getPrism } from "src/context/getPrism";
 import { observableStore } from "src/stores/internal/observableStore";
+import type { Readable } from "svelte/store";
 
 type RuntimeStatus = { status: ObservableValue<PrismStatus> };
 type StatusSelector<Selection> = (value: PrismStatus) => Selection;

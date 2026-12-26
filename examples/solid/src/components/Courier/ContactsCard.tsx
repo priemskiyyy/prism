@@ -1,10 +1,10 @@
-import { Show } from "solid-js";
-import type { Component } from "solid-js";
 import { useFlag } from "@priemskiyyy/prism-solid";
 import { CONTACT_USAGE } from "examples/shared/courier/constants/contactUsage";
 import type { WorkspaceId } from "examples/shared/courier/types/WorkspaceId";
 import { formatCount } from "examples/shared/courier/utils/formatCount";
 import { ICONS } from "examples/shared/ui/constants/icons";
+import type { Component } from "solid-js";
+import { Show } from "solid-js";
 import { BaseIcon } from "src/components/BaseIcon/BaseIcon";
 
 type ContactsCardProps = {

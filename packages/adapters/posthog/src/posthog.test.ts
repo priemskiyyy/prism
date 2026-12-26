@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
-import { expect, test, vi } from "vitest";
-import { z } from "zod";
-import { PostHog } from "posthog-js";
 import { Prism, flag } from "@priemskiyyy/prism";
 import { testFlagAdapter } from "@priemskiyyy/prism/testing";
+import { PostHog } from "posthog-js";
 import { posthog } from "src/posthog";
+import { expect, test, vi } from "vitest";
+import { z } from "zod";
 
 const createClient = () => {
   const client = new PostHog();

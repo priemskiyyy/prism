@@ -1,9 +1,9 @@
-import type { Component } from "solid-js";
 import type { CourierContext } from "examples/shared/courier/types/CourierContext";
 import {
   switchThumbStyles,
   switchTrackStyles,
 } from "examples/shared/ui/styles/switchStyles";
+import type { Component } from "solid-js";
 
 type StatusBarProps = {
   context: CourierContext;

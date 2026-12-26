@@ -1,8 +1,8 @@
 import type { FlagDefinitions } from "@priemskiyyy/prism";
 import { useEffect, useMemo, useRef } from "react";
+import { getPluginPanel } from "src/internal/getPluginPanel";
 import { PrismDevtools as DevtoolsOverlay } from "src/PrismDevtools";
 import { PrismDevtoolsPanel as DevtoolsPanel } from "src/PrismDevtoolsPanel";
-import { getPluginPanel } from "src/internal/getPluginPanel";
 import type { DevtoolsTheme } from "src/types/DevtoolsTheme";
 import type { PrismDevtoolsOptions } from "src/types/PrismDevtoolsOptions";
 

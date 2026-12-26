@@ -1,8 +1,8 @@
-import type React from "react";
-import { StyleSheet, Text, View } from "react-native";
 import { useFlagDetails } from "@priemskiyyy/prism-react";
 import type { RegisteredKey } from "@priemskiyyy/prism-react";
 import { RESOLUTION_TONES } from "examples/shared/ui/constants/tones";
+import type React from "react";
+import { StyleSheet, Text, View } from "react-native";
 import { COLORS, TONE_COLORS } from "src/utils/constants/colors";
 
 type FlagTagProps = { flagKey: RegisteredKey };

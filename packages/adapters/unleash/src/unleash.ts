@@ -1,11 +1,11 @@
+import { createFlagAdapter, PrismError } from "@priemskiyyy/prism";
+import type { Evaluation, FlagAdapter } from "@priemskiyyy/prism";
 import type {
   IMutableContext,
   IToggle,
   IVariant,
   UnleashClient,
 } from "unleash-proxy-client";
-import { createFlagAdapter, PrismError } from "@priemskiyyy/prism";
-import type { Evaluation, FlagAdapter } from "@priemskiyyy/prism";
 
 export type UnleashResource = {
   toggle: string;

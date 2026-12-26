@@ -1,8 +1,8 @@
-import type React from "react";
-import { StyleSheet, Text, View } from "react-native";
 import { usePrismStatus } from "@priemskiyyy/prism-react";
 import { formatStatus } from "examples/shared/courier/utils/formatStatus";
 import { getStatusTone } from "examples/shared/ui/utils/getStatusTone";
+import type React from "react";
+import { StyleSheet, Text, View } from "react-native";
 import { COLORS, TONE_COLORS } from "src/utils/constants/colors";
 
 export const Header: React.FunctionComponent = () => {

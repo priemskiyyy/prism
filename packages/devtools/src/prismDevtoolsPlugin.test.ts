@@ -1,17 +1,17 @@
 // @vitest-environment jsdom
 import { TanStackDevtoolsCore } from "@tanstack/devtools";
 import type { TanStackDevtoolsPlugin } from "@tanstack/devtools";
-import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { prismDevtoolsPlugin } from "src/prismDevtoolsPlugin";
 import {
   createFlags,
   definitions,
   waitForPluginPane,
 } from "src/testing/fixtures";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
 vi.setConfig({ testTimeout: 30_000 });
 
-const mountedShells: Array<() => void> = [];
+const mountedShells: (() => void)[] = [];
 
 const mountShell = (shell: TanStackDevtoolsCore) => {
   let mounted = true;

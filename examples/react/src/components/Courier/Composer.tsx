@@ -1,10 +1,10 @@
-import type React from "react";
 import { Paperclip, PaperPlaneRight } from "@phosphor-icons/react";
 import { useFlags } from "@priemskiyyy/prism-react";
 import clsx from "clsx";
-import type { FormEvent } from "react";
 import { buttonStyles } from "examples/shared/ui/styles/buttonStyles";
 import { FIELD_CLASS_NAME } from "examples/shared/ui/styles/fieldStyles";
+import type { FormEvent } from "react";
+import type React from "react";
 import { COMPOSER_TOOLS } from "src/utils/constants/composerTools";
 
 type ComposerProps = {

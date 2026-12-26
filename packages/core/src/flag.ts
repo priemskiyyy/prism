@@ -1,5 +1,5 @@
-import { PrismError } from "src/PrismError";
 import { copyJson, isJsonEqual } from "src/internal/json";
+import { PrismError } from "src/PrismError";
 import type { FlagDefinition } from "src/types/FlagDefinition";
 import type { JsonValue } from "src/types/JsonValue";
 import type { StandardIssue } from "src/types/StandardIssue";

@@ -1,5 +1,3 @@
-import { For } from "solid-js";
-import type { Component } from "solid-js";
 import {
   PLAN_LABELS,
   REGION_LABELS,
@@ -10,6 +8,8 @@ import { getMemberships } from "examples/shared/courier/directory/getMemberships
 import type { Membership } from "examples/shared/courier/types/Membership";
 import type { WorkspaceId } from "examples/shared/courier/types/WorkspaceId";
 import { workspaceTabStyles } from "examples/shared/ui/styles/workspaceTabStyles";
+import type { Component } from "solid-js";
+import { For } from "solid-js";
 
 type WorkspaceTabsProps = {
   membership: Membership;

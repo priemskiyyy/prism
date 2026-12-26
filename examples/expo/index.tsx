@@ -1,9 +1,9 @@
-import { registerRootComponent } from "expo";
-import { AppState } from "react-native";
 import { PrismProvider } from "@priemskiyyy/prism-react";
 import { INITIAL_MEMBERSHIP } from "examples/shared/courier/constants/initialMembership";
 import { getCourierContext } from "examples/shared/courier/directory/getCourierContext";
 import { reportError } from "examples/shared/courier/utils/reportError";
+import { registerRootComponent } from "expo";
+import { AppState } from "react-native";
 import { Application } from "src/Application";
 import { flags } from "src/flags/flags";
 

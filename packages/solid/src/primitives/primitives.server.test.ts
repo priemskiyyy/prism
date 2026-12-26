@@ -1,7 +1,7 @@
-import { createRoot } from "solid-js";
 import type { ObservableValue } from "@priemskiyyy/prism";
-import { expect, test, vi } from "vitest";
+import { createRoot } from "solid-js";
 import { useObservableValue } from "src/primitives/internal/useObservableValue";
+import { expect, test, vi } from "vitest";
 
 test("server execution reads the current snapshot without subscribing", () => {
   const subscribe = vi.fn(() => () => {});

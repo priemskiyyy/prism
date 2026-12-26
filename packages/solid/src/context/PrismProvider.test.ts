@@ -2,15 +2,15 @@ import { Prism, PrismError, flag } from "@priemskiyyy/prism";
 import { createMockAdapter } from "@priemskiyyy/prism/mock";
 import { createComponent, createRoot, createSignal } from "solid-js";
 import type { Accessor } from "solid-js";
-import { expect, test } from "vitest";
-import { z } from "zod";
 import { PrismProvider } from "src/context/PrismProvider";
 import { useFlag } from "src/primitives/useFlag";
-import { useFlags } from "src/primitives/useFlags";
 import { useFlagDetails } from "src/primitives/useFlagDetails";
+import { useFlags } from "src/primitives/useFlags";
 import { usePrism } from "src/primitives/usePrism";
 import { usePrismStatus } from "src/primitives/usePrismStatus";
 import type { RegisteredPrism } from "src/types/Register";
+import { expect, test } from "vitest";
+import { z } from "zod";
 
 const createFlags = (limit: number) =>
   new Prism({

@@ -1,11 +1,11 @@
+import { describe, test } from "vitest";
+import { z } from "zod";
 import { Prism, createFlagAdapter, flag } from "@priemskiyyy/prism";
 import type {
   Evaluations,
   FlagDefinitions,
   JsonValue,
 } from "@priemskiyyy/prism";
-import { describe, test } from "vitest";
-import { z } from "zod";
 
 type BenchContext = { version: number };
 

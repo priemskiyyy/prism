@@ -1,8 +1,8 @@
-import type React from "react";
 import { ChatsTeardrop } from "@phosphor-icons/react";
 import { CHANNEL_LABELS } from "examples/shared/courier/constants/channels";
 import type { Conversation } from "examples/shared/courier/types/Conversation";
 import { conversationStyles } from "examples/shared/ui/styles/conversationStyles";
+import type React from "react";
 import { EmptyState } from "src/components/EmptyState/EmptyState";
 import { CHANNEL_ICONS } from "src/utils/constants/channelIcons";
 

@@ -1,8 +1,8 @@
+import { CHANNEL_LABELS } from "examples/shared/courier/constants/channels";
+import type { Conversation } from "examples/shared/courier/types/Conversation";
 import type React from "react";
 import { useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
-import { CHANNEL_LABELS } from "examples/shared/courier/constants/channels";
-import type { Conversation } from "examples/shared/courier/types/Conversation";
 import { AssistantSuggestions } from "src/components/AssistantSuggestions/AssistantSuggestions";
 import { Card } from "src/components/Card/Card";
 import { Composer } from "src/components/Composer/Composer";

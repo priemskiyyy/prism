@@ -1,9 +1,9 @@
 import { fileURLToPath } from "node:url";
-import { defineConfig } from "vitest/config";
-import type { TestProjectConfiguration } from "vitest/config";
 import { svelte } from "@sveltejs/vite-plugin-svelte";
 import vue from "@vitejs/plugin-vue";
 import solid from "vite-plugin-solid";
+import type { TestProjectConfiguration } from "vitest/config";
+import { defineConfig } from "vitest/config";
 
 const packages: [string, string][] = [
   ["core", "packages/core"],

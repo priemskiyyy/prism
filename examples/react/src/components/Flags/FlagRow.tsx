@@ -1,6 +1,6 @@
-import type React from "react";
 import type { FlagHandle } from "@priemskiyyy/prism";
 import { useFlagDetails } from "@priemskiyyy/prism-react";
+import type React from "react";
 import type { ReactNode } from "react";
 import { Badge } from "src/components/Badge/Badge";
 import { ResolutionBadge } from "src/components/Badge/ResolutionBadge";

@@ -1,10 +1,10 @@
-import { afterEach, expect, test } from "vitest";
-import { z } from "zod";
 import { OpenFeature, TypedInMemoryProvider } from "@openfeature/server-sdk";
 import type { EvaluationContext } from "@openfeature/server-sdk";
 import { Prism, flag } from "@priemskiyyy/prism";
 import { testFlagAdapter } from "@priemskiyyy/prism/testing";
 import { openFeature } from "src/openFeature";
+import { afterEach, expect, test } from "vitest";
+import { z } from "zod";
 
 afterEach(async () => {
   await OpenFeature.clearProviders();

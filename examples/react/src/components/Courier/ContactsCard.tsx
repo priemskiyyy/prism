@@ -1,10 +1,10 @@
-import type React from "react";
 import { AddressBook } from "@phosphor-icons/react";
 import { useFlag } from "@priemskiyyy/prism-react";
 import clsx from "clsx";
 import { CONTACT_USAGE } from "examples/shared/courier/constants/contactUsage";
 import type { WorkspaceId } from "examples/shared/courier/types/WorkspaceId";
 import { formatCount } from "examples/shared/courier/utils/formatCount";
+import type React from "react";
 
 type ContactsCardProps = {
   workspaceId: WorkspaceId;

@@ -1,10 +1,10 @@
-import { afterEach, expect, test } from "vitest";
-import { z } from "zod";
 import { InMemoryProvider, OpenFeature } from "@openfeature/web-sdk";
 import type { EvaluationContext, Logger } from "@openfeature/web-sdk";
 import { Prism, flag } from "@priemskiyyy/prism";
 import { testFlagAdapter } from "@priemskiyyy/prism/testing";
 import { openFeature } from "src/openFeature";
+import { afterEach, expect, test } from "vitest";
+import { z } from "zod";
 
 class FlakyProvider extends InMemoryProvider {
   offline = true;

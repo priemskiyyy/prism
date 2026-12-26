@@ -1,9 +1,9 @@
-import { inject, toValue } from "vue";
-import type { ComputedRef, MaybeRefOrGetter } from "vue";
 import type { ObservableValue, PrismStatus } from "@priemskiyyy/prism";
 import { getMissingProviderError } from "src/composables/internal/getMissingProviderError";
 import { useObservableValue } from "src/composables/internal/useObservableValue";
 import { PRISM_CONTEXT } from "src/utils/constants/prismContext";
+import type { ComputedRef, MaybeRefOrGetter } from "vue";
+import { inject, toValue } from "vue";
 
 type RuntimeStatus = { status: ObservableValue<PrismStatus> };
 

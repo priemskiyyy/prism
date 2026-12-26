@@ -1,4 +1,3 @@
-import type React from "react";
 import {
   ArrowsClockwise,
   Broadcast,
@@ -13,6 +12,7 @@ import type { FlagBackend } from "examples/shared/courier/types/FlagBackend";
 import type { ProviderId } from "examples/shared/courier/types/ProviderId";
 import { buttonStyles } from "examples/shared/ui/styles/buttonStyles";
 import { CARD_CLASS_NAME } from "examples/shared/ui/styles/cardStyles";
+import type React from "react";
 import { LabControl } from "src/components/Lab/LabControl";
 import { LabField } from "src/components/Lab/LabField";
 import { SegmentedControl } from "src/components/SegmentedControl/SegmentedControl";

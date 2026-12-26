@@ -1,9 +1,9 @@
-import type React from "react";
 import { Lightning, Plugs } from "@phosphor-icons/react";
 import { COURIER_FLAG_KEYS } from "examples/shared/courier/constants/courierFlagKeys";
 import { PROVIDER_IDS } from "examples/shared/courier/constants/providerIds";
 import { WORKSPACES } from "examples/shared/courier/constants/workspaces";
 import { buttonStyles } from "examples/shared/ui/styles/buttonStyles";
+import type React from "react";
 import { HeroStat } from "src/components/Hero/HeroStat";
 import { scrollToElement } from "src/utils/scrollToElement";
 

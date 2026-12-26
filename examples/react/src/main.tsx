@@ -1,7 +1,7 @@
-import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
 import { createFlagBackend } from "examples/shared/courier/backend/createFlagBackend";
 import { createProviderHosts } from "examples/shared/courier/providers/createProviderHosts";
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
 import { Application } from "src/Application";
 import "src/styles.css";
 

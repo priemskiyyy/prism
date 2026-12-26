@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
-import { afterEach, expect, test } from "vitest";
 import { PrismDevtools } from "src/PrismDevtools";
 import { createFlags, definitions } from "src/testing/fixtures";
+import { afterEach, expect, test } from "vitest";
 
 const mount = (flags: ReturnType<typeof createFlags>) => {
   const container = document.body.appendChild(document.createElement("div"));

@@ -1,5 +1,5 @@
-import { useContext } from "react";
 import type { FlagHandle, JsonValue } from "@priemskiyyy/prism";
+import { useContext } from "react";
 import { PrismContext } from "src/context/PrismContext";
 import { getMissingProviderError } from "src/hooks/internal/getMissingProviderError";
 import type { RegisteredKey } from "src/types/Register";

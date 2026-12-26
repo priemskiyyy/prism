@@ -1,6 +1,6 @@
-import { expect, test, vi } from "vitest";
 import { createFlagAdapter } from "src/createFlagAdapter";
 import type { AdapterObserver } from "src/types/AdapterObserver";
+import { expect, test, vi } from "vitest";
 
 test("silences the observer after disposal and rejects identify and read", async () => {
   let native: AdapterObserver | undefined;

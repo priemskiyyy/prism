@@ -1,8 +1,8 @@
-import { For, Show } from "solid-js";
-import type { Component } from "solid-js";
 import { useFlag } from "@priemskiyyy/prism-solid";
 import { ASSISTANT_SUGGESTIONS } from "examples/shared/courier/constants/assistantSuggestions";
 import { ICONS } from "examples/shared/ui/constants/icons";
+import type { Component } from "solid-js";
+import { For, Show } from "solid-js";
 import { BaseIcon } from "src/components/BaseIcon/BaseIcon";
 
 type AssistantSuggestionsProps = {

@@ -10,6 +10,7 @@ Use Node 22.18 or newer and the pinned pnpm version. Run `pnpm install --frozen-
 - `packages/integrations/simulcast`: the realtime `updates` bridge.
 - `examples/*`: one small application per binding plus a fixture server. They import the built packages. `pnpm check` builds them, and `pnpm test:examples` runs the web ones in Chromium, in its own CI job.
 - `scripts/`: the gates. `pnpm test:lint` writes a wrong line for every restriction of ESLint and expects it to be refused, and `pnpm test:any` fails on an `any` that TypeScript inferred and nobody wrote. Try a gate on something broken when you change it.
+- `scripts/lint-canon.mjs`: the owner's own ESLint rules, from a private package. `ASSAY_CANON=<checkout> pnpm lint:canon` needs a built checkout of it, so neither `pnpm check` nor CI runs it. A rule that does not fit here is switched off in that file, with its reason.
 - `tools/typescript-7`: TypeScript 7, beside the TypeScript 6 of the workspace. `pnpm lint:typescript` checks every package with both, and the examples with 6. The packed packages are checked with 5.8, 6 and 7.
 
 ## Code

@@ -1,4 +1,3 @@
-import { render } from "solid-js/web";
 import { PrismDevtools } from "@priemskiyyy/prism-devtools";
 import { createFlagBackend } from "examples/shared/courier/backend/createFlagBackend";
 import { INITIAL_MEMBERSHIP } from "examples/shared/courier/constants/initialMembership";
@@ -7,6 +6,7 @@ import { courierFlags } from "examples/shared/courier/flags";
 import { createHttpHost } from "examples/shared/courier/providers/createHttpHost";
 import { createCourierRuntime } from "examples/shared/courier/runtime/createCourierRuntime";
 import { reportError } from "examples/shared/courier/utils/reportError";
+import { render } from "solid-js/web";
 import { Application } from "src/Application";
 import "src/style.css";
 

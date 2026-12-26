@@ -1,9 +1,9 @@
-import { inject, toValue } from "vue";
-import type { MaybeRefOrGetter } from "vue";
 import type { FlagHandle, JsonValue } from "@priemskiyyy/prism";
 import { getMissingProviderError } from "src/composables/internal/getMissingProviderError";
 import type { RegisteredKey } from "src/types/Register";
 import { PRISM_CONTEXT } from "src/utils/constants/prismContext";
+import type { MaybeRefOrGetter } from "vue";
+import { inject, toValue } from "vue";
 
 export const useFlagHandle = (
   source: MaybeRefOrGetter<FlagHandle<JsonValue> | RegisteredKey>,

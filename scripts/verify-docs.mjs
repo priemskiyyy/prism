@@ -18,6 +18,18 @@ const files = readdirSync(output, { recursive: true }).filter(
 
 assert.ok(files.length > 0, "Build the documentation before verifying it");
 
+const getPageFile = (relative) => {
+  if (relative.endsWith("/") || relative === "") {
+    return `${relative}index.html`;
+  }
+
+  if (path.extname(relative)) {
+    return relative;
+  }
+
+  return `${relative}.html`;
+};
+
 const pageIds = new Map();
 
 for (const file of files) {
@@ -72,12 +84,7 @@ for (const file of files) {
 
     const relative = decodeURIComponent(target.pathname.slice(base.length));
 
-    const targetFile =
-      relative.endsWith("/") || relative === ""
-        ? `${relative}index.html`
-        : path.extname(relative)
-          ? relative
-          : `${relative}.html`;
+    const targetFile = getPageFile(relative);
 
     assert.ok(
       existsSync(path.join(output, targetFile)),

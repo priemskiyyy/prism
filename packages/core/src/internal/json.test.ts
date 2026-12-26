@@ -1,13 +1,13 @@
 import fc from "fast-check";
 import type { GeneratorValue } from "fast-check";
-import { describe, expect, test } from "vitest";
-import { PrismError } from "src/PrismError";
 import {
   copyJson,
   isJsonEqual,
   isObjectLike,
   shareJson,
 } from "src/internal/json";
+import { PrismError } from "src/PrismError";
+import { describe, expect, test } from "vitest";
 
 const at = (value: unknown, key: string | number): unknown => {
   if (!isObjectLike(value) || !Object.hasOwn(value, key)) {

@@ -1,10 +1,10 @@
 import type { IncomingMessage } from "node:http";
-import { z } from "zod";
 import { NETWORK_LATENCIES } from "examples/shared/courier/constants/networkLatencies";
 import {
   ASSISTANT_ROLLOUTS,
   COMPOSER_ROLLOUTS,
 } from "examples/shared/courier/constants/rollouts";
+import { z } from "zod";
 
 export const backendChange = z
   .object({

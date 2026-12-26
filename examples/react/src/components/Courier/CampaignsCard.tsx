@@ -1,7 +1,7 @@
-import type React from "react";
 import { Lock, Megaphone } from "@phosphor-icons/react";
 import { useFlag } from "@priemskiyyy/prism-react";
 import { formatCount } from "examples/shared/courier/utils/formatCount";
+import type React from "react";
 
 export const CampaignsCard: React.FunctionComponent = () => {
   const campaigns = useFlag("campaigns");

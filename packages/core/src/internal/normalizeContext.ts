@@ -1,5 +1,5 @@
-import { PrismError } from "src/PrismError";
 import { copyJson, isObjectLike } from "src/internal/json";
+import { PrismError } from "src/PrismError";
 
 export function normalizeContext<C>(input: C): C;
 

@@ -6,10 +6,10 @@ import {
   waitFor,
   within,
 } from "@testing-library/react";
-import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { createFlagBackend } from "examples/shared/courier/backend/createFlagBackend";
 import { createProviderHosts } from "examples/shared/courier/providers/createProviderHosts";
 import { Application } from "src/Application";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
 class IntersectionObserverStub {
   observe() {}

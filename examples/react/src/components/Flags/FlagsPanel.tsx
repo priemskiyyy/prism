@@ -1,7 +1,7 @@
-import type React from "react";
 import { Flag } from "@phosphor-icons/react";
 import { usePrism } from "@priemskiyyy/prism-react";
 import { courierFlags } from "examples/shared/courier/flags";
+import type React from "react";
 import { ChoiceOverride } from "src/components/Flags/ChoiceOverride";
 import { FlagRow } from "src/components/Flags/FlagRow";
 import { JsonOverride } from "src/components/Flags/JsonOverride";

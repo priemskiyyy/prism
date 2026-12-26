@@ -1,4 +1,3 @@
-import type React from "react";
 import { Lock, Tray } from "@phosphor-icons/react";
 import {
   CHANNEL_IDS,
@@ -8,6 +7,7 @@ import { getChannelState } from "examples/shared/courier/inbox/getChannelState";
 import type { ChannelId } from "examples/shared/courier/types/ChannelId";
 import type { Conversation } from "examples/shared/courier/types/Conversation";
 import { channelNavStyles } from "examples/shared/ui/styles/channelNavStyles";
+import type React from "react";
 import { CHANNEL_ICONS } from "src/utils/constants/channelIcons";
 
 type ChannelNavProps = {

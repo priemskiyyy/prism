@@ -1,7 +1,7 @@
-import { Show } from "solid-js";
-import type { Component } from "solid-js";
 import { useFlag } from "@priemskiyyy/prism-solid";
 import type { Inbox } from "examples/shared/courier/types/Inbox";
+import { Show } from "solid-js";
+import type { Component } from "solid-js";
 import { ConversationList } from "src/components/Courier/ConversationList";
 import { ConversationView } from "src/components/Courier/ConversationView";
 import { FlagChip } from "src/components/FlagChip/FlagChip";

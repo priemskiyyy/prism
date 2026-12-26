@@ -1,7 +1,7 @@
-import { describe, expect, onTestFinished, test } from "vitest";
 import type { DeclaredFlag } from "src/types/DeclaredFlag";
 import type { Evaluations } from "src/types/Evaluations";
 import type { FlagAdapter } from "src/types/FlagAdapter";
+import { describe, expect, onTestFinished, test } from "vitest";
 
 export type FlagAdapterFixture<C> = {
   adapter: FlagAdapter<C>;

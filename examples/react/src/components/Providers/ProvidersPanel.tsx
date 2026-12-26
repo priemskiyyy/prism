@@ -1,7 +1,7 @@
-import type React from "react";
 import { Code } from "@phosphor-icons/react";
 import { PROVIDER_IDS } from "examples/shared/courier/constants/providerIds";
 import type { ProviderId } from "examples/shared/courier/types/ProviderId";
+import type React from "react";
 import { Badge } from "src/components/Badge/Badge";
 import { Panel } from "src/components/Panel/Panel";
 import { CopyButton } from "src/components/Providers/CopyButton";

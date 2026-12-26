@@ -1,8 +1,8 @@
 import type { PostHogResource as AdapterResource } from "@priemskiyyy/prism-posthog";
-import { afterEach, describe, expect, expectTypeOf, test, vi } from "vitest";
 import { postHogFlags } from "src/postHogFlags";
 import type { PostHogResource } from "src/postHogFlags";
 import { serveJson } from "src/testing/serveJson";
+import { afterEach, describe, expect, expectTypeOf, test, vi } from "vitest";
 
 const flagsPath = "/api/projects/42/feature_flags/";
 

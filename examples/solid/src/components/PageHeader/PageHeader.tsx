@@ -1,5 +1,5 @@
-import type { Component } from "solid-js";
 import { ICONS } from "examples/shared/ui/constants/icons";
+import type { Component } from "solid-js";
 import { StatusBadge } from "src/components/Badge/StatusBadge";
 import { ToneBadge } from "src/components/Badge/ToneBadge";
 import { BaseIcon } from "src/components/BaseIcon/BaseIcon";

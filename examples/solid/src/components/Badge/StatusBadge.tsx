@@ -1,8 +1,8 @@
-import type { Component } from "solid-js";
 import { usePrismStatus } from "@priemskiyyy/prism-solid";
 import { formatStatus } from "examples/shared/courier/utils/formatStatus";
 import { dotStyles } from "examples/shared/ui/styles/dotStyles";
 import { getStatusTone } from "examples/shared/ui/utils/getStatusTone";
+import type { Component } from "solid-js";
 import { ToneBadge } from "src/components/Badge/ToneBadge";
 
 export const StatusBadge: Component = () => {

@@ -1,5 +1,3 @@
-import { createSignal } from "solid-js";
-import type { Component } from "solid-js";
 import { PrismProvider } from "@priemskiyyy/prism-solid";
 import { INITIAL_MEMBERSHIP } from "examples/shared/courier/constants/initialMembership";
 import { findMembership } from "examples/shared/courier/directory/findMembership";
@@ -10,6 +8,8 @@ import type { Membership } from "examples/shared/courier/types/Membership";
 import type { UserId } from "examples/shared/courier/types/UserId";
 import type { WorkspaceId } from "examples/shared/courier/types/WorkspaceId";
 import { reportError } from "examples/shared/courier/utils/reportError";
+import type { Component } from "solid-js";
+import { createSignal } from "solid-js";
 import { CourierApp } from "src/components/Courier/CourierApp";
 import { PageHeader } from "src/components/PageHeader/PageHeader";
 

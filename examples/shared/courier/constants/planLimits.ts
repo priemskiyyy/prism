@@ -1,7 +1,7 @@
-import type { z } from "zod";
 import type { UploadLimits } from "examples/shared/courier/flags";
 import type { ChannelId } from "examples/shared/courier/types/ChannelId";
 import type { Plan } from "examples/shared/courier/types/Plan";
+import type { z } from "zod";
 
 export const CHANNELS_BY_PLAN: Record<Plan, ChannelId[]> = {
   starter: ["whatsapp", "instagram"],

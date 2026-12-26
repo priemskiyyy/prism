@@ -1,11 +1,11 @@
 // @vitest-environment jsdom
-import { afterEach, expect, test } from "vitest";
 import { PrismDevtoolsPanel } from "src/PrismDevtoolsPanel";
 import {
   createFlags,
   definitions,
   getDevtoolsHost,
 } from "src/testing/fixtures";
+import { afterEach, expect, test } from "vitest";
 
 const createContainer = () =>
   document.body.appendChild(document.createElement("div"));

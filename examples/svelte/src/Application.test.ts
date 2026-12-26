@@ -1,12 +1,12 @@
 import { fireEvent, waitFor, within } from "@testing-library/dom";
-import { mount, unmount } from "svelte";
-import { afterEach, expect, test } from "vitest";
 import { createFlagBackend } from "examples/shared/courier/backend/createFlagBackend";
 import { INITIAL_MEMBERSHIP } from "examples/shared/courier/constants/initialMembership";
 import { getCourierContext } from "examples/shared/courier/directory/getCourierContext";
 import { createMemoryHost } from "examples/shared/courier/providers/createMemoryHost";
 import { createCourierRuntime } from "examples/shared/courier/runtime/createCourierRuntime";
 import Application from "src/Application.svelte";
+import { mount, unmount } from "svelte";
+import { afterEach, expect, test } from "vitest";
 
 const disposals: (() => Promise<void>)[] = [];
 

@@ -3,8 +3,8 @@ import { useFlagDetails } from "@priemskiyyy/prism-react";
 import { useRef } from "react";
 import { SegmentedControl } from "src/components/SegmentedControl/SegmentedControl";
 import type { Option } from "src/types/Option";
-import { getSelectedOverrideLabel } from "src/utils/getSelectedOverrideLabel";
 import { PROVIDER_LABEL } from "src/utils/constants/labels";
+import { getSelectedOverrideLabel } from "src/utils/getSelectedOverrideLabel";
 
 type ChoiceOverrideProps<T> = { handle: FlagHandle<T>; options: Option<T>[] };
 

@@ -1,9 +1,9 @@
-import type React from "react";
 import { useFlag } from "@priemskiyyy/prism-react";
-import { useState } from "react";
 import { getInbox } from "examples/shared/courier/inbox/getInbox";
 import type { ChannelId } from "examples/shared/courier/types/ChannelId";
 import type { WorkspaceId } from "examples/shared/courier/types/WorkspaceId";
+import { useState } from "react";
+import type React from "react";
 import { CampaignsCard } from "src/components/Courier/CampaignsCard";
 import { ChannelNav } from "src/components/Courier/ChannelNav";
 import { ContactsCard } from "src/components/Courier/ContactsCard";

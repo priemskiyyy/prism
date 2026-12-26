@@ -1,10 +1,10 @@
 import { Prism, PrismError, flag } from "@priemskiyyy/prism";
 import { createMockAdapter } from "@priemskiyyy/prism/mock";
+import Probe from "src/context/Probe.fixture.svelte";
+import Provider from "src/context/Provider.fixture.svelte";
 import { flushSync, mount, unmount } from "svelte";
 import { expect, test } from "vitest";
 import { z } from "zod";
-import Probe from "src/context/Probe.fixture.svelte";
-import Provider from "src/context/Provider.fixture.svelte";
 
 const createFlags = (limit: number) =>
   new Prism({

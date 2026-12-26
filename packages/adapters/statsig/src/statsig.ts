@@ -1,6 +1,6 @@
-import type { StatsigClient, StatsigUser } from "@statsig/js-client";
 import { createFlagAdapter, PrismError } from "@priemskiyyy/prism";
 import type { Evaluation, FlagAdapter } from "@priemskiyyy/prism";
+import type { StatsigClient, StatsigUser } from "@statsig/js-client";
 import { EVALUATION_OPTIONS } from "src/utils/constants/evaluationOptions";
 
 export type StatsigResource =

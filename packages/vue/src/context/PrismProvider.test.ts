@@ -1,17 +1,17 @@
 import { Prism, PrismError, flag } from "@priemskiyyy/prism";
 import { createMockAdapter } from "@priemskiyyy/prism/mock";
-import { createApp, createSSRApp, h, nextTick, shallowRef } from "vue";
-import type { Component } from "vue";
-import { renderToString } from "vue/server-renderer";
-import { expect, test } from "vitest";
-import { z } from "zod";
 import { useFlag } from "src/composables/useFlag";
-import { useFlags } from "src/composables/useFlags";
 import { useFlagDetails } from "src/composables/useFlagDetails";
+import { useFlags } from "src/composables/useFlags";
 import { usePrism } from "src/composables/usePrism";
 import { usePrismStatus } from "src/composables/usePrismStatus";
 import { PrismProvider } from "src/context/PrismProvider";
 import type { RegisteredPrism } from "src/types/Register";
+import { expect, test } from "vitest";
+import type { Component } from "vue";
+import { createApp, createSSRApp, h, nextTick, shallowRef } from "vue";
+import { renderToString } from "vue/server-renderer";
+import { z } from "zod";
 
 const createFlags = (limit: number) =>
   new Prism({

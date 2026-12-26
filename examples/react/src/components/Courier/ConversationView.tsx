@@ -1,8 +1,8 @@
-import type React from "react";
 import clsx from "clsx";
-import { useState } from "react";
 import { CHANNEL_LABELS } from "examples/shared/courier/constants/channels";
 import type { Conversation } from "examples/shared/courier/types/Conversation";
+import { useState } from "react";
+import type React from "react";
 import { Badge } from "src/components/Badge/Badge";
 import { AssistantSuggestions } from "src/components/Courier/AssistantSuggestions";
 import { Composer } from "src/components/Courier/Composer";

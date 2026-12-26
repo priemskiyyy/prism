@@ -1,9 +1,9 @@
-import { For } from "solid-js";
-import type { Component } from "solid-js";
 import { USER_IDS, USERS } from "examples/shared/courier/constants/users";
 import type { UserId } from "examples/shared/courier/types/UserId";
 import { PILL_CLASS_NAME } from "examples/shared/ui/styles/pillStyles";
 import { segmentStyles } from "examples/shared/ui/styles/segmentStyles";
+import type { Component } from "solid-js";
+import { For } from "solid-js";
 
 type UserSwitcherProps = {
   userId: UserId;

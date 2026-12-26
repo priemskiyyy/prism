@@ -1,14 +1,14 @@
-import { expect, test, vi } from "vitest";
-import { z } from "zod";
+import { Prism, flag } from "@priemskiyyy/prism";
+import { testFlagAdapter } from "@priemskiyyy/prism/testing";
 import { StatsigClient } from "@statsig/js-client";
 import type {
   DataAdapterResult,
   EvaluationsDataAdapter,
   StatsigUser,
 } from "@statsig/js-client";
-import { Prism, flag } from "@priemskiyyy/prism";
-import { testFlagAdapter } from "@priemskiyyy/prism/testing";
 import { statsig } from "src/statsig";
+import { expect, test, vi } from "vitest";
+import { z } from "zod";
 
 const createClient = async () => {
   const data = (user: StatsigUser): DataAdapterResult => ({

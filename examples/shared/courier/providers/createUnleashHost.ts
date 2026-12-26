@@ -1,6 +1,4 @@
 import { unleash } from "@priemskiyyy/prism-unleash";
-import { InMemoryStorageProvider, UnleashClient } from "unleash-proxy-client";
-import type { IToggle } from "unleash-proxy-client";
 import { UNLEASH_URL } from "examples/shared/courier/constants/endpoints";
 import { UNLEASH_RESOURCES } from "examples/shared/courier/constants/unleashResources";
 import { findCourierContext } from "examples/shared/courier/directory/findCourierContext";
@@ -10,6 +8,8 @@ import type { ProviderEvaluation } from "examples/shared/courier/types/ProviderE
 import type { ProviderHost } from "examples/shared/courier/types/ProviderHost";
 import { noUpdates } from "examples/shared/courier/utils/noUpdates";
 import { reportError } from "examples/shared/courier/utils/reportError";
+import type { IToggle } from "unleash-proxy-client";
+import { InMemoryStorageProvider, UnleashClient } from "unleash-proxy-client";
 
 const getUnleashToggles = (
   evaluations: Map<string, ProviderEvaluation>,
