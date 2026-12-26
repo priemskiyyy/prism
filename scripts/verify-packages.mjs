@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
+import { execFile, execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import {
   copyFile,
@@ -11,9 +11,11 @@ import {
   mkdir,
 } from "node:fs/promises";
 import { join, resolve } from "node:path";
+import { promisify } from "node:util";
 import { publint } from "publint";
 import ts from "typescript";
 
+const execFileAsync = promisify(execFile);
 const root = resolve(import.meta.dirname, "..");
 const artifacts = join(root, ".artifacts");
 
@@ -42,6 +44,17 @@ const packages = [
 const rootManifest = JSON.parse(
   await readFile(join(root, "package.json"), "utf8"),
 );
+
+const secondCompiler = JSON.parse(
+  await readFile(join(root, "tools/typescript-7/package.json"), "utf8"),
+);
+
+// Whoever uses Prism may still have the last TypeScript 5 that it was built with, or already 7.
+const compilers = {
+  "typescript-5": "5.8.3",
+  "typescript-6": rootManifest.devDependencies.typescript,
+  "typescript-7": secondCompiler.devDependencies.typescript,
+};
 
 const manifests = await Promise.all(
   packages.map(async (name) => ({
@@ -76,20 +89,25 @@ const dependencies = Object.fromEntries(
   [
     "@types/react",
     "@types/node",
-    "typescript",
-    "vitest",
     "react-native",
     "@openfeature/core",
     "zod",
   ].map((name) => [name, exactVersion(name)]),
 );
 
+for (const [name, version] of Object.entries(compilers)) {
+  dependencies[name] = `npm:typescript@${version}`;
+}
+
+// The newest that the peer range of `/testing` promises. The tests of the workspace run it on 5.
+dependencies.vitest = "4.1.10";
+
 const exportsToCheck = [];
 const packed = [];
 
 for (const { manifest } of manifests) {
   for (const name of Object.keys(manifest.peerDependencies ?? {})) {
-    if (!workspaceNames.has(name)) {
+    if (!workspaceNames.has(name) && dependencies[name] === undefined) {
       dependencies[name] = exactVersion(name);
     }
   }
@@ -406,25 +424,36 @@ for (const [file, module, resolution] of [
   ["consumer.ts", "NodeNext", "NodeNext"],
   ["sdk-consumer.ts", "ESNext", "Bundler"],
 ]) {
-  execFileSync(
-    "pnpm",
-    [
-      "exec",
-      "tsc",
-      "--strict",
-      "--noUncheckedIndexedAccess",
-      "--exactOptionalPropertyTypes",
-      "--module",
-      module,
-      "--moduleResolution",
-      resolution,
-      "--target",
-      "ES2022",
-      "--skipLibCheck",
-      "--noEmit",
-      file,
-    ],
-    { cwd: directory, stdio: "inherit" },
+  await writeFile(
+    join(directory, "tsconfig.json"),
+    JSON.stringify({
+      compilerOptions: {
+        strict: true,
+        noUncheckedIndexedAccess: true,
+        exactOptionalPropertyTypes: true,
+        module,
+        moduleResolution: resolution,
+        target: "ES2022",
+        skipLibCheck: true,
+        noEmit: true,
+      },
+      files: [file],
+    }),
+  );
+
+  await Promise.all(
+    Object.keys(compilers).map((compiler) =>
+      execFileAsync(
+        process.execPath,
+        [join("node_modules", compiler, "bin/tsc"), "-p", "."],
+        { cwd: directory },
+      ).catch((error) => {
+        throw new Error(
+          `${file} does not compile with ${compiler}:\n${error.stdout}`,
+          { cause: error },
+        );
+      }),
+    ),
   );
 
   const program = ts.createProgram([join(directory, file)], {

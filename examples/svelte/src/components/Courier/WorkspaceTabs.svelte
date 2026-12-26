@@ -20,8 +20,8 @@
 
 <div role="group" aria-label="Workspaces" class="flex min-w-0 gap-1.5">
   {#each getMemberships(membership.userId) as { workspaceId, role } (workspaceId)}
-    {@const workspace = WORKSPACES[workspaceId]}
-    {@const selected = workspaceId === membership.workspaceId}
+    {const workspace = $derived(WORKSPACES[workspaceId])}
+    {const selected = $derived(workspaceId === membership.workspaceId)}
     <button
       type="button"
       aria-pressed={selected}

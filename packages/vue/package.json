@@ -35,7 +35,7 @@
   },
   "scripts": {
     "build": "tsdown",
-    "lint:typescript": "tsc --noEmit -p ."
+    "lint:typescript": "tsc --noEmit -p . && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit -p ."
   },
   "keywords": [
     "feature-flags",
@@ -49,6 +49,6 @@
   },
   "devDependencies": {
     "@priemskiyyy/prism": "workspace:*",
-    "vue": "3.5.42"
+    "vue": "3.5.48"
   }
 }

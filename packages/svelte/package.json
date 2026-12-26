@@ -35,7 +35,7 @@
   },
   "scripts": {
     "build": "tsdown",
-    "lint:typescript": "tsc --noEmit -p ."
+    "lint:typescript": "svelte-check --tsconfig ./tsconfig.json --fail-on-warnings && ../../tools/typescript-7/node_modules/.bin/svelte-check --tsconfig ./tsconfig.json --fail-on-warnings"
   },
   "keywords": [
     "feature-flags",

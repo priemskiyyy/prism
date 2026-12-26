@@ -2,7 +2,7 @@
   "extends": "../tsconfig.json",
   "compilerOptions": {
     "noEmit": true,
-    "baseUrl": ".",
+    "types": ["node", "vite/client"],
     "paths": { "src/*": ["./.vitepress/*"] }
   },
   "include": [".vitepress/**/*.ts", ".vitepress/**/*.vue"],

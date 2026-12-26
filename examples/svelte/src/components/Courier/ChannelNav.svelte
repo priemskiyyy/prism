@@ -43,7 +43,7 @@
     </span>
   </button>
   {#each CHANNEL_IDS as channel (channel)}
-    {@const state = getChannelState(channel, channels, inbox.filter)}
+    {const state = $derived(getChannelState(channel, channels, inbox.filter))}
     <button
       type="button"
       disabled={state === "locked"}

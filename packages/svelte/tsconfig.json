@@ -1,9 +1,10 @@
 {
   "extends": "../../tsconfig.json",
-  "include": ["src/**/*.ts", "tsdown.config.ts"],
+  "include": ["src/**/*.ts", "src/**/*.svelte", "tsdown.config.ts"],
   "exclude": ["node_modules", "dist"],
+  // TypeScript 7 sees no .svelte file without it. TypeScript 6 does not know this field.
+  "contentMappers": [{ "package": "@sveltejs/ts-content-mapper" }],
   "compilerOptions": {
-    "baseUrl": ".",
     "paths": {
       "src/*": ["./src/*"]
     },

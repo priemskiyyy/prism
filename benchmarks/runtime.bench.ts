@@ -4,7 +4,7 @@ import type {
   FlagDefinitions,
   JsonValue,
 } from "@priemskiyyy/prism";
-import { bench, describe } from "vitest";
+import { describe, test } from "vitest";
 import { z } from "zod";
 
 type BenchContext = { version: number };
@@ -181,21 +181,27 @@ const observedChanging = subscribeToValues(
 
 const nextObservedVersion = createCounter();
 
+const measure = (name: string, run: () => Promise<void> | void) => {
+  test(name, async ({ bench }) => {
+    await bench(name, run).run();
+  });
+};
+
 describe("refresh, nothing changed", () => {
-  bench("8 flags, 2 listeners each", () => courier.refresh());
-  bench("100 boolean flags", () => hundred.refresh());
-  bench("1000 boolean flags", () => thousand.refresh());
-  bench("one 33 KB config flag", () => config.refresh());
+  measure("8 flags, 2 listeners each", () => courier.refresh());
+  measure("100 boolean flags", () => hundred.refresh());
+  measure("1000 boolean flags", () => thousand.refresh());
+  measure("one 33 KB config flag", () => config.refresh());
 });
 
 describe("refresh, values changed", () => {
-  bench("1000 boolean flags, 1 listener each", () => {
+  measure("1000 boolean flags, 1 listener each", () => {
     toggled.next();
 
     return changing.refresh();
   });
 
-  bench("one 33 KB config flag, one rule edited", () => {
+  measure("one 33 KB config flag, one rule edited", () => {
     edited.next();
 
     return editedConfig.refresh();
@@ -203,21 +209,21 @@ describe("refresh, values changed", () => {
 });
 
 describe("context switch", () => {
-  bench("100 boolean flags", () =>
+  measure("100 boolean flags", () =>
     switching.context({ version: nextVersion() }),
   );
 });
 
 describe("values", () => {
-  bench("get(), 1000 flags, nothing changed", () => {
+  measure("get(), 1000 flags, nothing changed", () => {
     thousand.values.get();
   });
 
-  bench("context switch, 100 flags, 50 subscribers", () =>
+  measure("context switch, 100 flags, 50 subscribers", () =>
     observedSwitching.context({ version: nextObservedVersion() }),
   );
 
-  bench("refresh, 1000 flags changed, 50 subscribers", () => {
+  measure("refresh, 1000 flags changed, 50 subscribers", () => {
     observedToggled.next();
 
     return observedChanging.refresh();
