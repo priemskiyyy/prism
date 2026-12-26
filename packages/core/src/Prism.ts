@@ -139,8 +139,10 @@ export class Prism<S extends FlagDefinitions, C> {
     // Whoever is called by `open` can end this runtime, or start it, before there is a session to release.
     if (this.#state !== state) {
       invokeIsolated(() => session.dispose());
+      this.#getConnection();
 
-      return this.#getConnection().apply(next);
+      // The call from inside is the newer one, so this one is superseded like any other.
+      return;
     }
 
     const connection = new Connection<C>({

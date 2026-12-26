@@ -1176,6 +1176,36 @@ describe("disposal", () => {
     ).toEqual({ outcome: "DISPOSED", disposals: 1 });
   });
 
+  test("a start from inside of the adapter's open is the newer one, and opens one session that stays", async () => {
+    const adapter = createMockAdapter<{ user: string }>();
+    let isInside = false;
+    let inner = Promise.resolve();
+
+    const flags = new Prism({
+      flags: { enabled: flag(z.boolean(), { fallback: false }) },
+      adapter: {
+        name: "opening",
+        open: (observer) => {
+          if (!isInside) {
+            isInside = true;
+            inner = flags.start({ context: { user: "b" } });
+          }
+
+          return adapter.open(observer);
+        },
+      },
+    });
+
+    await flags.start({ context: { user: "a" } });
+    await inner;
+    expect(
+      adapter.controller.identifies.map(({ context }) => context.user),
+    ).toEqual(["b"]);
+    expect(adapter.controller.opens - adapter.controller.disposals).toBe(1);
+    await flags.dispose();
+    expect(adapter.controller.disposals).toBe(adapter.controller.opens);
+  });
+
   test("dispose called by an abort listener returns the same promise and disposes once", async () => {
     const dispose = vi.fn();
     let inner: Promise<void> | undefined;

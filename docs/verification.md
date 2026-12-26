@@ -52,4 +52,4 @@ If you have a phone and a LaunchDarkly project, this is what would help most:
 2. Open the notification center, let the app sign in as Bob meanwhile, and close it. Bob never sees Alice's value.
 3. Switch on airplane mode, stop the app and start it as Alice. She has her cached value.
 4. Still offline, sign in as somebody who never used this phone. They see the fallback, and the status is `error`.
-5. Switch off airplane mode and come back to the app. The value arrives, at the latest with a [refresh on focus](updates.md#refresh-on-focus).
+5. Switch off airplane mode and come back to the app. The value arrives by itself.

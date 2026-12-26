@@ -416,8 +416,8 @@ export const mutants = [
   {
     describes: "launchdarkly-react-native goes on listening after the end",
     file: "packages/adapters/launchdarkly-react-native/src/launchdarkly.ts",
-    find: '        dispose: () => {\n          client.off("change", invalidate);\n',
-    replace: "        dispose: () => {\n",
+    find: 'stopLoaded();\n          client.off("change", invalidate);',
+    replace: "stopLoaded();",
   },
   {
     describes: "launchdarkly-web forgets the hash",
@@ -426,29 +426,10 @@ export const mutants = [
     replace: "IDENTIFY_OPTIONS",
   },
   {
-    describes:
-      "launchdarkly-react-native serves the user before while it is offline",
-    file: "packages/adapters/launchdarkly-react-native/src/launchdarkly.ts",
-    find: "              isStranded &&\n",
-    replace: "              false &&\n",
-  },
-  {
-    describes: "launchdarkly-react-native refuses whoever comes back offline",
-    file: "packages/adapters/launchdarkly-react-native/src/launchdarkly.ts",
-    find: "              !owners.isCurrent(next) &&\n",
-    replace: "",
-  },
-  {
     describes: "launchdarkly-react-native refuses cached flags offline",
     file: "packages/adapters/launchdarkly-react-native/src/launchdarkly.ts",
     find: "            hasNewFlags = true;\n",
     replace: "",
-  },
-  {
-    describes: "launchdarkly-react-native serves the flags of an older plan",
-    file: "packages/adapters/launchdarkly-react-native/src/utils/createFlagOwners.ts",
-    find: "return known !== undefined && known !== JSON.stringify(context);",
-    replace: "return false;",
   },
   {
     describes: "unleash serves the user before when a fetch fails",
@@ -479,24 +460,6 @@ export const mutants = [
     file: "packages/adapters/statsig/src/statsig.ts",
     find: "          if (success) {",
     replace: "          if (success || true) {",
-  },
-  {
-    describes: "statsig serves the values of another workspace",
-    file: "packages/adapters/statsig/src/utils/createValueOwners.ts",
-    find: "owner === JSON.stringify(user);",
-    replace: "true;",
-  },
-  {
-    describes: "statsig drops what it cached for the same user",
-    file: "packages/adapters/statsig/src/utils/createValueOwners.ts",
-    find: "return owner === undefined ? hasId(user)",
-    replace: "return owner === undefined ? false",
-  },
-  {
-    describes: "statsig serves what nobody's values say",
-    file: "packages/adapters/statsig/src/utils/createValueOwners.ts",
-    find: "return owner === undefined ? hasId(user)",
-    replace: "return owner === undefined ? true",
   },
   {
     describes: "statsig serves null for a parameter that is not there",
@@ -669,5 +632,93 @@ export const mutants = [
     file: "packages/check/src/internal/createApiUrl.ts",
     find: "    throw new PrismError({",
     replace: "    throw cause ?? new PrismError({",
+  },
+  {
+    describes:
+      "launchdarkly-react-native serves the user before while it is offline",
+    file: "packages/adapters/launchdarkly-react-native/src/launchdarkly.ts",
+    find: "              isOffline &&\n",
+    replace: "              false &&\n",
+  },
+  {
+    describes:
+      "launchdarkly-react-native refuses somebody with equal flags offline",
+    file: "packages/adapters/launchdarkly-react-native/src/launchdarkly.ts",
+    find: "              !owners.isServed(next, flags) &&\n",
+    replace: "",
+  },
+  {
+    describes:
+      "launchdarkly-react-native takes equal attributes for equal flags",
+    file: "packages/adapters/launchdarkly-react-native/src/utils/createFlagOwners.ts",
+    find: "        owner?.attributes === JSON.stringify(context) &&\n        owner.flags === describeFlags(flags)",
+    replace: "        owner?.attributes === JSON.stringify(context)",
+  },
+  {
+    describes: "launchdarkly-react-native serves the flags of an older plan",
+    file: "packages/adapters/launchdarkly-react-native/src/utils/createFlagOwners.ts",
+    find: "        owner !== undefined && owner.attributes !== JSON.stringify(context)",
+    replace: "        false",
+  },
+  {
+    describes:
+      "launchdarkly-react-native never reads again when the app is back",
+    file: "packages/adapters/launchdarkly-react-native/src/launchdarkly.ts",
+    find: "              isStranded = true;\n",
+    replace: "",
+  },
+  {
+    describes: "launchdarkly-react-native leaves a listener for the connection",
+    file: "packages/adapters/launchdarkly-react-native/src/launchdarkly.ts",
+    find: "          stopLoaded();\n",
+    replace: "",
+  },
+  {
+    describes: "launchdarkly-react-native lets a listener stop the application",
+    file: "packages/adapters/launchdarkly-react-native/src/launchdarkly.ts",
+    find: "              pause.noticeFailure(key);\n",
+    replace: "",
+  },
+  {
+    describes: "growthbook lets a listener stop the application",
+    file: "packages/adapters/growthbook/src/growthbook.ts",
+    find: "            pause.noticeFailure(key);\n",
+    replace: "",
+  },
+  {
+    describes: "statsig serves the values of another workspace",
+    file: "packages/adapters/statsig/src/utils/createValueOwners.ts",
+    find: "        return owner === describeUser(user);",
+    replace: "        return true;",
+  },
+  {
+    describes: "statsig drops what it cached before a restart",
+    file: "packages/adapters/statsig/src/utils/createValueOwners.ts",
+    find: "      return hasId(user);",
+    replace: "      return false;",
+  },
+  {
+    describes: "statsig serves anybody's values to somebody without an id",
+    file: "packages/adapters/statsig/src/utils/createValueOwners.ts",
+    find: "      return hasId(user);",
+    replace: "      return true;",
+  },
+  {
+    describes: "statsig drops values that came with the page",
+    file: "packages/adapters/statsig/src/utils/createValueOwners.ts",
+    find: "        return isSamePerson(delivered, user);",
+    replace: "        return false;",
+  },
+  {
+    describes: "statsig serves the page's values to anybody",
+    file: "packages/adapters/statsig/src/utils/createValueOwners.ts",
+    find: "        return isSamePerson(delivered, user);",
+    replace: "        return true;",
+  },
+  {
+    describes: "statsig fails without a network that nobody wants",
+    file: "packages/adapters/statsig/src/utils/createValueOwners.ts",
+    find: "        return networkConfig?.preventAllNetworkTraffic === true;",
+    replace: "        return false;",
   },
 ];

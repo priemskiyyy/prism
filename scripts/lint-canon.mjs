@@ -83,6 +83,18 @@ const eslint = new ESLint({
       },
     },
     {
+      // Each sorts an array that it has just made. Hermes has no toSorted in every version.
+      files: ["packages/adapters/*/src/utils/create{Flag,Value}Owners.ts"],
+      rules: { "canon/no-array-mutation": "off" },
+    },
+    {
+      // A listener changes it while the switch is awaited.
+      files: [
+        "packages/adapters/launchdarkly-react-native/src/launchdarkly.ts",
+      ],
+      rules: { "@typescript-eslint/no-unnecessary-condition": "off" },
+    },
+    {
       // Declaration merging needs an interface.
       files: ["packages/*/src/types/Register.ts"],
       rules: { "canon/no-interfaces": "off" },
@@ -165,15 +177,21 @@ const eslint = new ESLint({
         // An untyped value comes from JSON.parse or a framework, because casts are not allowed.
         "@typescript-eslint/no-unsafe-return": "off",
         "@typescript-eslint/no-unsafe-argument": "off",
-        "@typescript-eslint/no-unsafe-assignment": "off",
-        "@typescript-eslint/no-unsafe-member-access": "off",
-        "@typescript-eslint/no-unsafe-call": "off",
         "@typescript-eslint/no-base-to-string": "off",
         "@typescript-eslint/restrict-template-expressions": "off",
         // They keep lists of their own, take plain values, and swallow what is not under test.
         "canon/no-array-mutation": "off",
         "canon/no-boolean-parameters": "off",
         "canon/no-swallowed-errors": "off",
+      },
+    },
+    {
+      // Tests read what a server was sent, which is any until it is looked at. The shipped sources and the conformance suite keep these rules.
+      files: ["**/*.test.{ts,tsx}"],
+      rules: {
+        "@typescript-eslint/no-unsafe-assignment": "off",
+        "@typescript-eslint/no-unsafe-member-access": "off",
+        "@typescript-eslint/no-unsafe-call": "off",
       },
     },
   ],

@@ -1,7 +1,7 @@
 import { clearCache, GrowthBook, setPolyfills } from "@growthbook/growthbook";
 import { Prism, flag } from "@priemskiyyy/prism";
 import { growthbook } from "src/growthbook";
-import { afterEach, expect, test } from "vitest";
+import { afterEach, expect, test, vi } from "vitest";
 import { z } from "zod";
 
 type Context = { id: string };
@@ -147,4 +147,52 @@ test("a feature blocked by a prerequisite is missing, not a validation error", a
     await flags.dispose();
     client.destroy();
   }
+});
+
+test("a listener that refreshes at every error does not stop the application", async () => {
+  let isOnline = true;
+  let requests = 0;
+
+  setPolyfills({
+    fetch: async (_url: unknown, init?: RequestInit) => {
+      requests += 1;
+
+      if (!isOnline) {
+        throw new TypeError("Failed to fetch");
+      }
+
+      return evaluate(init);
+    },
+  });
+
+  const client = createClient();
+
+  await client.init();
+
+  const flags = createFlags(client);
+
+  await flags.start({ context: { id: "alice" } });
+  isOnline = false;
+  requests = 0;
+
+  // A common mistake, and no reason to stop the whole application.
+  flags.status.subscribe(({ state, refreshing }) => {
+    if (state === "error" && !refreshing) {
+      flags.refresh().catch(() => {});
+    }
+  });
+
+  await expect(flags.context({ id: "bob" })).rejects.toMatchObject({
+    code: "NETWORK",
+  });
+  await new Promise((resolve) => {
+    setTimeout(resolve, 1_500);
+  });
+  expect(requests).toBe(2);
+  isOnline = true;
+  await vi.waitFor(() => expect(flags.status.get().state).toBe("ready"), {
+    timeout: 3_000,
+  });
+  await flags.dispose();
+  client.destroy();
 });

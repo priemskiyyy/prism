@@ -442,17 +442,26 @@ for (const [file, module, resolution] of [
   );
 
   await Promise.all(
-    Object.keys(compilers).map((compiler) =>
-      execFileAsync(
-        process.execPath,
-        [join("node_modules", compiler, "bin/tsc"), "-p", "."],
-        { cwd: directory },
-      ).catch((error) => {
-        throw new Error(
-          `${file} does not compile with ${compiler}:\n${error.stdout}`,
-          { cause: error },
-        );
-      }),
+    // Most applications leave the option off, and it changes what a type accepts.
+    Object.keys(compilers).flatMap((compiler) =>
+      ["true", "false"].map((isExact) =>
+        execFileAsync(
+          process.execPath,
+          [
+            join("node_modules", compiler, "bin/tsc"),
+            "-p",
+            ".",
+            "--exactOptionalPropertyTypes",
+            isExact,
+          ],
+          { cwd: directory },
+        ).catch((error) => {
+          throw new Error(
+            `${file} does not compile with ${compiler}, exactOptionalPropertyTypes ${isExact}:\n${error.stdout}`,
+            { cause: error },
+          );
+        }),
+      ),
     ),
   );
 

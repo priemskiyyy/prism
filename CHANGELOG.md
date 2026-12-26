@@ -30,7 +30,7 @@
 
 ## @priemskiyyy/prism-launchdarkly-react-native - Unreleased
 
-- A context that is switched to while the app is in the background, or offline, and has no cached flags fails its read with `NETWORK`. It used to read the flags of the context before.
+- A context that is switched to while the app is in the background, or offline, and has no cached flags fails its read with `NETWORK`, and is read again when the SDK has loaded flags. It used to read the flags of the context before.
 - Flags that were cached for other attributes of the same key, such as an older plan, are not read as the current ones.
 
 ## @priemskiyyy/prism-statsig - Unreleased

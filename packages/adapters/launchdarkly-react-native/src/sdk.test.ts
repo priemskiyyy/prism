@@ -255,3 +255,140 @@ test("cached flags are served offline after a restart, and to whoever comes back
     await client.close();
   }
 });
+
+const respondWith = (isAdmin: (key: unknown) => boolean) =>
+  vi.fn(async (url: unknown) =>
+    Response.json({
+      admin: { value: isAdmin(readContext(url).key), version: 1 },
+    }),
+  );
+
+test("a switch in the background is read when the app is back, also when the flags are equal", async () => {
+  const fetch = respondWith(() => true);
+
+  vi.stubGlobal("fetch", fetch);
+
+  const client = createClient();
+  const flags = createFlags(client);
+  const identify = vi.spyOn(client, "identifyResult");
+  const off = vi.spyOn(client, "off");
+  const on = vi.spyOn(client, "on");
+
+  try {
+    await flags.start({ context: { account: "anonymous" } });
+    setAppState("inactive");
+    await expect(flags.context({ account: "bob" })).rejects.toMatchObject({
+      code: "NETWORK",
+    });
+    identify.mockClear();
+    setAppState("active");
+    await vi.waitFor(() =>
+      expect(flags.flag("admin").details.get()).toEqual({
+        value: true,
+        resolution: "resolved",
+      }),
+    );
+    expect(flags.status.get()).toEqual({ state: "ready", refreshing: false });
+    expect(identify).toHaveBeenCalledTimes(1);
+  } finally {
+    await flags.dispose();
+    await client.close();
+  }
+
+  // Whatever was attached is let go of.
+  expect(off.mock.calls.length).toBe(on.mock.calls.length);
+});
+
+test("somebody whose flags equal those of before keeps them offline", async () => {
+  vi.stubGlobal(
+    "fetch",
+    respondWith(() => true),
+  );
+
+  const client = createClient();
+  const flags = createFlags(client);
+
+  try {
+    for (const account of ["alice", "bob", "alice"]) {
+      await flags.start({ context: { account } });
+    }
+
+    await client.setConnectionMode("offline");
+    await flags.context({ account: "bob" });
+    expect(flags.flag("admin").details.get()).toEqual({
+      value: true,
+      resolution: "resolved",
+    });
+  } finally {
+    await flags.dispose();
+    await client.close();
+  }
+});
+
+test("a listener that refreshes at every error does not stop the application", async () => {
+  vi.stubGlobal(
+    "fetch",
+    respondWith((key) => key === "alice"),
+  );
+
+  const client = createClient();
+  const flags = createFlags(client);
+
+  try {
+    await flags.start({ context: { account: "alice" } });
+    setAppState("background");
+
+    const identify = vi.spyOn(client, "identifyResult");
+
+    // A common mistake, and no reason to stop the whole application.
+    flags.status.subscribe(({ state, refreshing }) => {
+      if (state === "error" && !refreshing) {
+        flags.refresh().catch(() => {});
+      }
+    });
+
+    await expect(flags.context({ account: "bob" })).rejects.toMatchObject({
+      code: "NETWORK",
+    });
+    await new Promise((resolve) => {
+      setTimeout(resolve, 1_500);
+    });
+    expect(identify).toHaveBeenCalledTimes(2);
+    setAppState("active");
+    await vi.waitFor(() => expect(flags.status.get().state).toBe("ready"), {
+      timeout: 3_000,
+    });
+    expect(flags.flag("admin").get()).toBe(false);
+  } finally {
+    setAppState("active");
+    await flags.dispose();
+    await client.close();
+  }
+});
+
+test("somebody whose cache is gone does not get the flags of before offline", async () => {
+  vi.stubGlobal(
+    "fetch",
+    respondWith((key) => key === "alice"),
+  );
+
+  const storage = new Map<string, string>();
+  const client = createClient(storage);
+  const flags = createFlags(client);
+
+  try {
+    for (const account of ["bob", "alice"]) {
+      await flags.start({ context: { account } });
+    }
+
+    await client.setConnectionMode("offline");
+    storage.clear();
+    await expect(flags.context({ account: "bob" })).rejects.toMatchObject({
+      code: "NETWORK",
+    });
+    expect(flags.flag("admin").get()).toBe(false);
+  } finally {
+    await flags.dispose();
+    await client.close();
+  }
+});

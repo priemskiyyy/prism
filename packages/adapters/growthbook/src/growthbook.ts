@@ -2,6 +2,7 @@ import type { Attributes, GrowthBook } from "@growthbook/growthbook";
 import { createFlagAdapter, PrismError } from "@priemskiyyy/prism";
 import type { Evaluation, FlagAdapter } from "@priemskiyyy/prism";
 import { UNANSWERED_SOURCES } from "src/utils/constants/unansweredSources";
+import { createRetryPause } from "src/utils/createRetryPause";
 
 export type GrowthBookOptions<C> = {
   client: GrowthBook;
@@ -25,12 +26,16 @@ export const growthbook = <C>({
   createFlagAdapter({
     name: "growthbook",
     open: () => {
+      const pause = createRetryPause();
       let owner = getEvaluationKey(client, client.getAttributes());
 
       return {
         identify: async (context) => {
           const next = attributes(context);
           const key = getEvaluationKey(client, next);
+
+          await pause.wait(key);
+
           const previous = client.getPayload();
 
           await client.setAttributes(next);
@@ -41,6 +46,8 @@ export const growthbook = <C>({
             key !== owner &&
             client.getPayload() === previous
           ) {
+            pause.noticeFailure(key);
+
             throw new PrismError({
               code: "NETWORK",
               message:

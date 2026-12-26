@@ -96,7 +96,7 @@ export const statsig = <C>({
             return;
           }
 
-          if (owners.hasCached(next)) {
+          if (owners.canServe(next)) {
             return;
           }
 

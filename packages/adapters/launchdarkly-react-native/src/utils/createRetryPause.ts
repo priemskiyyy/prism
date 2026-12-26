@@ -1,0 +1,35 @@
+const PAUSE = 1_000;
+
+/**
+ * An application can answer each error with another refresh. A switch that fails without asking anybody
+ * would then fail again at once, for ever, and nothing else would get a turn.
+ */
+export const createRetryPause = () => {
+  let failed: { key: string; at: number } | undefined;
+
+  return {
+    /** Waits only when the same switch has just failed. */
+    wait: async (key: string) => {
+      if (failed?.key !== key) {
+        return;
+      }
+
+      // The clock can go back, and then this waits no longer than the pause.
+      const passed = Math.max(0, Date.now() - failed.at);
+
+      if (passed >= PAUSE) {
+        return;
+      }
+
+      await new Promise<void>((resolve) => {
+        setTimeout(resolve, PAUSE - passed);
+      });
+    },
+    noticeFailure: (key: string) => {
+      failed = { key, at: Date.now() };
+    },
+    clear: () => {
+      failed = undefined;
+    },
+  };
+};
