@@ -1099,6 +1099,29 @@ describe("disposal", () => {
     ).toHaveBeenCalledTimes(1);
     expect(inner).toBe(outer);
   });
+
+  test("override throws DISPOSED in a listener that hears the disposal", async () => {
+    const flags = new Prism({
+      adapter: createMockAdapter(),
+      flags: { enabled: flag(z.boolean(), { fallback: false }) },
+    });
+    const outcomes: unknown[] = [];
+
+    flags.status.subscribe(({ state }) => {
+      if (state !== "disposed") {
+        return;
+      }
+
+      try {
+        flags.flag("enabled").override(true);
+        outcomes.push("installed");
+      } catch (error) {
+        outcomes.push(error instanceof PrismError ? error.code : error);
+      }
+    });
+    await flags.dispose();
+    expect(outcomes, "the status already says disposed").toEqual(["DISPOSED"]);
+  });
 });
 
 describe("adapter identity", () => {

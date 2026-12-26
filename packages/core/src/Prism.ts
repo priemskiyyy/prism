@@ -175,11 +175,12 @@ export class Prism<S extends FlagDefinitions, C> {
     // First, because closing aborts the read, and an abort listener can call this again.
     this.#state = { phase: "DISPOSED", disposal: promise };
     this.#close(state).then(resolve, reject);
-    this.#status.set(DISPOSED_PRISM_STATUS)();
 
     for (const record of this.#records.values()) {
       record.close();
     }
+
+    this.#status.set(DISPOSED_PRISM_STATUS)();
 
     this.#values.close();
     this.#status.close();
