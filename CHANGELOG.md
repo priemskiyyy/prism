@@ -32,7 +32,6 @@
 
 - A context that is switched to while the app is in the background, or offline, and has no cached flags fails its read with `NETWORK`. It used to read the flags of the context before.
 - Flags that were cached for other attributes of the same key, such as an older plan, are not read as the current ones.
-- `LaunchDarklyClient` has an optional `isOffline`. The released client has it.
 
 ## @priemskiyyy/prism-statsig - Unreleased
 

@@ -56,12 +56,12 @@ Minified and gzipped, without peer dependencies:
 
 | Package                       | Size                                             |
 | ----------------------------- | ------------------------------------------------ |
-| `@priemskiyyy/prism`          | 3.5 KB                                           |
+| `@priemskiyyy/prism`          | 3.6 KB                                           |
 | `@priemskiyyy/prism-react`    | 0.6 KB, or 1.5 KB with `use-sync-external-store` |
 | `@priemskiyyy/prism-vue`      | 0.7 KB                                           |
-| `@priemskiyyy/prism-solid`    | 0.6 KB                                           |
+| `@priemskiyyy/prism-solid`    | 0.7 KB                                           |
 | `@priemskiyyy/prism-svelte`   | 0.6 KB                                           |
-| An adapter                    | 0.2 to 0.8 KB, without its SDK                   |
+| An adapter                    | 0.2 to 1 KB, without its SDK                     |
 | `@priemskiyyy/prism-devtools` | 5.9 KB                                           |
 
 ## Keeping it fast

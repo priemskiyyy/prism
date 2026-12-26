@@ -17,13 +17,21 @@ export type LaunchDarklyClient = {
   ): Promise<LDIdentifyResult>;
   on(event: "change", listener: () => void): void;
   off(event: "change", listener: () => void): void;
-  /** Without it, the adapter takes the client for one that is online. */
-  isOffline?(): boolean;
 };
 
 export type LaunchDarklyOptions<C> = {
   client: LaunchDarklyClient;
   context: (context: C) => LDContext;
+};
+
+// The type of the client does not ask for the method, and the released client has it.
+const isClientOffline = (client: LaunchDarklyClient) => {
+  const isOffline: unknown = Reflect.get(client, "isOffline");
+
+  return (
+    typeof isOffline === "function" &&
+    Reflect.apply(isOffline, client, []) === true
+  );
 };
 
 export const launchdarkly = <C>({
@@ -34,7 +42,7 @@ export const launchdarkly = <C>({
     name: "launchdarkly-react-native",
     open: ({ invalidate }) => {
       const owners = createFlagOwners();
-      const isOffline = () => client.isOffline?.() ?? false;
+      const isOffline = () => isClientOffline(client);
 
       client.on("change", invalidate);
 
