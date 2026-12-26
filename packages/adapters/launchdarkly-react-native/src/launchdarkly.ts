@@ -7,6 +7,7 @@ import { createFlagAdapter, PrismError } from "@priemskiyyy/prism";
 import type { Evaluation, FlagAdapter } from "@priemskiyyy/prism";
 import { IDENTIFY_ERROR_CODES } from "src/utils/constants/identifyErrorCodes";
 import { IDENTIFY_OPTIONS } from "src/utils/constants/identifyOptions";
+import { createFlagOwners } from "src/utils/createFlagOwners";
 
 export type LaunchDarklyClient = {
   allFlags(): Record<string, unknown>;
@@ -16,6 +17,8 @@ export type LaunchDarklyClient = {
   ): Promise<LDIdentifyResult>;
   on(event: "change", listener: () => void): void;
   off(event: "change", listener: () => void): void;
+  /** Without it, the adapter takes the client for one that is online. */
+  isOffline?(): boolean;
 };
 
 export type LaunchDarklyOptions<C> = {
@@ -30,16 +33,50 @@ export const launchdarkly = <C>({
   createFlagAdapter({
     name: "launchdarkly-react-native",
     open: ({ invalidate }) => {
+      const owners = createFlagOwners();
+      const isOffline = () => client.isOffline?.() ?? false;
+
       client.on("change", invalidate);
 
       return {
         identify: async (context) => {
-          const result = await client.identifyResult(
-            toContext(context),
-            IDENTIFY_OPTIONS,
-          );
+          const next = toContext(context);
+          const wasOffline = isOffline();
+          let hasNewFlags = false;
+
+          const noticeFlags = () => {
+            hasNewFlags = true;
+          };
+
+          client.on("change", noticeFlags);
+
+          const result = await client
+            .identifyResult(next, {
+              ...IDENTIFY_OPTIONS,
+              ...(owners.isOutdated(next)
+                ? { waitForNetworkResults: true }
+                : {}),
+            })
+            .finally(() => client.off("change", noticeFlags));
 
           if (result.status === "completed") {
+            const isStranded = (wasOffline || isOffline()) && !hasNewFlags;
+
+            // Offline, as in the background, an SDK without cached flags for a context completes with the ones it has.
+            if (
+              isStranded &&
+              !owners.isCurrent(next) &&
+              Object.keys(client.allFlags()).length > 0
+            ) {
+              throw new PrismError({
+                code: "NETWORK",
+                message:
+                  "LaunchDarkly is offline and has no cached flags for the context.",
+              });
+            }
+
+            owners.remember(next);
+
             return;
           }
 
