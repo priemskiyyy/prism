@@ -59,10 +59,8 @@ export const createInspector = ({
   };
 
   const override = (flag: DevtoolsFlag, value: unknown) => {
-    const validated = flag.definition.validate(value);
-
-    release(flag);
-    releases.set(flag.key, flag.handle.override(validated));
+    // The newest override wins, and a release that was replaced does nothing.
+    releases.set(flag.key, flag.handle.override(value));
   };
 
   const flagList = createFlagList({
