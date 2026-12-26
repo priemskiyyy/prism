@@ -418,15 +418,15 @@
       ]
     },
     "source:docs/performance.md": {
-      "fingerprint": "1242346b4087a31d0aed473f471dee23742b793404ab61e1b7bdb9b574e6c433",
+      "fingerprint": "db614829ba6b471936452919a363e62392c84156a9e84ad859be51f00abaf0fe",
       "snapshot": {
-        "docs/performance.md": "39fe97e2f1daa5cdf4a8931490e659d2ca5e3390bb42fea75aee7597d201d307"
+        "docs/performance.md": "88ee7ece7163aec0ca3fe6f2c2f938ccab295dfdf7be6dd083c82b67b895413c"
       },
-      "head": "65df8409fc00b336a98324206c3f3f779658587c",
+      "head": "19098083a1f36d2f013a675113c0b527ffcd7aa2",
       "outcome": "no-change",
-      "reason": "The size of an adapter in the docs and an early return. No skill names either.",
+      "reason": "The size of an adapter in the docs. No skill names it.",
       "evidence": [
-        "Changed: docs/performance.md at 65df8409fc00b336a98324206c3f3f779658587c"
+        "Changed: docs/performance.md at 19098083a1f36d2f013a675113c0b527ffcd7aa2"
       ]
     },
     "source:docs/recipes.md": {
@@ -3790,15 +3790,15 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "78a520905eda04e41f14e4b989a9e52b00925555c622e132711eb10352d3faff",
+      "fingerprint": "da97b640a60e5684b3c9bae6f8407bb92dfa3b8be4931399db81b1ddf680c600",
       "snapshot": {
-        "scripts/mutants.mjs": "a101a961358d320176570522ab3f8edeb975c74fe4f4b84356100d7a087ff219"
+        "scripts/mutants.mjs": "e50eba820949fd57b534a30f3a4560c330cd1343eae68d9b05c2685cbba45447"
       },
-      "head": "2340aec451ad132a9a04f7f697f6287931b3cff9",
+      "head": "19098083a1f36d2f013a675113c0b527ffcd7aa2",
       "outcome": "no-change",
-      "reason": "Retries of a failed switch are a quarter of a second apart. No skill gives a time.",
+      "reason": "The size of an adapter in the docs. No skill names it.",
       "evidence": [
-        "Changed: scripts/mutants.mjs at 2340aec451ad132a9a04f7f697f6287931b3cff9"
+        "Changed: scripts/mutants.mjs at 19098083a1f36d2f013a675113c0b527ffcd7aa2"
       ]
     },
     "source:scripts/mutate.config.mjs": {
