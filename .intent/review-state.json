@@ -298,15 +298,15 @@
       ]
     },
     "source:CONTRIBUTING.md": {
-      "fingerprint": "f77d7eb1aab1f96aac268bda6f36fd4c8267bb26b722aa29ed4298109417183c",
+      "fingerprint": "95f8c5bb198b9be2f3c429eaf90557d5d19179a5fd82fb3e356814e1ccf16842",
       "snapshot": {
-        "CONTRIBUTING.md": "68e368315005ff529b996931780f178df0417afb37873531ec78156eefacab7f"
+        "CONTRIBUTING.md": "3c4a0f1a97e4728e9a54092f64e6bbc68917e1730c7d99a71aaf5494b5e82dd3"
       },
-      "head": "a288e30e7f14f72fc9fa16dff87127453650ece0",
+      "head": "39d65534d598eecd381e0eb68bbcda2bbb8d9cd6",
       "outcome": "no-change",
-      "reason": "The order of imports, and one type written as an array. Nothing that a skill describes changed.",
+      "reason": "Tests, laws, planted mistakes, an eval and a page about what is verified. Nothing that a skill describes changed.",
       "evidence": [
-        "Changed: CONTRIBUTING.md at a288e30e7f14f72fc9fa16dff87127453650ece0"
+        "Changed: CONTRIBUTING.md at 39d65534d598eecd381e0eb68bbcda2bbb8d9cd6"
       ]
     },
     "source:README.md": {
@@ -826,15 +826,15 @@
       ]
     },
     "source:.github/workflows/ci.yml": {
-      "fingerprint": "03c40ed0f6191bf7d8e0c98fc2113ba63e85ec1f573c5485bf954ae0195fee91",
+      "fingerprint": "66fb743c8728c2c7bede234536b9e10d0dbb34b359314f5657c9108ffd13cd33",
       "snapshot": {
-        ".github/workflows/ci.yml": "27b183f64634b7bbc2abfc2137ff3321d187ad50c81fa8bff88da31d067a899a"
+        ".github/workflows/ci.yml": "3e5213682740318c190a1748e6bee282c4ea27a9ccdcf7c0f2933ff321bcd1ae"
       },
-      "head": "f71e1870b75edd9df7a26fddddb398c661909593",
+      "head": "39d65534d598eecd381e0eb68bbcda2bbb8d9cd6",
       "outcome": "no-change",
-      "reason": "Development tools, their settings and types that the build removes. No name, type or behavior that a skill describes changed.",
+      "reason": "Tests, laws, planted mistakes, an eval and a page about what is verified. Nothing that a skill describes changed.",
       "evidence": [
-        "Changed: .github/workflows/ci.yml at f71e1870b75edd9df7a26fddddb398c661909593"
+        "Changed: .github/workflows/ci.yml at 39d65534d598eecd381e0eb68bbcda2bbb8d9cd6"
       ]
     },
     "source:benchmarks/runtime.bench.ts": {
@@ -2398,15 +2398,15 @@
       ]
     },
     "source:packages/adapters/configcat/src/configcat.test.ts": {
-      "fingerprint": "0dc86950120ffe3a30159e3fc79aefb8d14be8cdca9511ca6e231999305a75f8",
+      "fingerprint": "b0c79b43f76c1f4323c175205f3b35d0a276ac3cdc30159e073e61da4abb82a8",
       "snapshot": {
-        "packages/adapters/configcat/src/configcat.test.ts": "7d0e9ce1dd7c6ed06aca281c21bc1aadf244ce1230ab0eed56ddc73640539169"
+        "packages/adapters/configcat/src/configcat.test.ts": "c0f795e3d5217d4c27d0b37afb3b520832c8dcf4c68f65495b6c1c0bd7e636c0"
       },
-      "head": "a288e30e7f14f72fc9fa16dff87127453650ece0",
+      "head": "39d65534d598eecd381e0eb68bbcda2bbb8d9cd6",
       "outcome": "no-change",
-      "reason": "The order of imports, and one type written as an array. Nothing that a skill describes changed.",
+      "reason": "Tests, laws, planted mistakes, an eval and a page about what is verified. Nothing that a skill describes changed.",
       "evidence": [
-        "Changed: packages/adapters/configcat/src/configcat.test.ts at a288e30e7f14f72fc9fa16dff87127453650ece0"
+        "Changed: packages/adapters/configcat/src/configcat.test.ts at 39d65534d598eecd381e0eb68bbcda2bbb8d9cd6"
       ]
     },
     "source:packages/adapters/growthbook/src/growthbook.test.ts": {
@@ -2422,27 +2422,27 @@
       ]
     },
     "source:packages/adapters/http/src/http.test.ts": {
-      "fingerprint": "3ae4e0ecc0db31bfa1f73a36fa84143f7cbc437f3176bff4251240da0217c98b",
+      "fingerprint": "348a9c47e41e993fb5f27d0318c201021c203da3e84bf27c6dcaa38d1e061b32",
       "snapshot": {
-        "packages/adapters/http/src/http.test.ts": "78da3338bf373be4845dfbe881164fea5da0cdfd865e78bcd59b00c293710892"
+        "packages/adapters/http/src/http.test.ts": "def23f54e5893588bfb17ae5a6fef5c95f2cb7d7c8233ba31eca983d294c3406"
       },
-      "head": "a288e30e7f14f72fc9fa16dff87127453650ece0",
+      "head": "39d65534d598eecd381e0eb68bbcda2bbb8d9cd6",
       "outcome": "no-change",
-      "reason": "The order of imports, and one type written as an array. Nothing that a skill describes changed.",
+      "reason": "Tests, laws, planted mistakes, an eval and a page about what is verified. Nothing that a skill describes changed.",
       "evidence": [
-        "Changed: packages/adapters/http/src/http.test.ts at a288e30e7f14f72fc9fa16dff87127453650ece0"
+        "Changed: packages/adapters/http/src/http.test.ts at 39d65534d598eecd381e0eb68bbcda2bbb8d9cd6"
       ]
     },
     "source:packages/adapters/launchdarkly-react-native/src/launchdarkly.test.ts": {
-      "fingerprint": "7482a56d6d157bf4288e1e9c199f5b38dfe9dc895707b080396c8fb3026de5fb",
+      "fingerprint": "bc433c8912405bdaef0f4e09b2e46b63c0daa1585e838f5115d4e0525688427b",
       "snapshot": {
-        "packages/adapters/launchdarkly-react-native/src/launchdarkly.test.ts": "1abecc25e5e148b3f87b84cf7960b8a8bf8843d28b32cf22b9a5738011d612b1"
+        "packages/adapters/launchdarkly-react-native/src/launchdarkly.test.ts": "9df628f17d410e4f3eff9db9b4f2af318c03710a429a94a9462afd61f9e76084"
       },
-      "head": "a288e30e7f14f72fc9fa16dff87127453650ece0",
+      "head": "39d65534d598eecd381e0eb68bbcda2bbb8d9cd6",
       "outcome": "no-change",
-      "reason": "The order of imports, and one type written as an array. Nothing that a skill describes changed.",
+      "reason": "Tests, laws, planted mistakes, an eval and a page about what is verified. Nothing that a skill describes changed.",
       "evidence": [
-        "Changed: packages/adapters/launchdarkly-react-native/src/launchdarkly.test.ts at a288e30e7f14f72fc9fa16dff87127453650ece0"
+        "Changed: packages/adapters/launchdarkly-react-native/src/launchdarkly.test.ts at 39d65534d598eecd381e0eb68bbcda2bbb8d9cd6"
       ]
     },
     "source:packages/adapters/launchdarkly-web/src/launchdarkly.test.ts": {
@@ -2482,27 +2482,27 @@
       ]
     },
     "source:packages/adapters/openfeature-web/src/openFeature.test.ts": {
-      "fingerprint": "3d735cda2b1ef09615b278e2a85b100391d2ea86f30764cba43edf9ddeeea001",
+      "fingerprint": "a851d8be9faeb4af30598bd22f0ef1487af9cf4751b280fbf89929f70beb1d01",
       "snapshot": {
-        "packages/adapters/openfeature-web/src/openFeature.test.ts": "6e9339d5ffa5a673d8e470b21563940d0914f1415b148e37d31553e00f3812bf"
+        "packages/adapters/openfeature-web/src/openFeature.test.ts": "24877a18d520e2a3b2bb42d2353ab4230235fa8e8c42cca41d4d27644e03e430"
       },
-      "head": "a288e30e7f14f72fc9fa16dff87127453650ece0",
+      "head": "39d65534d598eecd381e0eb68bbcda2bbb8d9cd6",
       "outcome": "no-change",
-      "reason": "The order of imports, and one type written as an array. Nothing that a skill describes changed.",
+      "reason": "Tests, laws, planted mistakes, an eval and a page about what is verified. Nothing that a skill describes changed.",
       "evidence": [
-        "Changed: packages/adapters/openfeature-web/src/openFeature.test.ts at a288e30e7f14f72fc9fa16dff87127453650ece0"
+        "Changed: packages/adapters/openfeature-web/src/openFeature.test.ts at 39d65534d598eecd381e0eb68bbcda2bbb8d9cd6"
       ]
     },
     "source:packages/adapters/openfeature/src/openFeature.test.ts": {
-      "fingerprint": "0012a9827c268de54d320731c034d24c169e104ac145c5e4695b2e0e540efdd6",
+      "fingerprint": "5a15fbeb57e3b14402145eb44a3fba9f2c02fed2c36b84e20d126eecc570cc78",
       "snapshot": {
-        "packages/adapters/openfeature/src/openFeature.test.ts": "a3f358bacdfd9b67c1b92b0131330985eacc60ec6da62eb8d8f6f311168485cd"
+        "packages/adapters/openfeature/src/openFeature.test.ts": "c32e34e5f9f90b86519a01f3163c2b066566d6026aa8c08132ceb022447afe26"
       },
-      "head": "a288e30e7f14f72fc9fa16dff87127453650ece0",
+      "head": "39d65534d598eecd381e0eb68bbcda2bbb8d9cd6",
       "outcome": "no-change",
-      "reason": "The order of imports, and one type written as an array. Nothing that a skill describes changed.",
+      "reason": "Tests, laws, planted mistakes, an eval and a page about what is verified. Nothing that a skill describes changed.",
       "evidence": [
-        "Changed: packages/adapters/openfeature/src/openFeature.test.ts at a288e30e7f14f72fc9fa16dff87127453650ece0"
+        "Changed: packages/adapters/openfeature/src/openFeature.test.ts at 39d65534d598eecd381e0eb68bbcda2bbb8d9cd6"
       ]
     },
     "source:packages/adapters/posthog/src/posthog.test.ts": {
@@ -2626,15 +2626,15 @@
       ]
     },
     "source:packages/core/src/Prism.test.ts": {
-      "fingerprint": "3bada4a05eb452e5786ff3d5da1d1df82b909e8c826d5671a0abf439c3d7e4e0",
+      "fingerprint": "f1b251952166c97526f03a337ed7c08f1deab0411a6a41aae5eeb7a339db7b7a",
       "snapshot": {
-        "packages/core/src/Prism.test.ts": "6942f14798a29749a81b60bdf9bae97a1834bb7f1a27a6c4693d99d98ec2cf53"
+        "packages/core/src/Prism.test.ts": "6aed64e3f958cabd1907282286e20ed0fa42ebd880322d91ff59132936345722"
       },
-      "head": "2f46918e0bd3c6814f2942a1f9723319f94ddf1b",
-      "outcome": "updated",
-      "reason": "write-adapter: an SDK can resolve a switch that failed. prism-runtime: a late identify is followed by a read. svelte-flags and vue-flags: how to read several flags together. The other skills were read beside the changed adapters and describe nothing that changed.",
+      "head": "39d65534d598eecd381e0eb68bbcda2bbb8d9cd6",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, an eval and a page about what is verified. Nothing that a skill describes changed.",
       "evidence": [
-        "Changed: packages/core/src/Prism.test.ts at 2f46918e0bd3c6814f2942a1f9723319f94ddf1b"
+        "Changed: packages/core/src/Prism.test.ts at 39d65534d598eecd381e0eb68bbcda2bbb8d9cd6"
       ]
     },
     "source:packages/core/src/createFlagAdapter.test.ts": {
@@ -2650,15 +2650,15 @@
       ]
     },
     "source:packages/core/src/flag.test.ts": {
-      "fingerprint": "7fa1abea571e4f93fa4feb3a4a5a98f0f71b6fc543a71097d352e3018409cd57",
+      "fingerprint": "f70a42b97e627c5ca3b04c0e9a0446dbc984d91cbbb1e691e3d47a30b4b28b73",
       "snapshot": {
-        "packages/core/src/flag.test.ts": "1846f4bb618a700aeac47f6ad2b68610cfd0ce4e0a9738045486c18c24bba445"
+        "packages/core/src/flag.test.ts": "21742c95ab9ad41b8f0ad575ef3b40d555fb1c4549e33ce06fb50638f2199c7b"
       },
-      "head": "2f46918e0bd3c6814f2942a1f9723319f94ddf1b",
-      "outcome": "updated",
-      "reason": "write-adapter: an SDK can resolve a switch that failed. prism-runtime: a late identify is followed by a read. svelte-flags and vue-flags: how to read several flags together. The other skills were read beside the changed adapters and describe nothing that changed.",
+      "head": "39d65534d598eecd381e0eb68bbcda2bbb8d9cd6",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, an eval and a page about what is verified. Nothing that a skill describes changed.",
       "evidence": [
-        "Changed: packages/core/src/flag.test.ts at 2f46918e0bd3c6814f2942a1f9723319f94ddf1b"
+        "Changed: packages/core/src/flag.test.ts at 39d65534d598eecd381e0eb68bbcda2bbb8d9cd6"
       ]
     },
     "source:packages/core/src/internal/Connection.ts": {
@@ -3190,15 +3190,15 @@
       ]
     },
     "source:scripts/lint-canon.mjs": {
-      "fingerprint": "1e1abfcbd42f78223a23fd42ec3f6df913a69fcc349e4d6cf4fef55e5388b838",
+      "fingerprint": "8bca6533013f0072156959992cb6c1a0f272574f7b26bda5f5023fd02d946f83",
       "snapshot": {
-        "scripts/lint-canon.mjs": "3bf622778539cddd8e88cd266aa40b3b0803d4eb0dd89438f99ea8f3593eebc9"
+        "scripts/lint-canon.mjs": "fb7792cad452b2d1ef2bd13ec1e44c779c638ca5a22c9fe2fce26eeb44dab12b"
       },
-      "head": "2f46918e0bd3c6814f2942a1f9723319f94ddf1b",
-      "outcome": "updated",
-      "reason": "write-adapter: an SDK can resolve a switch that failed. prism-runtime: a late identify is followed by a read. svelte-flags and vue-flags: how to read several flags together. The other skills were read beside the changed adapters and describe nothing that changed.",
+      "head": "39d65534d598eecd381e0eb68bbcda2bbb8d9cd6",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, an eval and a page about what is verified. Nothing that a skill describes changed.",
       "evidence": [
-        "Changed: scripts/lint-canon.mjs at 2f46918e0bd3c6814f2942a1f9723319f94ddf1b"
+        "Changed: scripts/lint-canon.mjs at 39d65534d598eecd381e0eb68bbcda2bbb8d9cd6"
       ]
     },
     "source:scripts/verify-docs.mjs": {
@@ -3475,6 +3475,366 @@
       "reason": "write-adapter: an SDK can resolve a switch that failed. prism-runtime: a late identify is followed by a read. svelte-flags and vue-flags: how to read several flags together. The other skills were read beside the changed adapters and describe nothing that changed.",
       "evidence": [
         "Changed: packages/vue/src/composables/internal/useObservableValue.test.ts at 2f46918e0bd3c6814f2942a1f9723319f94ddf1b"
+      ]
+    },
+    "source:.github/workflows/nightly.yml": {
+      "fingerprint": "7219e86e26a1f0195c4ae49365d4743daed12ca428f8be4484df7d9b65ec50a7",
+      "snapshot": {
+        ".github/workflows/nightly.yml": "5247997c5989ce1d5384cb90fff330ea8f7949884a6e00a58c02162b3b33d0c6"
+      },
+      "head": "39d65534d598eecd381e0eb68bbcda2bbb8d9cd6",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, an eval and a page about what is verified. Nothing that a skill describes changed.",
+      "evidence": [
+        "Changed: .github/workflows/nightly.yml at 39d65534d598eecd381e0eb68bbcda2bbb8d9cd6"
+      ]
+    },
+    "source:.gitignore": {
+      "fingerprint": "aa26da13696db1f7896aeeb3997c7309bec84e221b51c1fde6b1e2b5e6b60a39",
+      "snapshot": {
+        ".gitignore": "7e497e5ce11c9c84ab9aaf5891a28e2f0d44e742c0dfd1f5c0483eb7f797be3e"
+      },
+      "head": "39d65534d598eecd381e0eb68bbcda2bbb8d9cd6",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, an eval and a page about what is verified. Nothing that a skill describes changed.",
+      "evidence": [
+        "Changed: .gitignore at 39d65534d598eecd381e0eb68bbcda2bbb8d9cd6"
+      ]
+    },
+    "source:docs/.vitepress/config.ts": {
+      "fingerprint": "a7c33cd7bf3d6ae34317183d678c6781956c80944f22d7954aad4554c5d67edf",
+      "snapshot": {
+        "docs/.vitepress/config.ts": "e6fd0ec44a27620c1a7b940fe7ebb438a20ba1d37beceb92ff8733243b691310"
+      },
+      "head": "39d65534d598eecd381e0eb68bbcda2bbb8d9cd6",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, an eval and a page about what is verified. Nothing that a skill describes changed.",
+      "evidence": [
+        "Changed: docs/.vitepress/config.ts at 39d65534d598eecd381e0eb68bbcda2bbb8d9cd6"
+      ]
+    },
+    "source:docs/README.md": {
+      "fingerprint": "cb971ea2ab02723a1dbf9b530659e82260ac98cd9156fd5047e7e82bc5510acb",
+      "snapshot": {
+        "docs/README.md": "b0fcaaddb77cd830f4200dd50ac960b1add24aa8f801e492b3ece06dd35d7f9b"
+      },
+      "head": "39d65534d598eecd381e0eb68bbcda2bbb8d9cd6",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, an eval and a page about what is verified. Nothing that a skill describes changed.",
+      "evidence": [
+        "Changed: docs/README.md at 39d65534d598eecd381e0eb68bbcda2bbb8d9cd6"
+      ]
+    },
+    "source:docs/verification.md": {
+      "fingerprint": "fff36786835a524e0cd72d3167be02cd418ee4c304ab9108929e7f92f44d3dff",
+      "snapshot": {
+        "docs/verification.md": "f5119db87ce423927f6b2ebbbff83f42aedc768d3e793594b361205cbe29157b"
+      },
+      "head": "39d65534d598eecd381e0eb68bbcda2bbb8d9cd6",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, an eval and a page about what is verified. Nothing that a skill describes changed.",
+      "evidence": [
+        "Changed: docs/verification.md at 39d65534d598eecd381e0eb68bbcda2bbb8d9cd6"
+      ]
+    },
+    "source:evals/README.md": {
+      "fingerprint": "96ac8059763b2ac897da19c358fae38291d0b8c21ac7b9f34e76150c53e08e1f",
+      "snapshot": {
+        "evals/README.md": "6653ee0b52506ce2e3a624e723d7347d156e5773d7c521a93ffba85ee7527065"
+      },
+      "head": "39d65534d598eecd381e0eb68bbcda2bbb8d9cd6",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, an eval and a page about what is verified. Nothing that a skill describes changed.",
+      "evidence": [
+        "Changed: evals/README.md at 39d65534d598eecd381e0eb68bbcda2bbb8d9cd6"
+      ]
+    },
+    "source:evals/run.mjs": {
+      "fingerprint": "1582e3ac429513d1f3ba1f5190b5fa928b0e496c2fb009b6ad62823400aa9496",
+      "snapshot": {
+        "evals/run.mjs": "62957f87d15f1d0e98027d4b2766cc15382773a3ff8e28fd6000f400be73dcdd"
+      },
+      "head": "39d65534d598eecd381e0eb68bbcda2bbb8d9cd6",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, an eval and a page about what is verified. Nothing that a skill describes changed.",
+      "evidence": [
+        "Changed: evals/run.mjs at 39d65534d598eecd381e0eb68bbcda2bbb8d9cd6"
+      ]
+    },
+    "source:evals/toggle-house/app/AGENTS.md": {
+      "fingerprint": "058b704329e4fa30d6e7fb416a981d52f45286b4de0563171caee8692fba012b",
+      "snapshot": {
+        "evals/toggle-house/app/AGENTS.md": "0440133ca5425cd24f8e447aa2200f95c260f3ab80e8d230a79192a280cd2e1d"
+      },
+      "head": "39d65534d598eecd381e0eb68bbcda2bbb8d9cd6",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, an eval and a page about what is verified. Nothing that a skill describes changed.",
+      "evidence": [
+        "Changed: evals/toggle-house/app/AGENTS.md at 39d65534d598eecd381e0eb68bbcda2bbb8d9cd6"
+      ]
+    },
+    "source:evals/toggle-house/app/TICKET.md": {
+      "fingerprint": "89dceb8010ee5d55442c7fdc43bcd2efb4a44d71fa8e426b28e5e27f0742a676",
+      "snapshot": {
+        "evals/toggle-house/app/TICKET.md": "f097433d1d5135438e7fa72f6788163ac5a214537642b260b47e1cadb3b6ddce"
+      },
+      "head": "39d65534d598eecd381e0eb68bbcda2bbb8d9cd6",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, an eval and a page about what is verified. Nothing that a skill describes changed.",
+      "evidence": [
+        "Changed: evals/toggle-house/app/TICKET.md at 39d65534d598eecd381e0eb68bbcda2bbb8d9cd6"
+      ]
+    },
+    "source:evals/toggle-house/app/src/toggleHouse.test.ts": {
+      "fingerprint": "4c3f5fd6fe80d9d577390bbb3f3336727a59f017504883763d1aa41638e77b4c",
+      "snapshot": {
+        "evals/toggle-house/app/src/toggleHouse.test.ts": "fb0454d44340a841a29868e51212d6373f5db7890bd663608936df6869ed2708"
+      },
+      "head": "39d65534d598eecd381e0eb68bbcda2bbb8d9cd6",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, an eval and a page about what is verified. Nothing that a skill describes changed.",
+      "evidence": [
+        "Changed: evals/toggle-house/app/src/toggleHouse.test.ts at 39d65534d598eecd381e0eb68bbcda2bbb8d9cd6"
+      ]
+    },
+    "source:evals/toggle-house/app/src/toggleHouse.ts": {
+      "fingerprint": "e385cd93cb2a53aeeff301a8f5be43ddbe89bed00a50affd3894a58bda0be559",
+      "snapshot": {
+        "evals/toggle-house/app/src/toggleHouse.ts": "97227391d88cef60e8f6b754926b13f2e1b26198fb06ce8ae3983bb330ba6ba3"
+      },
+      "head": "39d65534d598eecd381e0eb68bbcda2bbb8d9cd6",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, an eval and a page about what is verified. Nothing that a skill describes changed.",
+      "evidence": [
+        "Changed: evals/toggle-house/app/src/toggleHouse.ts at 39d65534d598eecd381e0eb68bbcda2bbb8d9cd6"
+      ]
+    },
+    "source:evals/toggle-house/app/tsconfig.json": {
+      "fingerprint": "c43d96a5621dc827bbb7765eec76c284043a6590f85b2e997a162639bad68188",
+      "snapshot": {
+        "evals/toggle-house/app/tsconfig.json": "28335de5d0ed7117ef28113ef0a98941d5e0f652f6649634e2e3f4a96aa49825"
+      },
+      "head": "39d65534d598eecd381e0eb68bbcda2bbb8d9cd6",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, an eval and a page about what is verified. Nothing that a skill describes changed.",
+      "evidence": [
+        "Changed: evals/toggle-house/app/tsconfig.json at 39d65534d598eecd381e0eb68bbcda2bbb8d9cd6"
+      ]
+    },
+    "source:evals/toggle-house/app/vitest.config.ts": {
+      "fingerprint": "c8aa0cf9d6cc9d90001692017cdcb8eb7b5ca8a86c2b6c646de2c82c6ea1e537",
+      "snapshot": {
+        "evals/toggle-house/app/vitest.config.ts": "df634565a33f78d1e9c591c03c50ab6905a3a29384af661f88e677262205da73"
+      },
+      "head": "39d65534d598eecd381e0eb68bbcda2bbb8d9cd6",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, an eval and a page about what is verified. Nothing that a skill describes changed.",
+      "evidence": [
+        "Changed: evals/toggle-house/app/vitest.config.ts at 39d65534d598eecd381e0eb68bbcda2bbb8d9cd6"
+      ]
+    },
+    "source:evals/toggle-house/hidden/toggleHouse.test.ts": {
+      "fingerprint": "c5bc5333e7b67867d7806db3c8dacc152680d55e6ad07a827fe20e128d976902",
+      "snapshot": {
+        "evals/toggle-house/hidden/toggleHouse.test.ts": "6e513d2606a0616106ea1d13ea9e46080f1c0e2fb78d374156c90ed366b88ef8"
+      },
+      "head": "39d65534d598eecd381e0eb68bbcda2bbb8d9cd6",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, an eval and a page about what is verified. Nothing that a skill describes changed.",
+      "evidence": [
+        "Changed: evals/toggle-house/hidden/toggleHouse.test.ts at 39d65534d598eecd381e0eb68bbcda2bbb8d9cd6"
+      ]
+    },
+    "source:evals/toggle-house/solution/src/createFlags.ts": {
+      "fingerprint": "83c0aa1e1d4258f076ec148ccba50a4ae4f993e6a7000ce2f909ffb3fe9bae4d",
+      "snapshot": {
+        "evals/toggle-house/solution/src/createFlags.ts": "02d1fd315053ad189dacaf8344ea08ee4da9b35b1d6a76ce32a9ae50997de9e6"
+      },
+      "head": "39d65534d598eecd381e0eb68bbcda2bbb8d9cd6",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, an eval and a page about what is verified. Nothing that a skill describes changed.",
+      "evidence": [
+        "Changed: evals/toggle-house/solution/src/createFlags.ts at 39d65534d598eecd381e0eb68bbcda2bbb8d9cd6"
+      ]
+    },
+    "source:evals/toggle-house/solution/src/fromToggleHouse.ts": {
+      "fingerprint": "f9e2057038616cfc3ca5cdb9e2b8f1aee489bbf38ade5c8ac237fff6fc3008c2",
+      "snapshot": {
+        "evals/toggle-house/solution/src/fromToggleHouse.ts": "4f664c14a7e31959cf5a058aa940ea85c6ba67218ad226b9e429886e738c64d3"
+      },
+      "head": "39d65534d598eecd381e0eb68bbcda2bbb8d9cd6",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, an eval and a page about what is verified. Nothing that a skill describes changed.",
+      "evidence": [
+        "Changed: evals/toggle-house/solution/src/fromToggleHouse.ts at 39d65534d598eecd381e0eb68bbcda2bbb8d9cd6"
+      ]
+    },
+    "source:packages/core/src/laws/ManualTime.fixture.ts": {
+      "fingerprint": "292224ad4f784a45c94caeb2840658bc5c8918cf4dd6a066e031df780ecbb6ec",
+      "snapshot": {
+        "packages/core/src/laws/ManualTime.fixture.ts": "28e6fac82ce891dc98d856539077f94ec489acbf4528cb0bcd9157f8bc8cbc4d"
+      },
+      "head": "39d65534d598eecd381e0eb68bbcda2bbb8d9cd6",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, an eval and a page about what is verified. Nothing that a skill describes changed.",
+      "evidence": [
+        "Changed: packages/core/src/laws/ManualTime.fixture.ts at 39d65534d598eecd381e0eb68bbcda2bbb8d9cd6"
+      ]
+    },
+    "source:packages/core/src/laws/orders.fixture.ts": {
+      "fingerprint": "228b44c7f0ad12dd8cf5956e760c91c10b1a220cf4a1524c768e4c0619ae213c",
+      "snapshot": {
+        "packages/core/src/laws/orders.fixture.ts": "a90898de0b88ee93a284bb891d435756d23c3ef7b48b23c81f222367885aeba9"
+      },
+      "head": "39d65534d598eecd381e0eb68bbcda2bbb8d9cd6",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, an eval and a page about what is verified. Nothing that a skill describes changed.",
+      "evidence": [
+        "Changed: packages/core/src/laws/orders.fixture.ts at 39d65534d598eecd381e0eb68bbcda2bbb8d9cd6"
+      ]
+    },
+    "source:packages/core/src/laws/orders.test.ts": {
+      "fingerprint": "aa36744a28d830d03cd5f9b8b580d575c23b48be9cb65d44b379d1060287c002",
+      "snapshot": {
+        "packages/core/src/laws/orders.test.ts": "a078d1f1d50815c2ed13401ca01e4991aefbb3f9310a8ab2f86a81dd3c676f82"
+      },
+      "head": "39d65534d598eecd381e0eb68bbcda2bbb8d9cd6",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, an eval and a page about what is verified. Nothing that a skill describes changed.",
+      "evidence": [
+        "Changed: packages/core/src/laws/orders.test.ts at 39d65534d598eecd381e0eb68bbcda2bbb8d9cd6"
+      ]
+    },
+    "source:packages/core/src/laws/person.oracle.property.test.ts": {
+      "fingerprint": "77677231ed5b64ff44854f0aa6a3fa3463ef4e1801dc6b287b9dec7411bfa78b",
+      "snapshot": {
+        "packages/core/src/laws/person.oracle.property.test.ts": "efd86d67143614ffcc740538d95aa7f0f55f6bbdc80e6a7b1090c779ad98901e"
+      },
+      "head": "39d65534d598eecd381e0eb68bbcda2bbb8d9cd6",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, an eval and a page about what is verified. Nothing that a skill describes changed.",
+      "evidence": [
+        "Changed: packages/core/src/laws/person.oracle.property.test.ts at 39d65534d598eecd381e0eb68bbcda2bbb8d9cd6"
+      ]
+    },
+    "source:packages/core/src/laws/playStory.ts": {
+      "fingerprint": "b3cc07df6d51953d34b9d62ba8ca00444eb131776ff36659f648924df55a77c1",
+      "snapshot": {
+        "packages/core/src/laws/playStory.ts": "738fb2d3e575145da0ef59099aa90fbf5fc69e704c510f3257436f4261db8de4"
+      },
+      "head": "39d65534d598eecd381e0eb68bbcda2bbb8d9cd6",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, an eval and a page about what is verified. Nothing that a skill describes changed.",
+      "evidence": [
+        "Changed: packages/core/src/laws/playStory.ts at 39d65534d598eecd381e0eb68bbcda2bbb8d9cd6"
+      ]
+    },
+    "source:packages/core/src/laws/races.tear.ts": {
+      "fingerprint": "6a7c2a44a2160aa2c1db49735b345c3913803912aac63bf1c9f27138bd58e7c4",
+      "snapshot": {
+        "packages/core/src/laws/races.tear.ts": "abe3296b392c14c2e23bd79fb2c89ed3e3dfe97d609c328227748ed745638f8a"
+      },
+      "head": "39d65534d598eecd381e0eb68bbcda2bbb8d9cd6",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, an eval and a page about what is verified. Nothing that a skill describes changed.",
+      "evidence": [
+        "Changed: packages/core/src/laws/races.tear.ts at 39d65534d598eecd381e0eb68bbcda2bbb8d9cd6"
+      ]
+    },
+    "source:packages/core/src/laws/truth/foldStory.ts": {
+      "fingerprint": "b27e98297170c41779e5fdd768189ed58853faa10cefc08bfde548fee1823d9a",
+      "snapshot": {
+        "packages/core/src/laws/truth/foldStory.ts": "e271d4ab110eb1a6eccc713e01e24d752a60b6654ee80ca7a51024cc329a2303"
+      },
+      "head": "39d65534d598eecd381e0eb68bbcda2bbb8d9cd6",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, an eval and a page about what is verified. Nothing that a skill describes changed.",
+      "evidence": [
+        "Changed: packages/core/src/laws/truth/foldStory.ts at 39d65534d598eecd381e0eb68bbcda2bbb8d9cd6"
+      ]
+    },
+    "source:packages/core/src/laws/types/Moment.ts": {
+      "fingerprint": "9155de660b792f4da9cc9dbad31d124d7d1ebdea3ba7b86985176ce2f426af43",
+      "snapshot": {
+        "packages/core/src/laws/types/Moment.ts": "4f751cc701fe9f47f73c9862a01c0d1c1951f142f1850c581af8b34204f28332"
+      },
+      "head": "39d65534d598eecd381e0eb68bbcda2bbb8d9cd6",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, an eval and a page about what is verified. Nothing that a skill describes changed.",
+      "evidence": [
+        "Changed: packages/core/src/laws/types/Moment.ts at 39d65534d598eecd381e0eb68bbcda2bbb8d9cd6"
+      ]
+    },
+    "source:packages/core/src/laws/types/Step.ts": {
+      "fingerprint": "7dc422ba9e2c8951f51ee53da1f05069d66229e9c93e4120d0832b235eb2cdda",
+      "snapshot": {
+        "packages/core/src/laws/types/Step.ts": "5d553581112a46b1583f350e0437fdcc6502cc72414f1de235869aa43965b50e"
+      },
+      "head": "39d65534d598eecd381e0eb68bbcda2bbb8d9cd6",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, an eval and a page about what is verified. Nothing that a skill describes changed.",
+      "evidence": [
+        "Changed: packages/core/src/laws/types/Step.ts at 39d65534d598eecd381e0eb68bbcda2bbb8d9cd6"
+      ]
+    },
+    "source:scripts/attack.mjs": {
+      "fingerprint": "ee0c5979a891a947d30a24d8cdc0e2a21183c87c90544b14ed6bd7e197bac1bd",
+      "snapshot": {
+        "scripts/attack.mjs": "44dc4a40b71b645441d7cef79a3d2645d0b0e79d33c1dc45bbf056a14686eb5c"
+      },
+      "head": "39d65534d598eecd381e0eb68bbcda2bbb8d9cd6",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, an eval and a page about what is verified. Nothing that a skill describes changed.",
+      "evidence": [
+        "Changed: scripts/attack.mjs at 39d65534d598eecd381e0eb68bbcda2bbb8d9cd6"
+      ]
+    },
+    "source:scripts/mutants.mjs": {
+      "fingerprint": "f8118cdba4a58a3e6238c26204882b28110ede5e730c8628509466cb6066feda",
+      "snapshot": {
+        "scripts/mutants.mjs": "fbe9a996c8b6bd77c2100dbf01fd7c163dc98eaa67ce88570e19f03af39c0c97"
+      },
+      "head": "39d65534d598eecd381e0eb68bbcda2bbb8d9cd6",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, an eval and a page about what is verified. Nothing that a skill describes changed.",
+      "evidence": [
+        "Changed: scripts/mutants.mjs at 39d65534d598eecd381e0eb68bbcda2bbb8d9cd6"
+      ]
+    },
+    "source:scripts/mutate.config.mjs": {
+      "fingerprint": "507720bf8cb2a75d73f32ac06eeaf2a1cb4a8171eabb51fd66c62cef6eb9fa63",
+      "snapshot": {
+        "scripts/mutate.config.mjs": "d2dec3271549582e2a04c1afb0a73606e4cb3b40de932f4ad125d70452937ec1"
+      },
+      "head": "39d65534d598eecd381e0eb68bbcda2bbb8d9cd6",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, an eval and a page about what is verified. Nothing that a skill describes changed.",
+      "evidence": [
+        "Changed: scripts/mutate.config.mjs at 39d65534d598eecd381e0eb68bbcda2bbb8d9cd6"
+      ]
+    },
+    "source:scripts/mutate.mjs": {
+      "fingerprint": "df3cfabe16ba47b053b2e7a27c7ac6eb9c550f5ebf1408219dee021dc6c0082f",
+      "snapshot": {
+        "scripts/mutate.mjs": "f3b32833df0264f05cdc9b61ab2b512f1ab45cd40154fdcf57808a5e76d19ed8"
+      },
+      "head": "39d65534d598eecd381e0eb68bbcda2bbb8d9cd6",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, an eval and a page about what is verified. Nothing that a skill describes changed.",
+      "evidence": [
+        "Changed: scripts/mutate.mjs at 39d65534d598eecd381e0eb68bbcda2bbb8d9cd6"
+      ]
+    },
+    "source:scripts/tear.mjs": {
+      "fingerprint": "11f8945704a41e0bf795c30f121ab9cd9629633d7ed2e0c969231383e47290c8",
+      "snapshot": {
+        "scripts/tear.mjs": "716494935652f0cb47299074a2d6b246bc631e0263edc7968cfc798aa46d9d92"
+      },
+      "head": "39d65534d598eecd381e0eb68bbcda2bbb8d9cd6",
+      "outcome": "no-change",
+      "reason": "Tests, laws, planted mistakes, an eval and a page about what is verified. Nothing that a skill describes changed.",
+      "evidence": [
+        "Changed: scripts/tear.mjs at 39d65534d598eecd381e0eb68bbcda2bbb8d9cd6"
       ]
     }
   }
