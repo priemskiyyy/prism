@@ -1,0 +1,117 @@
+import { clearCache, GrowthBook, setPolyfills } from "@growthbook/growthbook";
+import { Prism, flag } from "@priemskiyyy/prism";
+import { growthbook } from "src/growthbook";
+import { afterEach, expect, test } from "vitest";
+import { z } from "zod";
+
+type Context = { id: string };
+
+afterEach(async () => {
+  setPolyfills({ fetch: globalThis.fetch });
+  await clearCache();
+});
+
+const createFlags = (client: GrowthBook, updates?: boolean) =>
+  new Prism({
+    flags: { admin: flag(z.boolean(), { fallback: false }) },
+    adapter: growthbook({
+      client,
+      attributes: ({ id }: Context) => ({ id }),
+    }),
+    ...(updates === true
+      ? {
+          updates: (_context: Context, refresh: () => void) => {
+            client.setRenderer(refresh);
+
+            return () => client.setRenderer(null);
+          },
+        }
+      : {}),
+  });
+
+const createClient = () =>
+  new GrowthBook({
+    apiHost: "https://growthbook.test",
+    clientKey: `sdk-${crypto.randomUUID()}`,
+    remoteEval: true,
+    attributes: { id: "anonymous" },
+  });
+
+const evaluate = (init: RequestInit | undefined) => {
+  const { attributes } = JSON.parse(String(init?.body));
+
+  return Response.json({
+    features: { admin: { defaultValue: attributes.id === "alice" } },
+  });
+};
+
+test("a remote evaluation that fails for a new user never reads the previous user's features", async () => {
+  let online = true;
+
+  setPolyfills({
+    fetch: async (_url: unknown, init?: RequestInit) => {
+      if (!online) {
+        throw new TypeError("Failed to fetch");
+      }
+
+      return evaluate(init);
+    },
+  });
+
+  const client = createClient();
+
+  await client.init();
+
+  const flags = createFlags(client);
+
+  try {
+    await flags.start({ context: { id: "alice" } });
+    expect(flags.flag("admin").get()).toBe(true);
+    online = false;
+    await flags.context({ id: "bob" }).catch(() => {});
+
+    expect(
+      flags.flag("admin").get(),
+      `setAttributes resolves although the evaluation for Bob failed, and the payload evaluated for Alice is still installed, with the status "${flags.status.get().state}"`,
+    ).toBe(false);
+  } finally {
+    await flags.dispose();
+    client.destroy();
+  }
+});
+
+test("the user of before is served from the cache after a switch that failed", async () => {
+  let online = true;
+
+  setPolyfills({
+    fetch: async (_url: unknown, init?: RequestInit) => {
+      if (!online) {
+        throw new TypeError("Failed to fetch");
+      }
+
+      return evaluate(init);
+    },
+  });
+
+  const client = createClient();
+
+  await client.init();
+
+  const flags = createFlags(client);
+
+  await flags.start({ context: { id: "alice" } });
+  online = false;
+  await expect(flags.context({ id: "bob" })).rejects.toMatchObject({
+    code: "NETWORK",
+  });
+  await flags.context({ id: "alice" });
+  expect(flags.flag("admin").get()).toBe(true);
+  online = true;
+  await flags.context({ id: "bob" });
+  expect(flags.flag("admin").details.get()).toEqual({
+    value: false,
+    resolution: "resolved",
+  });
+  await flags.dispose();
+  client.destroy();
+});

@@ -1,5 +1,5 @@
 import type { Attributes, GrowthBook } from "@growthbook/growthbook";
-import { createFlagAdapter } from "@priemskiyyy/prism";
+import { createFlagAdapter, PrismError } from "@priemskiyyy/prism";
 import type { Evaluation, FlagAdapter } from "@priemskiyyy/prism";
 
 export type GrowthBookOptions<C> = {
@@ -7,32 +7,67 @@ export type GrowthBookOptions<C> = {
   attributes: (context: C) => Attributes;
 };
 
+/** What a remote evaluation is made for, and cached under. */
+const getEvaluationKey = (client: GrowthBook, attributes: Attributes) =>
+  JSON.stringify(
+    (client.getCacheKeyAttributes() ?? Object.keys(attributes)).map((name) => {
+      const value: unknown = attributes[name];
+
+      return [name, value];
+    }),
+  );
+
 export const growthbook = <C>({
   client,
   attributes,
 }: GrowthBookOptions<C>): FlagAdapter<C> =>
   createFlagAdapter({
     name: "growthbook",
-    open: () => ({
-      identify: (context) => client.setAttributes(attributes(context)),
-      read: ({ flags }) => {
-        const evaluations = new Map<string, Evaluation>();
+    open: () => {
+      let owner = getEvaluationKey(client, client.getAttributes());
 
-        for (const { key } of flags) {
-          const result = client.evalFeature(key);
+      return {
+        identify: async (context) => {
+          const next = attributes(context);
+          const key = getEvaluationKey(client, next);
+          const previous = client.getPayload();
 
-          if (result.source === "unknownFeature") {
-            continue;
+          await client.setAttributes(next);
+
+          // A remote evaluation that failed is not reported, and leaves what was evaluated for somebody else.
+          if (
+            client.isRemoteEval() &&
+            key !== owner &&
+            client.getPayload() === previous
+          ) {
+            throw new PrismError({
+              code: "NETWORK",
+              message:
+                "GrowthBook could not evaluate the features for the context.",
+            });
           }
 
-          evaluations.set(key, {
-            value: result.value,
-            variant: result.experimentResult?.key,
-          });
-        }
+          owner = key;
+        },
+        read: ({ flags }) => {
+          const evaluations = new Map<string, Evaluation>();
 
-        return Object.fromEntries(evaluations);
-      },
-      dispose: () => {},
-    }),
+          for (const { key } of flags) {
+            const result = client.evalFeature(key);
+
+            if (result.source === "unknownFeature") {
+              continue;
+            }
+
+            evaluations.set(key, {
+              value: result.value,
+              variant: result.experimentResult?.key,
+            });
+          }
+
+          return Object.fromEntries(evaluations);
+        },
+        dispose: () => {},
+      };
+    },
   });
