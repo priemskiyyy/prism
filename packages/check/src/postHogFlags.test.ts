@@ -92,3 +92,15 @@ describe("postHogFlags", () => {
     );
   });
 });
+
+test("a host without a scheme rejects with a PrismError", async () => {
+  await expect(
+    postHogFlags({
+      apiKey: "phx_key",
+      projectId: "42",
+      resources: {},
+      host: "eu.posthog.com",
+    }),
+    "failures reject with a PrismError",
+  ).rejects.toMatchObject({ code: "INVALID_CONFIGURATION" });
+});
