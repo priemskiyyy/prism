@@ -188,11 +188,50 @@ test("a listener that refreshes at every error does not stop the application", a
   await new Promise((resolve) => {
     setTimeout(resolve, 1_500);
   });
-  expect(requests).toBe(2);
+  expect(requests).toBeGreaterThan(1);
+  expect(requests).toBeLessThan(9);
   isOnline = true;
   await vi.waitFor(() => expect(flags.status.get().state).toBe("ready"), {
     timeout: 3_000,
   });
+  await flags.dispose();
+  client.destroy();
+});
+
+test("a retry right after a failure is answered before a short timeout", async () => {
+  let isOnline = true;
+
+  setPolyfills({
+    fetch: async (_url: unknown, init?: RequestInit) => {
+      if (!isOnline) {
+        throw new TypeError("Failed to fetch");
+      }
+
+      return evaluate(init);
+    },
+  });
+
+  const client = createClient();
+
+  await client.init();
+
+  const flags = new Prism({
+    flags: { admin: flag(z.boolean(), { fallback: false }) },
+    timeout: 700,
+    adapter: growthbook({
+      client,
+      attributes: ({ id }: Context) => ({ id }),
+    }),
+  });
+
+  await flags.start({ context: { id: "bob" } });
+  isOnline = false;
+  await expect(flags.context({ id: "alice" })).rejects.toMatchObject({
+    code: "NETWORK",
+  });
+  isOnline = true;
+  await flags.context({ id: "alice" });
+  expect(flags.flag("admin").get()).toBe(true);
   await flags.dispose();
   client.destroy();
 });

@@ -1,4 +1,5 @@
-const PAUSE = 1_000;
+// Short, so that a person who tries again is not kept waiting, nor a short timeout passed.
+const PAUSE = 250;
 
 /**
  * An application can answer each error with another refresh. A switch that fails without asking anybody

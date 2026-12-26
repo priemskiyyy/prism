@@ -100,10 +100,10 @@ const createClient = (storage = new Map<string, string>()) => {
   );
 };
 
-const createFlags = (client: Sdk.ReactNativeLDClient) =>
+const createFlags = (client: Sdk.ReactNativeLDClient, timeout = 1_000) =>
   new Prism({
     flags: { admin: flag(z.boolean(), { fallback: false }) },
-    timeout: 1_000,
+    timeout,
     adapter: launchdarkly({
       client,
       context: ({ account, plan }: Context) => ({
@@ -353,7 +353,11 @@ test("a listener that refreshes at every error does not stop the application", a
     await new Promise((resolve) => {
       setTimeout(resolve, 1_500);
     });
-    expect(identify).toHaveBeenCalledTimes(2);
+
+    const { length: switches } = identify.mock.calls;
+
+    expect(switches).toBeGreaterThan(1);
+    expect(switches).toBeLessThan(9);
     setAppState("active");
     await vi.waitFor(() => expect(flags.status.get().state).toBe("ready"), {
       timeout: 3_000,
@@ -361,6 +365,37 @@ test("a listener that refreshes at every error does not stop the application", a
     expect(flags.flag("admin").get()).toBe(false);
   } finally {
     setAppState("active");
+    await flags.dispose();
+    await client.close();
+  }
+});
+
+test("a retry right after a failure is answered before a short timeout", async () => {
+  vi.stubGlobal(
+    "fetch",
+    respondWith((key) => key === "alice"),
+  );
+
+  const client = createClient();
+  const flags = createFlags(client, 700);
+
+  try {
+    await flags.start({ context: { account: "alice" } });
+    await client.setConnectionMode("offline");
+
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      await expect(flags.context({ account: "bob" })).rejects.toMatchObject({
+        code: "NETWORK",
+      });
+    }
+
+    await client.setConnectionMode("polling");
+    await flags.context({ account: "bob" });
+    expect(flags.flag("admin").details.get()).toEqual({
+      value: false,
+      resolution: "resolved",
+    });
+  } finally {
     await flags.dispose();
     await client.close();
   }
