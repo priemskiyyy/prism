@@ -17,17 +17,17 @@
       ]
     },
     "skill:packages/adapters/launchdarkly-web/skills/launchdarkly-adapter/SKILL.md": {
-      "fingerprint": "3d2fd4a37984b8e23572cd2a5479516753e5e0284f94c02d81f282ef13b2e42d",
+      "fingerprint": "9ff21a0519e203215bb3574e1e58c387ea6e0a2431394279a548d63060daa79b",
       "snapshot": {
-        "docs/adapters/launchdarkly.md": "eef0c65fae367dcfcd9b971b3dbf07668ddf054f3ac409b1a1783e025072d8bc",
+        "docs/adapters/launchdarkly.md": "6326ad270fa0b54636084ce3527f64617db984fef2d198d0d65d5962d34e2bf3",
         "packages/adapters/launchdarkly-web/skills/launchdarkly-adapter/SKILL.md": "f5c6d7811f44d34e30e45eba422f416a30f600f6a86c24408d5bb5a23c807615",
         "packages/adapters/launchdarkly-web/src/launchdarkly.ts": "18989f6b49a5da3cf5e8abef05aaf8999a8d1fd0307f05e98c946f96bcb50481"
       },
-      "head": "262cec84aed01e31a3a92f2946a7fcb02ada5591",
+      "head": "2340aec451ad132a9a04f7f697f6287931b3cff9",
       "outcome": "no-change",
-      "reason": "The adapters for LaunchDarkly React Native, Statsig and GrowthBook keep what worked before. No skill describes these cases.",
+      "reason": "Retries of a failed switch are a quarter of a second apart. No skill gives a time.",
       "evidence": [
-        "Changed: docs/adapters/launchdarkly.md at 262cec84aed01e31a3a92f2946a7fcb02ada5591"
+        "Changed: docs/adapters/launchdarkly.md at 2340aec451ad132a9a04f7f697f6287931b3cff9"
       ]
     },
     "skill:packages/adapters/posthog/skills/posthog-adapter/SKILL.md": {
@@ -75,19 +75,19 @@
       ]
     },
     "skill:packages/core/skills/migrate-to-prism/SKILL.md": {
-      "fingerprint": "16a91eb4d7665c64ba7df79b858bec1fe94f45e63b2292f43b075227b7a1a902",
+      "fingerprint": "776a79f2fd3aa70a08264ba3eab351a1a4f13b06c1c5db56e08b69ad56c72268",
       "snapshot": {
         "docs/adapters.md": "3ae7c0e60a9ed961bf945830bd12af9f5d6d523226f1bdac4c1a996cb5470d77",
-        "docs/adapters/launchdarkly.md": "eef0c65fae367dcfcd9b971b3dbf07668ddf054f3ac409b1a1783e025072d8bc",
+        "docs/adapters/launchdarkly.md": "6326ad270fa0b54636084ce3527f64617db984fef2d198d0d65d5962d34e2bf3",
         "docs/adapters/posthog.md": "816e4e48ff5c0fff82625e7b0e55a0b7865a34ab97b900c4b6cd42eb00127790",
         "docs/react.md": "378b81fa161e9a1fbf6d5db4b593ed1c69886f911e0c6da2ad4b98bee58372ad",
         "packages/core/skills/migrate-to-prism/SKILL.md": "d9d4e018c11e9c4c6455eccd2cd907b37eeffdc0e58f6d9d92067d0f74819388"
       },
-      "head": "262cec84aed01e31a3a92f2946a7fcb02ada5591",
+      "head": "2340aec451ad132a9a04f7f697f6287931b3cff9",
       "outcome": "no-change",
-      "reason": "The adapters for LaunchDarkly React Native, Statsig and GrowthBook keep what worked before. No skill describes these cases.",
+      "reason": "Retries of a failed switch are a quarter of a second apart. No skill gives a time.",
       "evidence": [
-        "Changed: docs/adapters/launchdarkly.md at 262cec84aed01e31a3a92f2946a7fcb02ada5591"
+        "Changed: docs/adapters/launchdarkly.md at 2340aec451ad132a9a04f7f697f6287931b3cff9"
       ]
     },
     "skill:packages/core/skills/prism-runtime/SKILL.md": {
@@ -223,14 +223,14 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "4c4488a51430ce88e38db21c2ee839479e6ecc2e13ad4c1399ac4522c678a22b",
+      "fingerprint": "b71d402363a03fb16032d5d0f92e02b74580cca5d55549abcb69a708bb1b3a0d",
       "snapshot": {
         "_artifacts/domain_map.yaml": "ec4e4219c374b72a7034bcfc2ec24542b41a3537a56a659cf5ef2c5fc15404a8",
         "_artifacts/skill_spec.md": "a117b9587c0ec78bfb1eb1f24db76b6d78a02178a69aa3190e4ab24d85a1651c",
         "_artifacts/skill_tree.yaml": "a5b883ace66e3cad91ba244be288518e9aa0bcffaa232e710485aa31dc81adce",
         "docs/adapters.md": "3ae7c0e60a9ed961bf945830bd12af9f5d6d523226f1bdac4c1a996cb5470d77",
         "docs/adapters/http.md": "138c52456f4f84f3a6ff5377eedffa2db8ed21a445f327b41e3c67f8cd3335c2",
-        "docs/adapters/launchdarkly.md": "eef0c65fae367dcfcd9b971b3dbf07668ddf054f3ac409b1a1783e025072d8bc",
+        "docs/adapters/launchdarkly.md": "6326ad270fa0b54636084ce3527f64617db984fef2d198d0d65d5962d34e2bf3",
         "docs/adapters/memory.md": "8d23da2c4103a6e2d84b23da099a519a0df8dec7cbc25dfa5e9b383b222edb9e",
         "docs/adapters/posthog.md": "816e4e48ff5c0fff82625e7b0e55a0b7865a34ab97b900c4b6cd42eb00127790",
         "docs/context.md": "ab5e8f9527794d34591e56f7fc260f70fd41d42a79ea3a953ce1023b1882e519",
@@ -290,11 +290,11 @@
         "packages/vue/skills/vue-flags/SKILL.md": "b551e01b852a18b152a4bdd5315c443faf23efb333147f04d174519691f7ab42",
         "packages/vue/src/index.ts": "4c7c2ec8268f62a32e045cc3578c9aee2cd79a8791829f688d6210509a720cf6"
       },
-      "head": "262cec84aed01e31a3a92f2946a7fcb02ada5591",
+      "head": "2340aec451ad132a9a04f7f697f6287931b3cff9",
       "outcome": "no-change",
-      "reason": "The adapters for LaunchDarkly React Native, Statsig and GrowthBook keep what worked before. No skill describes these cases.",
+      "reason": "Retries of a failed switch are a quarter of a second apart. No skill gives a time.",
       "evidence": [
-        "Changed: docs/adapters/launchdarkly.md, packages/core/src/Prism.ts at 262cec84aed01e31a3a92f2946a7fcb02ada5591"
+        "Changed: docs/adapters/launchdarkly.md at 2340aec451ad132a9a04f7f697f6287931b3cff9"
       ]
     },
     "source:CONTRIBUTING.md": {
@@ -334,15 +334,15 @@
       ]
     },
     "source:docs/adapters/growthbook.md": {
-      "fingerprint": "5c8243cdb6d5da35db99da58ae346176673b206acfbe1dc0ae1c781eb5f96ebf",
+      "fingerprint": "c31f9dfe5eb7e7119f147e8164f7d449efbe75aa07f10c85283d6ad34f135cc9",
       "snapshot": {
-        "docs/adapters/growthbook.md": "646d9695ac608c28259d79ebae6791916c5e084375ae07184b9490adecd03854"
+        "docs/adapters/growthbook.md": "ab1077af0b934e83529a5eeda544552bf6c30c4bcd2d673f4d0766d2c62eebe0"
       },
-      "head": "262cec84aed01e31a3a92f2946a7fcb02ada5591",
+      "head": "2340aec451ad132a9a04f7f697f6287931b3cff9",
       "outcome": "no-change",
-      "reason": "The adapters for LaunchDarkly React Native, Statsig and GrowthBook keep what worked before. No skill describes these cases.",
+      "reason": "Retries of a failed switch are a quarter of a second apart. No skill gives a time.",
       "evidence": [
-        "Changed: docs/adapters/growthbook.md at 262cec84aed01e31a3a92f2946a7fcb02ada5591"
+        "Changed: docs/adapters/growthbook.md at 2340aec451ad132a9a04f7f697f6287931b3cff9"
       ]
     },
     "source:docs/adapters/openfeature.md": {
@@ -3250,15 +3250,15 @@
       ]
     },
     "source:packages/adapters/growthbook/src/failures.test.ts": {
-      "fingerprint": "02563944a0ef271c57516a83605509105a741b05d1f468d2a44e3efd9af29424",
+      "fingerprint": "f98722f9d27b81fcb533a0a4e99e2d0129b6a11ea4a7bd70e7cc03679442e83b",
       "snapshot": {
-        "packages/adapters/growthbook/src/failures.test.ts": "c8fb936d1fdf7e428b7e395c0a7867411a91eddfcb6d3f474eafdff498d8665d"
+        "packages/adapters/growthbook/src/failures.test.ts": "7d4d8f5c5fbdd2308be571dce44338ca0057e6d980b8d8194c463922edd0484e"
       },
-      "head": "262cec84aed01e31a3a92f2946a7fcb02ada5591",
+      "head": "2340aec451ad132a9a04f7f697f6287931b3cff9",
       "outcome": "no-change",
-      "reason": "The adapters for LaunchDarkly React Native, Statsig and GrowthBook keep what worked before. No skill describes these cases.",
+      "reason": "Retries of a failed switch are a quarter of a second apart. No skill gives a time.",
       "evidence": [
-        "Changed: packages/adapters/growthbook/src/failures.test.ts at 262cec84aed01e31a3a92f2946a7fcb02ada5591"
+        "Changed: packages/adapters/growthbook/src/failures.test.ts at 2340aec451ad132a9a04f7f697f6287931b3cff9"
       ]
     },
     "source:packages/adapters/growthbook/src/growthbook.ts": {
@@ -3298,15 +3298,15 @@
       ]
     },
     "source:packages/adapters/launchdarkly-react-native/src/sdk.test.ts": {
-      "fingerprint": "cd82d48460ed0867bdf297fe41d624230609cfca6bdb5d9cfa48e5ac567360a7",
+      "fingerprint": "383de65e6c7f4970dbcb49631cb1634b4866f6147bf91abc83a7ff0f4086dfa7",
       "snapshot": {
-        "packages/adapters/launchdarkly-react-native/src/sdk.test.ts": "480124a99c5f3ef7a30e45c4b81004186d8750d6b01c383b8b117cc068544663"
+        "packages/adapters/launchdarkly-react-native/src/sdk.test.ts": "aaf441328130fe3ffb6befc3b3c0f0ddb81b81b3ecebd1ad1a3c590fabd0d7a1"
       },
-      "head": "262cec84aed01e31a3a92f2946a7fcb02ada5591",
+      "head": "2340aec451ad132a9a04f7f697f6287931b3cff9",
       "outcome": "no-change",
-      "reason": "The adapters for LaunchDarkly React Native, Statsig and GrowthBook keep what worked before. No skill describes these cases.",
+      "reason": "Retries of a failed switch are a quarter of a second apart. No skill gives a time.",
       "evidence": [
-        "Changed: packages/adapters/launchdarkly-react-native/src/sdk.test.ts at 262cec84aed01e31a3a92f2946a7fcb02ada5591"
+        "Changed: packages/adapters/launchdarkly-react-native/src/sdk.test.ts at 2340aec451ad132a9a04f7f697f6287931b3cff9"
       ]
     },
     "source:packages/adapters/launchdarkly-react-native/src/utils/createFlagOwners.ts": {
@@ -3790,15 +3790,15 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "ad82a101ef6bceb2ff7e653238280f392439e84641187cfe3c6ab28d0285ed4c",
+      "fingerprint": "78a520905eda04e41f14e4b989a9e52b00925555c622e132711eb10352d3faff",
       "snapshot": {
-        "scripts/mutants.mjs": "0f804ce2e66ab587e4c37b78658816f3222d118d2d574d9af1db5a3ed88c4594"
+        "scripts/mutants.mjs": "a101a961358d320176570522ab3f8edeb975c74fe4f4b84356100d7a087ff219"
       },
-      "head": "262cec84aed01e31a3a92f2946a7fcb02ada5591",
+      "head": "2340aec451ad132a9a04f7f697f6287931b3cff9",
       "outcome": "no-change",
-      "reason": "The adapters for LaunchDarkly React Native, Statsig and GrowthBook keep what worked before. No skill describes these cases.",
+      "reason": "Retries of a failed switch are a quarter of a second apart. No skill gives a time.",
       "evidence": [
-        "Changed: scripts/mutants.mjs at 262cec84aed01e31a3a92f2946a7fcb02ada5591"
+        "Changed: scripts/mutants.mjs at 2340aec451ad132a9a04f7f697f6287931b3cff9"
       ]
     },
     "source:scripts/mutate.config.mjs": {
@@ -3838,27 +3838,27 @@
       ]
     },
     "source:packages/adapters/growthbook/src/utils/createRetryPause.ts": {
-      "fingerprint": "8a53d65ec57c83205e0a779a75542f424e025e68ea73f370fa75573b8581de84",
+      "fingerprint": "080634d1bac0a364e2cf41e18d6d3dad5839c990e4406fe4a6d35fddafec8aff",
       "snapshot": {
-        "packages/adapters/growthbook/src/utils/createRetryPause.ts": "b5cd8490de11e8e1d5fb63173119c25ff465986fdff047b44f9264fa099eaf67"
+        "packages/adapters/growthbook/src/utils/createRetryPause.ts": "351e3ebbaf662c0fd271c714430a20cbb3468eb74d1bd968c873969545f42db1"
       },
-      "head": "262cec84aed01e31a3a92f2946a7fcb02ada5591",
+      "head": "2340aec451ad132a9a04f7f697f6287931b3cff9",
       "outcome": "no-change",
-      "reason": "The adapters for LaunchDarkly React Native, Statsig and GrowthBook keep what worked before. No skill describes these cases.",
+      "reason": "Retries of a failed switch are a quarter of a second apart. No skill gives a time.",
       "evidence": [
-        "Changed: packages/adapters/growthbook/src/utils/createRetryPause.ts at 262cec84aed01e31a3a92f2946a7fcb02ada5591"
+        "Changed: packages/adapters/growthbook/src/utils/createRetryPause.ts at 2340aec451ad132a9a04f7f697f6287931b3cff9"
       ]
     },
     "source:packages/adapters/launchdarkly-react-native/src/utils/createRetryPause.ts": {
-      "fingerprint": "9dddf5c4492e23fe73b413058d0d48a77ac765950493f5c1974e81d0ecac616a",
+      "fingerprint": "af91be275647a7a43ec43fdb2d0f35cb98d59117689ff57655089f2f0910e5d0",
       "snapshot": {
-        "packages/adapters/launchdarkly-react-native/src/utils/createRetryPause.ts": "b5cd8490de11e8e1d5fb63173119c25ff465986fdff047b44f9264fa099eaf67"
+        "packages/adapters/launchdarkly-react-native/src/utils/createRetryPause.ts": "351e3ebbaf662c0fd271c714430a20cbb3468eb74d1bd968c873969545f42db1"
       },
-      "head": "262cec84aed01e31a3a92f2946a7fcb02ada5591",
+      "head": "2340aec451ad132a9a04f7f697f6287931b3cff9",
       "outcome": "no-change",
-      "reason": "The adapters for LaunchDarkly React Native, Statsig and GrowthBook keep what worked before. No skill describes these cases.",
+      "reason": "Retries of a failed switch are a quarter of a second apart. No skill gives a time.",
       "evidence": [
-        "Changed: packages/adapters/launchdarkly-react-native/src/utils/createRetryPause.ts at 262cec84aed01e31a3a92f2946a7fcb02ada5591"
+        "Changed: packages/adapters/launchdarkly-react-native/src/utils/createRetryPause.ts at 2340aec451ad132a9a04f7f697f6287931b3cff9"
       ]
     },
     "source:packages/adapters/launchdarkly-react-native/src/utils/readClient.ts": {
