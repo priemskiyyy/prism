@@ -15,7 +15,9 @@ const createProvider = (latency: () => number = () => 0) => {
   let admin = false;
 
   const load = async ({ targetingKey }: EvaluationContext) => {
-    await new Promise((resolve) => setTimeout(resolve, latency()));
+    await new Promise((resolve) => {
+      setTimeout(resolve, latency());
+    });
     admin = targetingKey === "alice";
   };
 
@@ -64,7 +66,9 @@ test("a context the provider reconciles after the read timed out is published", 
     await expect(
       flags.start({ context: { id: "alice" } }),
     ).rejects.toMatchObject({ code: "TIMEOUT" });
-    await new Promise((resolve) => setTimeout(resolve, 300));
+    await new Promise((resolve) => {
+      setTimeout(resolve, 300);
+    });
     expect(OpenFeature.getClient("slow").getBooleanValue("admin", false)).toBe(
       true,
     );

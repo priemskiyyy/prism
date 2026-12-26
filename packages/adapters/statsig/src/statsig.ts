@@ -1,8 +1,8 @@
 import { createFlagAdapter, PrismError } from "@priemskiyyy/prism";
 import type { Evaluation, FlagAdapter } from "@priemskiyyy/prism";
 import type { StatsigClient, StatsigUser } from "@statsig/js-client";
-import { createValueOwners } from "src/utils/createValueOwners";
 import { EVALUATION_OPTIONS } from "src/utils/constants/evaluationOptions";
+import { createValueOwners } from "src/utils/createValueOwners";
 
 export type StatsigResource =
   | { type: "gate"; name: string }

@@ -1,21 +1,22 @@
 import type { LDContext } from "@launchdarkly/react-native-client-sdk";
 
+const getKey = (part: unknown): unknown =>
+  typeof part === "object" && part !== null
+    ? Reflect.get(part, "key")
+    : undefined;
+
 /** What the SDK caches flags under: the keys of a context, without its other attributes. */
 const getCacheKey = (context: LDContext) => {
   if (!("kind" in context) || context.kind !== "multi") {
     const kind = "kind" in context ? context.kind : "user";
 
-    return JSON.stringify([[kind, context.key]]);
+    return JSON.stringify([[kind, getKey(context)]]);
   }
 
+  const kinds = Object.keys(context).filter((name) => name !== "kind");
+
   return JSON.stringify(
-    Object.entries(context)
-      .filter(([kind]) => kind !== "kind")
-      .map(([kind, part]) => [
-        kind,
-        typeof part === "object" && "key" in part ? part.key : part,
-      ])
-      .sort(([one], [two]) => String(one).localeCompare(String(two))),
+    [...kinds].sort().map((kind) => [kind, getKey(Reflect.get(context, kind))]),
   );
 };
 

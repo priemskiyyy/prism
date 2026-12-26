@@ -48,7 +48,7 @@ const createClient = async (
             return new Response("", { status: 400 });
           }
 
-          const { user } = JSON.parse(String(args?.body));
+          const { user } = JSON.parse(String(args.body));
 
           return Response.json(createResponse(user));
         },

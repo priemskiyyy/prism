@@ -66,7 +66,9 @@ test("a poll that replaces the fetch for a new context never publishes the previ
     });
 
     // The poll is due while the fetch for Bob is still running.
-    await new Promise((resolve) => setTimeout(resolve, 100));
+    await new Promise((resolve) => {
+      setTimeout(resolve, 100);
+    });
     await flags.context({ id: "bob" });
     stop();
 

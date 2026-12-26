@@ -1150,6 +1150,7 @@ describe("disposal", () => {
       adapter: createMockAdapter(),
       flags: { enabled: flag(z.boolean(), { fallback: false }) },
     });
+
     const outcomes: unknown[] = [];
 
     flags.status.subscribe(({ state }) => {
@@ -1173,6 +1174,7 @@ describe("disposal", () => {
       adapter: createMockAdapter(),
       flags: { enabled: flag(z.boolean(), { fallback: false }) },
     });
+
     const release = flags.flag("enabled").override(true);
 
     await flags.dispose();

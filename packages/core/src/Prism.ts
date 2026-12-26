@@ -132,7 +132,9 @@ export class Prism<S extends FlagDefinitions, C> {
       return state.connection.apply(next);
     }
 
-    const session = this.#open();
+    const session = this.#adapter.open({
+      invalidate: () => this.#invalidate(),
+    });
 
     // Whoever is called by `open` can end this runtime, or start it, before there is a session to release.
     if (this.#state !== state) {

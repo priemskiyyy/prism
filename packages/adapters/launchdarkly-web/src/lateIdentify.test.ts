@@ -35,9 +35,9 @@ const createFlags = (client: ReturnType<typeof createClient>) =>
   });
 
 const wait = (milliseconds: number) =>
-  new Promise<"waited">((resolve) =>
-    setTimeout(() => resolve("waited"), milliseconds),
-  );
+  new Promise<"waited">((resolve) => {
+    setTimeout(() => resolve("waited"), milliseconds);
+  });
 
 test("an identify that lands after the read timed out is published", async () => {
   let delay = 0;

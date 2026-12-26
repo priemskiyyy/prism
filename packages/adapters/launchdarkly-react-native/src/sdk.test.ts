@@ -187,7 +187,9 @@ test("a new plan of the same user never reads the flags of the old plan as ready
 
     await Promise.race([
       switching,
-      new Promise((resolve) => setTimeout(resolve, 200)),
+      new Promise((resolve) => {
+        setTimeout(resolve, 200);
+      }),
     ]);
 
     expect(

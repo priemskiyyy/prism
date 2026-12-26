@@ -154,6 +154,9 @@ const eslint = new ESLint({
         // An untyped value comes from JSON.parse or a framework, because casts are not allowed.
         "@typescript-eslint/no-unsafe-return": "off",
         "@typescript-eslint/no-unsafe-argument": "off",
+        "@typescript-eslint/no-unsafe-assignment": "off",
+        "@typescript-eslint/no-unsafe-member-access": "off",
+        "@typescript-eslint/no-unsafe-call": "off",
         "@typescript-eslint/no-base-to-string": "off",
         "@typescript-eslint/restrict-template-expressions": "off",
         // They keep lists of their own, take plain values, and swallow what is not under test.
