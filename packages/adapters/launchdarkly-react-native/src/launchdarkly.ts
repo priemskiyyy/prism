@@ -39,11 +39,13 @@ export const launchdarkly = <C>({
 
       // The flags of the new context can equal those of before, and then no change follows.
       const stopLoaded = onFlagsLoaded(client, () => {
-        if (isStranded) {
-          isStranded = false;
-          pause.clear();
-          invalidate();
+        if (!isStranded) {
+          return;
         }
+
+        isStranded = false;
+        pause.clear();
+        invalidate();
       });
 
       client.on("change", invalidate);
