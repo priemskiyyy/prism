@@ -1,7 +1,19 @@
 import { flag } from "@priemskiyyy/prism";
+import type { StandardSchema } from "@priemskiyyy/prism";
 import { checkFlags } from "src/checkFlags";
 import { describe, expect, test } from "vitest";
 import { z } from "zod";
+
+const UrlSchema: StandardSchema<string> = {
+  "~standard": {
+    version: 1,
+    vendor: "app",
+    validate: (value) =>
+      new URL(String(value)).protocol === "https:"
+        ? { value: String(value) }
+        : { issues: [{ message: "Expected an https URL." }] },
+  },
+};
 
 const definitions = {
   composer: flag(z.boolean(), { fallback: false, key: "new-composer" }),
@@ -85,5 +97,26 @@ describe("checkFlags", () => {
         [{ key: "broken", status: "LIVE", values: [true] }],
       ),
     ).toThrow(failure);
+  });
+
+  test("a provider value that makes the schema throw is an INVALID_VALUE", () => {
+    const definitions = {
+      endpoint: flag(UrlSchema, { fallback: "https://example.com" }),
+    };
+
+    let outcome: unknown;
+
+    try {
+      outcome = checkFlags(definitions, [
+        { key: "endpoint", status: "LIVE", values: ["not a url"] },
+      ]).map(({ code }) => code);
+    } catch (error) {
+      outcome = error;
+    }
+
+    expect(
+      outcome,
+      "the runtime serves the fallback for this value, so the check has to report it",
+    ).toEqual(["INVALID_VALUE"]);
   });
 });
