@@ -1122,6 +1122,25 @@ describe("disposal", () => {
     await flags.dispose();
     expect(outcomes, "the status already says disposed").toEqual(["DISPOSED"]);
   });
+
+  test("releasing an override after dispose keeps the values snapshot", async () => {
+    const flags = new Prism({
+      adapter: createMockAdapter(),
+      flags: { enabled: flag(z.boolean(), { fallback: false }) },
+    });
+    const release = flags.flag("enabled").override(true);
+
+    await flags.dispose();
+
+    const before = flags.values.get();
+
+    release();
+    expect(flags.flag("enabled").get()).toBe(true);
+    expect(
+      flags.values.get(),
+      "no value changed, so the reference must not",
+    ).toBe(before);
+  });
 });
 
 describe("adapter identity", () => {

@@ -171,7 +171,7 @@ export class FlagRecord {
     this.#installDetails()();
 
     return () => {
-      if (this.#lease !== lease) {
+      if (this.#closed || this.#lease !== lease) {
         return;
       }
 
