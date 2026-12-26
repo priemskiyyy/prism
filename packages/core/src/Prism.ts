@@ -1,4 +1,5 @@
 import { Connection } from "src/internal/Connection";
+import { createDeferred } from "src/internal/createDeferred";
 import { FlagRecord } from "src/internal/FlagRecord";
 import { FlagValuesStore } from "src/internal/FlagValuesStore";
 import { invokeIsolated } from "src/internal/invokeIsolated";
@@ -169,9 +170,11 @@ export class Prism<S extends FlagDefinitions, C> {
       return state.disposal;
     }
 
-    const disposal = this.#close(state);
+    const { promise, resolve, reject } = createDeferred<void>();
 
-    this.#state = { phase: "DISPOSED", disposal };
+    // First, because closing aborts the read, and an abort listener can call this again.
+    this.#state = { phase: "DISPOSED", disposal: promise };
+    this.#close(state).then(resolve, reject);
     this.#status.set(DISPOSED_PRISM_STATUS)();
 
     for (const record of this.#records.values()) {
@@ -181,7 +184,7 @@ export class Prism<S extends FlagDefinitions, C> {
     this.#values.close();
     this.#status.close();
 
-    return disposal;
+    return promise;
   }
 
   #close(state: ActiveState<C>): Promise<void> {

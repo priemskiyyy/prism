@@ -1063,6 +1063,42 @@ describe("disposal", () => {
       "start on a disposed runtime rejects, and an opened session is released",
     ).toEqual({ outcome: "DISPOSED", disposals: 1 });
   });
+
+  test("dispose called by an abort listener returns the same promise and disposes once", async () => {
+    const dispose = vi.fn();
+    let inner: Promise<void> | undefined;
+
+    const flags = new Prism({
+      flags: { enabled: flag(z.boolean(), { fallback: false }) },
+      adapter: {
+        name: "aborting",
+        open: () => ({
+          identify: () => {},
+          read: ({ signal }) => {
+            signal.addEventListener("abort", () => {
+              inner = flags.dispose();
+            });
+
+            return new Promise(() => {});
+          },
+          dispose,
+        }),
+      },
+    });
+
+    flags.start({ context: {} }).catch(() => {});
+    await flushMicrotasks();
+
+    const outer = flags.dispose();
+
+    await outer;
+    await inner;
+    expect(
+      dispose,
+      "one runtime releases its session once",
+    ).toHaveBeenCalledTimes(1);
+    expect(inner).toBe(outer);
+  });
 });
 
 describe("adapter identity", () => {
