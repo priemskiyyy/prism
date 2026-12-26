@@ -1,4 +1,3 @@
-import { describe, expect, test, vi } from "vitest";
 import { createFlagBackend } from "examples/shared/courier/backend/createFlagBackend";
 import { COURIER_CONTEXTS } from "examples/shared/courier/constants/courierContexts";
 import { COURIER_FLAG_KEYS } from "examples/shared/courier/constants/courierFlagKeys";
@@ -9,6 +8,7 @@ import { createCourierRuntime } from "examples/shared/courier/runtime/createCour
 import type { CourierContext } from "examples/shared/courier/types/CourierContext";
 import type { CourierRuntime } from "examples/shared/courier/types/CourierRuntime";
 import type { FlagBackend } from "examples/shared/courier/types/FlagBackend";
+import { describe, expect, test, vi } from "vitest";
 
 const getExpectedValues = (backend: FlagBackend, context: CourierContext) => {
   const evaluations = backend.evaluate(context);

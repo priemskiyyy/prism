@@ -1,19 +1,19 @@
-import { StrictMode } from "react";
 import { Prism, flag } from "@priemskiyyy/prism";
-import { createMockAdapter } from "@priemskiyyy/prism/mock";
-import { act, cleanup, renderHook } from "@testing-library/react";
-import { renderToString } from "react-dom/server";
-import { afterEach, describe, expect, test } from "vitest";
-import { z } from "zod";
 import type {
   FlagDetails,
   FlagHandle,
   ObservableValue,
   PrismStatus,
 } from "@priemskiyyy/prism";
+import { createMockAdapter } from "@priemskiyyy/prism/mock";
+import { act, cleanup, renderHook } from "@testing-library/react";
+import { StrictMode } from "react";
+import { renderToString } from "react-dom/server";
 import { useFlag } from "src/hooks/useFlag";
 import { useFlagDetails } from "src/hooks/useFlagDetails";
 import { usePrismStatus } from "src/hooks/usePrismStatus";
+import { afterEach, describe, expect, test } from "vitest";
+import { z } from "zod";
 
 afterEach(cleanup);
 

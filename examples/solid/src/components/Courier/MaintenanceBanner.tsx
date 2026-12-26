@@ -1,7 +1,7 @@
-import { Show } from "solid-js";
-import type { Component } from "solid-js";
 import { useFlag } from "@priemskiyyy/prism-solid";
 import { ICONS } from "examples/shared/ui/constants/icons";
+import { Show } from "solid-js";
+import type { Component } from "solid-js";
 import { BaseIcon } from "src/components/BaseIcon/BaseIcon";
 import { FlagRegion } from "src/components/FlagRegion/FlagRegion";
 

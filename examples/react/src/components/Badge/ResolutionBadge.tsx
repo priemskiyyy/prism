@@ -1,7 +1,7 @@
-import type React from "react";
 import type { Resolution } from "@priemskiyyy/prism";
 import { RESOLUTION_TONES } from "examples/shared/ui/constants/tones";
 import { dotStyles } from "examples/shared/ui/styles/dotStyles";
+import type React from "react";
 import { Badge } from "src/components/Badge/Badge";
 
 type ResolutionBadgeProps = { resolution: Resolution };

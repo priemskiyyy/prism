@@ -6,10 +6,10 @@ import type {
 } from "@priemskiyyy/prism";
 import { useFlagDetails } from "@priemskiyyy/prism-react";
 import clsx from "clsx";
-import { useRef, useState } from "react";
-import type { FormEvent } from "react";
 import { buttonStyles } from "examples/shared/ui/styles/buttonStyles";
 import { FIELD_CLASS_NAME } from "examples/shared/ui/styles/fieldStyles";
+import { useRef, useState } from "react";
+import type { FormEvent } from "react";
 
 type JsonOverrideProps<T extends JsonValue> = {
   handle: FlagHandle<T>;

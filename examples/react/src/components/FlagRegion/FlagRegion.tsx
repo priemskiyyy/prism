@@ -1,5 +1,5 @@
-import type React from "react";
 import type { RegisteredKey } from "@priemskiyyy/prism-react";
+import type React from "react";
 import type { ReactNode } from "react";
 import { FlagChip } from "src/components/FlagChip/FlagChip";
 

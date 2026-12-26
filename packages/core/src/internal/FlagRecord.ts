@@ -1,7 +1,7 @@
-import { PrismError } from "src/PrismError";
 import { copyJson, isJsonEqual, shareJson } from "src/internal/json";
 import type { Notify } from "src/internal/publish";
 import { ValueStore } from "src/internal/ValueStore";
+import { PrismError } from "src/PrismError";
 import type { DeclaredFlag } from "src/types/DeclaredFlag";
 import type { Evaluation } from "src/types/Evaluation";
 import type { FlagDefinition } from "src/types/FlagDefinition";

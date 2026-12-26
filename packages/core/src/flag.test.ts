@@ -1,8 +1,8 @@
+import { flag } from "src/flag";
+import { PrismError } from "src/PrismError";
+import { LayoutSchema } from "src/testing/fixtures";
 import { describe, expect, test } from "vitest";
 import { z } from "zod";
-import { PrismError } from "src/PrismError";
-import { flag } from "src/flag";
-import { LayoutSchema } from "src/testing/fixtures";
 
 describe("flag declarations", () => {
   test("validates values through the schema", () => {

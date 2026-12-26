@@ -1,7 +1,7 @@
 import { PrismError } from "@priemskiyyy/prism";
-import { afterEach, describe, expect, test, vi } from "vitest";
 import { launchDarklyFlags } from "src/launchDarklyFlags";
 import { serveJson } from "src/testing/serveJson";
+import { afterEach, describe, expect, test, vi } from "vitest";
 
 const options = { apiKey: "api-key", projectKey: "web" };
 

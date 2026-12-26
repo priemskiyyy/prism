@@ -1,4 +1,3 @@
-import type React from "react";
 import clsx from "clsx";
 import {
   PLAN_LABELS,
@@ -10,6 +9,7 @@ import { getMemberships } from "examples/shared/courier/directory/getMemberships
 import type { Membership } from "examples/shared/courier/types/Membership";
 import type { WorkspaceId } from "examples/shared/courier/types/WorkspaceId";
 import { workspaceTabStyles } from "examples/shared/ui/styles/workspaceTabStyles";
+import type React from "react";
 
 type WorkspaceTabsProps = {
   membership: Membership;

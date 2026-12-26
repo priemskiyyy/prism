@@ -1,6 +1,3 @@
-import type React from "react";
-import { useState } from "react";
-import { RefreshControl, ScrollView, StyleSheet } from "react-native";
 import { usePrism } from "@priemskiyyy/prism-react";
 import { INITIAL_MEMBERSHIP } from "examples/shared/courier/constants/initialMembership";
 import { findMembership } from "examples/shared/courier/directory/findMembership";
@@ -10,6 +7,9 @@ import type { Membership } from "examples/shared/courier/types/Membership";
 import type { UserId } from "examples/shared/courier/types/UserId";
 import type { WorkspaceId } from "examples/shared/courier/types/WorkspaceId";
 import { reportError } from "examples/shared/courier/utils/reportError";
+import { useState } from "react";
+import type React from "react";
+import { RefreshControl, ScrollView, StyleSheet } from "react-native";
 import { ContextFooter } from "src/components/ContextFooter/ContextFooter";
 import { Header } from "src/components/Header/Header";
 import { MaintenanceBanner } from "src/components/MaintenanceBanner/MaintenanceBanner";

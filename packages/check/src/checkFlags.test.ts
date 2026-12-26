@@ -1,7 +1,7 @@
 import { flag } from "@priemskiyyy/prism";
+import { checkFlags } from "src/checkFlags";
 import { describe, expect, test } from "vitest";
 import { z } from "zod";
-import { checkFlags } from "src/checkFlags";
 
 const definitions = {
   composer: flag(z.boolean(), { fallback: false, key: "new-composer" }),

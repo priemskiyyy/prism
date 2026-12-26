@@ -1,7 +1,7 @@
-import type React from "react";
-import { StyleSheet, Text, View } from "react-native";
 import { getCourierContext } from "examples/shared/courier/directory/getCourierContext";
 import type { Membership } from "examples/shared/courier/types/Membership";
+import type React from "react";
+import { StyleSheet, Text, View } from "react-native";
 import { COLORS } from "src/utils/constants/colors";
 import { FLAGS_URL } from "src/utils/constants/flagsUrl";
 

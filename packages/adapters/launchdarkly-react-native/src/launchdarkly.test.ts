@@ -1,5 +1,3 @@
-import { expect, test, vi } from "vitest";
-import { z } from "zod";
 import type {
   LDContext,
   LDIdentifyOptions,
@@ -8,6 +6,8 @@ import type {
 import { Prism, flag } from "@priemskiyyy/prism";
 import { testFlagAdapter } from "@priemskiyyy/prism/testing";
 import { launchdarkly } from "src/launchdarkly";
+import { expect, test, vi } from "vitest";
+import { z } from "zod";
 
 type TestContext = { account: string };
 

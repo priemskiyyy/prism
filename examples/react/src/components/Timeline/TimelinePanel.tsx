@@ -1,4 +1,3 @@
-import type React from "react";
 import {
   ArrowsClockwise,
   ClockCounterClockwise,
@@ -10,6 +9,7 @@ import { formatStatus } from "examples/shared/courier/utils/formatStatus";
 import { buttonStyles } from "examples/shared/ui/styles/buttonStyles";
 import { dotStyles } from "examples/shared/ui/styles/dotStyles";
 import { getStatusTone } from "examples/shared/ui/utils/getStatusTone";
+import type React from "react";
 import { EmptyState } from "src/components/EmptyState/EmptyState";
 import { Panel } from "src/components/Panel/Panel";
 import { TimelineRow } from "src/components/Timeline/TimelineRow";

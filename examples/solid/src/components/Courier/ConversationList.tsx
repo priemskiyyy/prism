@@ -1,9 +1,9 @@
-import { For, Show } from "solid-js";
-import type { Component } from "solid-js";
 import { CHANNEL_LABELS } from "examples/shared/courier/constants/channels";
 import type { Inbox } from "examples/shared/courier/types/Inbox";
 import { CHANNEL_ICONS } from "examples/shared/ui/constants/icons";
 import { conversationStyles } from "examples/shared/ui/styles/conversationStyles";
+import type { Component } from "solid-js";
+import { For, Show } from "solid-js";
 import { BaseIcon } from "src/components/BaseIcon/BaseIcon";
 import { EmptyState } from "src/components/EmptyState/EmptyState";
 

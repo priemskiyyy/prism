@@ -1,8 +1,8 @@
-import { expect, test } from "vitest";
-import { z } from "zod";
 import { Prism, flag } from "@priemskiyyy/prism";
 import { testFlagAdapter } from "@priemskiyyy/prism/testing";
 import { memory } from "src/memory";
+import { expect, test } from "vitest";
+import { z } from "zod";
 
 type Context = { user: string };
 

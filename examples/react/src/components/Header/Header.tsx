@@ -1,6 +1,6 @@
-import type React from "react";
 import { Tray } from "@phosphor-icons/react";
 import type { ProviderId } from "examples/shared/courier/types/ProviderId";
+import type React from "react";
 import { Badge } from "src/components/Badge/Badge";
 import { StatusBadge } from "src/components/Badge/StatusBadge";
 import { IconTile } from "src/components/IconTile/IconTile";

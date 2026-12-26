@@ -1,5 +1,5 @@
-import { useContext } from "react";
 import type { ObservableValue, PrismStatus } from "@priemskiyyy/prism";
+import { useContext } from "react";
 import { PrismContext } from "src/context/PrismContext";
 import { getMissingProviderError } from "src/hooks/internal/getMissingProviderError";
 import { useObservableValue } from "src/hooks/internal/useObservableValue";

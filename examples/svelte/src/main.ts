@@ -1,4 +1,3 @@
-import { mount, unmount } from "svelte";
 import { PrismDevtools } from "@priemskiyyy/prism-devtools";
 import { createFlagBackend } from "examples/shared/courier/backend/createFlagBackend";
 import { INITIAL_MEMBERSHIP } from "examples/shared/courier/constants/initialMembership";
@@ -8,6 +7,7 @@ import { createHttpHost } from "examples/shared/courier/providers/createHttpHost
 import { createCourierRuntime } from "examples/shared/courier/runtime/createCourierRuntime";
 import { reportError } from "examples/shared/courier/utils/reportError";
 import Application from "src/Application.svelte";
+import { mount, unmount } from "svelte";
 import "src/style.css";
 
 const target = document.getElementById("root");

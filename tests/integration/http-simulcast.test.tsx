@@ -1,17 +1,17 @@
-import { createServer } from "node:http";
-import { BroadcastChannel } from "node:worker_threads";
 import { randomUUID } from "node:crypto";
+import { createServer } from "node:http";
 import { text } from "node:stream/consumers";
-import { createElement } from "react";
-import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
-import { expect, test, vi } from "vitest";
+import { BroadcastChannel } from "node:worker_threads";
 import { RealtimeClient } from "@priemskiyyy/simulcast";
 import { broadcastChannel } from "@priemskiyyy/simulcast-broadcast-channel";
+import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
+import { createElement } from "react";
+import { expect, test, vi } from "vitest";
+import { z } from "zod";
 import { Prism, flag } from "@priemskiyyy/prism";
 import { http } from "@priemskiyyy/prism-http";
-import { simulcastUpdates } from "@priemskiyyy/prism-simulcast";
 import { useFlag } from "@priemskiyyy/prism-react";
-import { z } from "zod";
+import { simulcastUpdates } from "@priemskiyyy/prism-simulcast";
 
 const evaluationsSchema = z.record(z.string(), z.object({ value: z.json() }));
 const FlagsChanged = z.object({ type: z.literal("flags.changed") });

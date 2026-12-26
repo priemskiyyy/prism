@@ -1,8 +1,8 @@
-import type React from "react";
 import { USER_IDS, USERS } from "examples/shared/courier/constants/users";
 import type { UserId } from "examples/shared/courier/types/UserId";
 import { PILL_CLASS_NAME } from "examples/shared/ui/styles/pillStyles";
 import { segmentStyles } from "examples/shared/ui/styles/segmentStyles";
+import type React from "react";
 
 type UserSwitcherProps = {
   userId: UserId;

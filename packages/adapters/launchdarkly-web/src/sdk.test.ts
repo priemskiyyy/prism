@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
-import { afterEach, expect, test, vi } from "vitest";
-import { z } from "zod";
 import { createClient } from "@launchdarkly/js-client-sdk";
 import { Prism, flag } from "@priemskiyyy/prism";
 import { launchdarkly } from "src/launchdarkly";
+import { afterEach, expect, test, vi } from "vitest";
+import { z } from "zod";
 
 afterEach(() => vi.unstubAllGlobals());
 

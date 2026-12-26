@@ -1,8 +1,8 @@
-import { Show } from "solid-js";
-import type { Component } from "solid-js";
 import { useFlag } from "@priemskiyyy/prism-solid";
 import { formatCount } from "examples/shared/courier/utils/formatCount";
 import { ICONS } from "examples/shared/ui/constants/icons";
+import type { Component } from "solid-js";
+import { Show } from "solid-js";
 import { BaseIcon } from "src/components/BaseIcon/BaseIcon";
 
 export const CampaignsCard: Component = () => {

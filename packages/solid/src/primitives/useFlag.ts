@@ -1,5 +1,5 @@
-import type { Accessor } from "solid-js";
 import type { FlagHandle, JsonValue } from "@priemskiyyy/prism";
+import type { Accessor } from "solid-js";
 import { useFlagHandle } from "src/primitives/internal/useFlagHandle";
 import { useObservableValue } from "src/primitives/internal/useObservableValue";
 import type { RegisteredKey, RegisteredValue } from "src/types/Register";

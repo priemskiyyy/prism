@@ -1,8 +1,8 @@
 import type { JsonValue } from "@priemskiyyy/prism";
-import { z } from "zod";
 import { fetchJson } from "src/internal/fetchJson";
 import { readAllPages } from "src/internal/readAllPages";
 import type { ProviderFlag } from "src/types/ProviderFlag";
+import { z } from "zod";
 
 export type PostHogResource = {
   flag: string;

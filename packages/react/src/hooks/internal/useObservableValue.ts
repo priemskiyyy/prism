@@ -1,6 +1,6 @@
+import type { ObservableValue } from "@priemskiyyy/prism";
 import { useCallback } from "react";
 import { useSyncExternalStoreWithSelector } from "use-sync-external-store/with-selector";
-import type { ObservableValue } from "@priemskiyyy/prism";
 
 export const useObservableValue = <T, Selection>(
   observable: ObservableValue<T>,

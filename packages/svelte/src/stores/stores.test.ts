@@ -1,17 +1,17 @@
 import { Prism, flag } from "@priemskiyyy/prism";
-import { createMockAdapter } from "@priemskiyyy/prism/mock";
 import type {
   FlagDetails,
   FlagHandle,
   ObservableValue,
   PrismStatus,
 } from "@priemskiyyy/prism";
+import { createMockAdapter } from "@priemskiyyy/prism/mock";
+import { flagDetailsStore } from "src/stores/flagDetailsStore";
+import { flagStore } from "src/stores/flagStore";
+import { prismStatusStore } from "src/stores/prismStatusStore";
 import { derived, get } from "svelte/store";
 import { describe, expect, test, vi } from "vitest";
 import { z } from "zod";
-import { flagStore } from "src/stores/flagStore";
-import { flagDetailsStore } from "src/stores/flagDetailsStore";
-import { prismStatusStore } from "src/stores/prismStatusStore";
 
 const observable = <T>(initial: T, onSubscribe?: () => void) => {
   let value = initial;

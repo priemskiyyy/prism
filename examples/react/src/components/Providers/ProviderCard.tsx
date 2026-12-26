@@ -1,6 +1,6 @@
-import type React from "react";
 import { CheckCircle } from "@phosphor-icons/react";
 import type { ProviderId } from "examples/shared/courier/types/ProviderId";
+import type React from "react";
 import { IconTile } from "src/components/IconTile/IconTile";
 import { providerCardStyles } from "src/styles/providerCardStyles";
 import { PROVIDER_GUIDES } from "src/utils/constants/providerGuides";

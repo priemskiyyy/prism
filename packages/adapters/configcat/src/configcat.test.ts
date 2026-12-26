@@ -1,5 +1,3 @@
-import { expect, test, vi } from "vitest";
-import { z } from "zod";
 import {
   createSettingFromValue,
   getClient,
@@ -9,6 +7,8 @@ import {
 import { Prism, flag } from "@priemskiyyy/prism";
 import { testFlagAdapter } from "@priemskiyyy/prism/testing";
 import { configcat } from "src/configcat";
+import { expect, test, vi } from "vitest";
+import { z } from "zod";
 
 const createClient = () =>
   getClient(`local-test-${crypto.randomUUID()}`, PollingMode.ManualPoll, {

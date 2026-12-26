@@ -1,17 +1,17 @@
-import { afterEach, describe, expect, expectTypeOf, test, vi } from "vitest";
-import { z } from "zod";
-import { Prism } from "src/Prism";
-import { PrismError } from "src/PrismError";
 import { flag } from "src/flag";
 import { createMockAdapter } from "src/mock";
-import type { StandardResult } from "src/types/StandardResult";
-import type { StandardSchema } from "src/types/StandardSchema";
+import { Prism } from "src/Prism";
+import { PrismError } from "src/PrismError";
 import {
   flushMicrotasks,
   identifyAt,
   LayoutSchema,
   readAt,
 } from "src/testing/fixtures";
+import type { StandardResult } from "src/types/StandardResult";
+import type { StandardSchema } from "src/types/StandardSchema";
+import { afterEach, describe, expect, expectTypeOf, test, vi } from "vitest";
+import { z } from "zod";
 
 afterEach(() => {
   vi.useRealTimers();

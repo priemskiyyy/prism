@@ -1,7 +1,7 @@
-import type React from "react";
 import type { TimelineEvent } from "examples/shared/courier/types/TimelineEvent";
 import { formatStatus } from "examples/shared/courier/utils/formatStatus";
 import { getStatusTone } from "examples/shared/ui/utils/getStatusTone";
+import type React from "react";
 import { Badge } from "src/components/Badge/Badge";
 import { ResolutionBadge } from "src/components/Badge/ResolutionBadge";
 import { formatClockTime } from "src/formatting/formatClockTime";

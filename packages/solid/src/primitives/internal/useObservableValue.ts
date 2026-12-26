@@ -1,3 +1,4 @@
+import type { ObservableValue } from "@priemskiyyy/prism";
 import {
   createEffect,
   createSignal,
@@ -6,7 +7,6 @@ import {
   untrack,
 } from "solid-js";
 import type { Accessor } from "solid-js";
-import type { ObservableValue } from "@priemskiyyy/prism";
 
 export function useObservableValue<T>(
   observable: Accessor<ObservableValue<T>>,

@@ -1,7 +1,7 @@
-import type React from "react";
 import { Check, Copy } from "@phosphor-icons/react";
-import { useEffect, useState } from "react";
 import { buttonStyles } from "examples/shared/ui/styles/buttonStyles";
+import type React from "react";
+import { useEffect, useState } from "react";
 import { COPY_FEEDBACK_DURATION } from "src/utils/constants/copyFeedback";
 
 type CopyButtonProps = { text: string };

@@ -1,8 +1,8 @@
 import { PrismError } from "@priemskiyyy/prism";
 import type { Evaluations } from "@priemskiyyy/prism";
 import type { HttpRequest } from "@priemskiyyy/prism-http";
-import { z } from "zod";
 import type { CourierContext } from "examples/shared/courier/types/CourierContext";
+import { z } from "zod";
 
 const EvaluationsResponse = z.record(
   z.string(),

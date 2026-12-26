@@ -1,13 +1,13 @@
 import { Prism, flag } from "@priemskiyyy/prism";
-import { createMockAdapter } from "@priemskiyyy/prism/mock";
 import type { ObservableValue } from "@priemskiyyy/prism";
+import { createMockAdapter } from "@priemskiyyy/prism/mock";
 import { createEffect, createMemo, createRoot, createSignal } from "solid-js";
-import { afterEach, expect, test, vi } from "vitest";
-import { z } from "zod";
 import { useObservableValue } from "src/primitives/internal/useObservableValue";
 import { useFlag } from "src/primitives/useFlag";
 import { useFlagDetails } from "src/primitives/useFlagDetails";
 import { usePrismStatus } from "src/primitives/usePrismStatus";
+import { afterEach, expect, test, vi } from "vitest";
+import { z } from "zod";
 
 const disposals: (() => void)[] = [];
 

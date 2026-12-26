@@ -1,6 +1,6 @@
+import { useFlag } from "@priemskiyyy/prism-react";
 import type React from "react";
 import { StyleSheet, Text, View } from "react-native";
-import { useFlag } from "@priemskiyyy/prism-react";
 import { FlagTag } from "src/components/FlagTag/FlagTag";
 import { COLORS } from "src/utils/constants/colors";
 

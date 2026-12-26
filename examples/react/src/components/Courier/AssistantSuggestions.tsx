@@ -1,7 +1,7 @@
-import type React from "react";
 import { Sparkle } from "@phosphor-icons/react";
 import { useFlag } from "@priemskiyyy/prism-react";
 import { ASSISTANT_SUGGESTIONS } from "examples/shared/courier/constants/assistantSuggestions";
+import type React from "react";
 
 type AssistantSuggestionsProps = {
   onSuggestionPick: (suggestion: string) => void;

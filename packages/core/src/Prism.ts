@@ -1,14 +1,14 @@
-import { PrismError } from "src/PrismError";
 import { Connection } from "src/internal/Connection";
 import { FlagRecord } from "src/internal/FlagRecord";
 import { FlagValuesStore } from "src/internal/FlagValuesStore";
 import { normalizeContext } from "src/internal/normalizeContext";
-import { ValueStore } from "src/internal/ValueStore";
 import type { Notify } from "src/internal/publish";
+import { ValueStore } from "src/internal/ValueStore";
+import { PrismError } from "src/PrismError";
 import type { FlagAdapter } from "src/types/FlagAdapter";
+import type { FlagDefinitions } from "src/types/FlagDefinitions";
 import type { FlagHandle } from "src/types/FlagHandle";
 import type { FlagKey } from "src/types/FlagKey";
-import type { FlagDefinitions } from "src/types/FlagDefinitions";
 import type { FlagValues } from "src/types/FlagValues";
 import type { InferFlag } from "src/types/InferFlag";
 import type { ObservableValue } from "src/types/ObservableValue";

@@ -1,5 +1,5 @@
-import type React from "react";
 import type { Icon } from "@phosphor-icons/react";
+import type React from "react";
 import { iconTileStyles } from "src/styles/iconTileStyles";
 
 type IconTileProps = { icon: Icon; size: "regular" | "small" };

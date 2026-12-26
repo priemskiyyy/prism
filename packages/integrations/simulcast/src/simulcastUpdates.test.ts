@@ -1,7 +1,7 @@
-import { expect, test, vi } from "vitest";
 import { RealtimeClient } from "@priemskiyyy/simulcast";
 import { createMockAdapter } from "@priemskiyyy/simulcast/mock";
 import { simulcastUpdates } from "src/simulcastUpdates";
+import { expect, test, vi } from "vitest";
 
 type Context = { organization: string | null };
 

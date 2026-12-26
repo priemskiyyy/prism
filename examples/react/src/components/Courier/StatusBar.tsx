@@ -1,9 +1,9 @@
-import type React from "react";
 import type { CourierContext } from "examples/shared/courier/types/CourierContext";
 import {
   switchThumbStyles,
   switchTrackStyles,
 } from "examples/shared/ui/styles/switchStyles";
+import type React from "react";
 
 type StatusBarProps = {
   context: CourierContext;

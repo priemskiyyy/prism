@@ -1,5 +1,3 @@
-import type React from "react";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import {
   PLAN_LABELS,
   REGION_LABELS,
@@ -11,6 +9,8 @@ import { getMemberships } from "examples/shared/courier/directory/getMemberships
 import type { Membership } from "examples/shared/courier/types/Membership";
 import type { UserId } from "examples/shared/courier/types/UserId";
 import type { WorkspaceId } from "examples/shared/courier/types/WorkspaceId";
+import type React from "react";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { COLORS } from "src/utils/constants/colors";
 
 type WorkspacePickerProps = {

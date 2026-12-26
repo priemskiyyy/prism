@@ -1,5 +1,3 @@
-import type React from "react";
-import { Pressable, ScrollView, StyleSheet, Text } from "react-native";
 import {
   CHANNEL_IDS,
   CHANNEL_LABELS,
@@ -7,6 +5,8 @@ import {
 import { getChannelState } from "examples/shared/courier/inbox/getChannelState";
 import type { ChannelId } from "examples/shared/courier/types/ChannelId";
 import type { Inbox } from "examples/shared/courier/types/Inbox";
+import type React from "react";
+import { Pressable, ScrollView, StyleSheet, Text } from "react-native";
 import { COLORS } from "src/utils/constants/colors";
 
 type ChannelChipsProps = {

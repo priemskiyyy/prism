@@ -1,7 +1,7 @@
-import { createSignal, For } from "solid-js";
-import type { Component } from "solid-js";
 import { CHANNEL_LABELS } from "examples/shared/courier/constants/channels";
 import type { Conversation } from "examples/shared/courier/types/Conversation";
+import { createSignal, For } from "solid-js";
+import type { Component } from "solid-js";
 import { ToneBadge } from "src/components/Badge/ToneBadge";
 import { AssistantSuggestions } from "src/components/Courier/AssistantSuggestions";
 import { MessageComposer } from "src/components/Courier/MessageComposer";

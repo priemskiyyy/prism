@@ -1,5 +1,3 @@
-import { For } from "solid-js";
-import type { Component } from "solid-js";
 import {
   CHANNEL_IDS,
   CHANNEL_LABELS,
@@ -9,6 +7,8 @@ import type { ChannelId } from "examples/shared/courier/types/ChannelId";
 import type { Inbox } from "examples/shared/courier/types/Inbox";
 import { CHANNEL_ICONS, ICONS } from "examples/shared/ui/constants/icons";
 import { channelNavStyles } from "examples/shared/ui/styles/channelNavStyles";
+import type { Component } from "solid-js";
+import { For } from "solid-js";
 import { BaseIcon } from "src/components/BaseIcon/BaseIcon";
 
 type ChannelNavProps = {

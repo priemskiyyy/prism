@@ -1,12 +1,12 @@
 import { fireEvent, waitFor, within } from "@testing-library/dom";
-import { createApp } from "vue";
-import { afterEach, expect, test } from "vitest";
 import { createFlagBackend } from "examples/shared/courier/backend/createFlagBackend";
 import { INITIAL_MEMBERSHIP } from "examples/shared/courier/constants/initialMembership";
 import { getCourierContext } from "examples/shared/courier/directory/getCourierContext";
 import { createMemoryHost } from "examples/shared/courier/providers/createMemoryHost";
 import { createCourierRuntime } from "examples/shared/courier/runtime/createCourierRuntime";
 import Application from "src/Application.vue";
+import { afterEach, expect, test } from "vitest";
+import { createApp } from "vue";
 
 const disposals: (() => Promise<void>)[] = [];
 

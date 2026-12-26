@@ -1,9 +1,9 @@
-import { expect, test, vi } from "vitest";
-import { z } from "zod";
-import { InMemoryStorageProvider, UnleashClient } from "unleash-proxy-client";
 import { Prism, flag } from "@priemskiyyy/prism";
 import { testFlagAdapter } from "@priemskiyyy/prism/testing";
 import { unleash } from "src/unleash";
+import { InMemoryStorageProvider, UnleashClient } from "unleash-proxy-client";
+import { expect, test, vi } from "vitest";
+import { z } from "zod";
 
 type Context = { id: string };
 

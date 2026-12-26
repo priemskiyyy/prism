@@ -1,10 +1,10 @@
-import type React from "react";
 import { Flag } from "@phosphor-icons/react";
 import { useFlagDetails } from "@priemskiyyy/prism-react";
 import type { RegisteredKey } from "@priemskiyyy/prism-react";
 import clsx from "clsx";
 import { RESOLUTION_TONES } from "examples/shared/ui/constants/tones";
 import { dotStyles } from "examples/shared/ui/styles/dotStyles";
+import type React from "react";
 import { formatJson } from "src/formatting/formatJson";
 import { scrollToElement } from "src/utils/scrollToElement";
 

@@ -1,9 +1,9 @@
-import { expect, test, vi } from "vitest";
-import { z } from "zod";
 import { GrowthBook } from "@growthbook/growthbook";
 import { Prism, flag } from "@priemskiyyy/prism";
 import { testFlagAdapter } from "@priemskiyyy/prism/testing";
 import { growthbook } from "src/growthbook";
+import { expect, test, vi } from "vitest";
+import { z } from "zod";
 
 type Context = { id: string };
 

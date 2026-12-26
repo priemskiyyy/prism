@@ -1,3 +1,4 @@
+import type { ObservableValue } from "@priemskiyyy/prism";
 import {
   computed,
   getCurrentInstance,
@@ -6,7 +7,6 @@ import {
   watch,
 } from "vue";
 import type { ComputedRef, ShallowRef } from "vue";
-import type { ObservableValue } from "@priemskiyyy/prism";
 
 export function useObservableValue<T>(
   observable: () => ObservableValue<T>,

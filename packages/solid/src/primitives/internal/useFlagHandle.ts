@@ -1,6 +1,6 @@
+import type { FlagHandle, JsonValue } from "@priemskiyyy/prism";
 import { useContext } from "solid-js";
 import type { Accessor } from "solid-js";
-import type { FlagHandle, JsonValue } from "@priemskiyyy/prism";
 import { PrismContext } from "src/context/PrismContext";
 import { getMissingProviderError } from "src/primitives/internal/getMissingProviderError";
 import type { RegisteredKey } from "src/types/Register";

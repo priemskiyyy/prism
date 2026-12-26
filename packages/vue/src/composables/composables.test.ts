@@ -1,6 +1,11 @@
 import { Prism, flag } from "@priemskiyyy/prism";
-import { createMockAdapter } from "@priemskiyyy/prism/mock";
 import type { ObservableValue } from "@priemskiyyy/prism";
+import { createMockAdapter } from "@priemskiyyy/prism/mock";
+import { useObservableValue } from "src/composables/internal/useObservableValue";
+import { useFlag } from "src/composables/useFlag";
+import { useFlagDetails } from "src/composables/useFlagDetails";
+import { usePrismStatus } from "src/composables/usePrismStatus";
+import { afterEach, expect, test, vi } from "vitest";
 import {
   computed,
   createApp,
@@ -13,12 +18,7 @@ import {
 } from "vue";
 import type { ComputedRef } from "vue";
 import { renderToString } from "vue/server-renderer";
-import { afterEach, expect, test, vi } from "vitest";
 import { z } from "zod";
-import { useObservableValue } from "src/composables/internal/useObservableValue";
-import { useFlag } from "src/composables/useFlag";
-import { useFlagDetails } from "src/composables/useFlagDetails";
-import { usePrismStatus } from "src/composables/usePrismStatus";
 
 const disposals: (() => void)[] = [];
 

@@ -1,9 +1,8 @@
 // @vitest-environment jsdom
-import { StrictMode } from "react";
 import { TanStackDevtools } from "@tanstack/react-devtools";
 import type { TanStackDevtoolsReactPlugin } from "@tanstack/react-devtools";
 import { act, cleanup, render } from "@testing-library/react";
-import { afterEach, beforeEach, expect, test, vi } from "vitest";
+import { StrictMode } from "react";
 import { PrismDevtoolsPanel, prismDevtoolsPlugin } from "src/react";
 import {
   createFlags,
@@ -11,6 +10,7 @@ import {
   getDevtoolsHost,
   waitForPluginPane,
 } from "src/testing/fixtures";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
 vi.setConfig({ testTimeout: 30_000 });
 

@@ -1,6 +1,6 @@
+import type { RegisteredKey } from "@priemskiyyy/prism-solid";
 import { For, Show } from "solid-js";
 import type { ParentComponent } from "solid-js";
-import type { RegisteredKey } from "@priemskiyyy/prism-solid";
 import { FlagChip } from "src/components/FlagChip/FlagChip";
 
 type FlagRegionProps = { flagKeys: RegisteredKey[]; markers: boolean };

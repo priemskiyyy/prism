@@ -1,6 +1,6 @@
-import type React from "react";
 import { Warning } from "@phosphor-icons/react";
 import { useFlag } from "@priemskiyyy/prism-react";
+import type React from "react";
 import { FlagRegion } from "src/components/FlagRegion/FlagRegion";
 
 type MaintenanceBannerProps = { markers: boolean };

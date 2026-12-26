@@ -1,10 +1,10 @@
-import { createSignal, Show } from "solid-js";
-import type { Component } from "solid-js";
 import { getCourierContext } from "examples/shared/courier/directory/getCourierContext";
 import type { Membership } from "examples/shared/courier/types/Membership";
 import type { UserId } from "examples/shared/courier/types/UserId";
 import type { WorkspaceId } from "examples/shared/courier/types/WorkspaceId";
 import { CARD_CLASS_NAME } from "examples/shared/ui/styles/cardStyles";
+import type { Component } from "solid-js";
+import { createSignal, Show } from "solid-js";
 import { MaintenanceBanner } from "src/components/Courier/MaintenanceBanner";
 import { StatusBar } from "src/components/Courier/StatusBar";
 import { UserSwitcher } from "src/components/Courier/UserSwitcher";

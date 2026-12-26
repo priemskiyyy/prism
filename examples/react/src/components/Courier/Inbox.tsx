@@ -1,7 +1,7 @@
-import type React from "react";
 import { useFlag } from "@priemskiyyy/prism-react";
 import clsx from "clsx";
 import type { Conversation } from "examples/shared/courier/types/Conversation";
+import type React from "react";
 import { ConversationList } from "src/components/Courier/ConversationList";
 import { ConversationView } from "src/components/Courier/ConversationView";
 import { FlagChip } from "src/components/FlagChip/FlagChip";

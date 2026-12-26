@@ -1,6 +1,6 @@
-import { expect } from "vitest";
 import { createMockAdapter } from "src/mock";
 import { testFlagAdapter } from "src/testing/testFlagAdapter";
+import { expect } from "vitest";
 
 testFlagAdapter<{ user: string }>({
   name: "mock",

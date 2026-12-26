@@ -1,13 +1,13 @@
 import { fireEvent, waitFor, within } from "@testing-library/dom";
-import { createComponent } from "solid-js";
-import { render } from "solid-js/web";
-import { afterEach, expect, test } from "vitest";
 import { createFlagBackend } from "examples/shared/courier/backend/createFlagBackend";
 import { INITIAL_MEMBERSHIP } from "examples/shared/courier/constants/initialMembership";
 import { getCourierContext } from "examples/shared/courier/directory/getCourierContext";
 import { createMemoryHost } from "examples/shared/courier/providers/createMemoryHost";
 import { createCourierRuntime } from "examples/shared/courier/runtime/createCourierRuntime";
+import { createComponent } from "solid-js";
+import { render } from "solid-js/web";
 import { Application } from "src/Application";
+import { afterEach, expect, test } from "vitest";
 
 const disposals: (() => Promise<void>)[] = [];
 

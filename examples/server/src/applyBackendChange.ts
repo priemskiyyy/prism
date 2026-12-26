@@ -1,5 +1,5 @@
-import type { z } from "zod";
 import type { FlagBackend } from "examples/shared/courier/types/FlagBackend";
+import type { z } from "zod";
 import type { backendChange } from "#src/requests";
 
 export const applyBackendChange = (

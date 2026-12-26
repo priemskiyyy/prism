@@ -1,6 +1,6 @@
-import type { PostHog } from "posthog-js";
 import { createFlagAdapter, PrismError } from "@priemskiyyy/prism";
 import type { Evaluation, FlagAdapter } from "@priemskiyyy/prism";
+import type { PostHog } from "posthog-js";
 import { FEATURE_FLAG_OPTIONS } from "src/utils/constants/featureFlagOptions";
 
 export type PostHogResource = {

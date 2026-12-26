@@ -1,7 +1,7 @@
-import type React from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useFlag } from "@priemskiyyy/prism-react";
 import { ASSISTANT_SUGGESTIONS } from "examples/shared/courier/constants/assistantSuggestions";
+import type React from "react";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 import { COLORS } from "src/utils/constants/colors";
 
 type AssistantSuggestionsProps = {
