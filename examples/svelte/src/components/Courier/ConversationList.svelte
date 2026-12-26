@@ -22,7 +22,7 @@
     class="flex flex-col divide-y divide-zinc-200/70 dark:divide-zinc-800"
   >
     {#each inbox.conversations as conversation (conversation.id)}
-      {@const selected = conversation.id === inbox.selected?.id}
+      {const selected = $derived(conversation.id === inbox.selected?.id)}
       <li>
         <button
           type="button"

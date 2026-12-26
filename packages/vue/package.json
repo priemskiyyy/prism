@@ -49,6 +49,6 @@
   },
   "devDependencies": {
     "@priemskiyyy/prism": "workspace:*",
-    "vue": "3.5.42"
+    "vue": "3.5.48"
   }
 }
