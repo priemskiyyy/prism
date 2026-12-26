@@ -89,6 +89,18 @@ describe("construction and handles", () => {
       ).toThrow(PrismError);
     }
   });
+
+  test("a timeout below one millisecond is rejected", () => {
+    expect(
+      () =>
+        new Prism({
+          adapter: createMockAdapter(),
+          flags: { enabled: flag(z.boolean(), { fallback: false }) },
+          timeout: 0.5,
+        }),
+      "the message itself says between 1 and the maximum",
+    ).toThrow(PrismError);
+  });
 });
 
 describe("values", () => {

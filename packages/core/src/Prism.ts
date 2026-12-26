@@ -37,7 +37,7 @@ type State<C> = ActiveState<C> | { phase: "DISPOSED"; disposal: Promise<void> };
 const noop = () => {};
 
 const isReadTimeout = (timeout: number) =>
-  timeout > 0 && timeout <= MAXIMUM_READ_TIMEOUT;
+  timeout >= 1 && timeout <= MAXIMUM_READ_TIMEOUT;
 
 const createRecords = (flags: FlagDefinitions, onValueChange: () => Notify) => {
   const records = new Map<string, FlagRecord>();
