@@ -729,6 +729,27 @@ describe("reads and publication", () => {
     expect(flags.flag("enabled").get()).toBe(false);
     await flags.dispose();
   });
+
+  test("a value with a toJSON key keeps its reference while it is equal", async () => {
+    const flags = new Prism({
+      adapter: createMockAdapter({
+        evaluate: () => ({ config: { value: { toJSON: "x" } } }),
+      }),
+      flags: {
+        config: flag(z.record(z.string(), z.string()), { fallback: {} }),
+      },
+    });
+
+    await flags.start({ context: {} });
+
+    const before = flags.flag("config").get();
+
+    await flags.refresh();
+    expect(flags.flag("config").get(), "the provider sent the same value").toBe(
+      before,
+    );
+    await flags.dispose();
+  });
 });
 
 describe("context and scheduling", () => {
