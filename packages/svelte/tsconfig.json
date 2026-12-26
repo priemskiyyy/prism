@@ -3,7 +3,6 @@
   "include": ["src/**/*.ts", "tsdown.config.ts"],
   "exclude": ["node_modules", "dist"],
   "compilerOptions": {
-    "baseUrl": ".",
     "paths": {
       "src/*": ["./src/*"]
     },

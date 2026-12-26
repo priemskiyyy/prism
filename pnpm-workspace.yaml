@@ -2,6 +2,7 @@ packages:
   - packages/*
   - packages/adapters/*
   - packages/integrations/*
+  - tools/*
   - examples/shared
   - examples/react
   - examples/expo
@@ -10,8 +11,10 @@ packages:
   - examples/solid
   - examples/svelte
 
-onlyBuiltDependencies:
-  - esbuild
+allowBuilds:
+  # An analytics polyfill's install script only prints a request for donations.
+  core-js: false
+  esbuild: true
 
 # Known holes in what the examples and the tools bring along.
 overrides:
