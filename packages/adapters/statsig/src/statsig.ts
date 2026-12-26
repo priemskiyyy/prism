@@ -1,6 +1,7 @@
 import { createFlagAdapter, PrismError } from "@priemskiyyy/prism";
 import type { Evaluation, FlagAdapter } from "@priemskiyyy/prism";
 import type { StatsigClient, StatsigUser } from "@statsig/js-client";
+import { createValueOwners } from "src/utils/createValueOwners";
 import { EVALUATION_OPTIONS } from "src/utils/constants/evaluationOptions";
 
 export type StatsigResource =
@@ -67,11 +68,29 @@ export const statsig = <C>({
   return createFlagAdapter({
     name: "statsig",
     open: ({ invalidate }) => {
+      const owners = createValueOwners(client);
+
       client.on("values_updated", invalidate);
 
       return {
         identify: async (context) => {
-          await client.updateUserAsync(user(context));
+          const next = user(context);
+          const { success } = await client.updateUserAsync(next);
+
+          if (success) {
+            owners.remember(next);
+
+            return;
+          }
+
+          if (owners.hasCached(next)) {
+            return;
+          }
+
+          throw new PrismError({
+            code: "NETWORK",
+            message: "Statsig could not fetch the values for the context.",
+          });
         },
         read: ({ flags }) => {
           const evaluations = new Map<string, Evaluation>();
