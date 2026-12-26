@@ -1252,6 +1252,34 @@ describe("misbehaving external code", () => {
     expect(stop).toHaveBeenCalledTimes(1);
   });
 
+  test("switching the context from inside the updates callback leaves only the subscription of the new context", async () => {
+    const live = new Set<string>();
+
+    const flags = new Prism({
+      adapter: createMockAdapter<{ user: string }>(),
+      flags: { enabled: flag(z.boolean(), { fallback: false }) },
+      updates: ({ user }) => {
+        live.add(user);
+
+        // A session channel that tells at once that somebody else has signed in.
+        if (user === "a") {
+          flags.context({ user: "b" }).catch(() => {});
+        }
+
+        return () => {
+          live.delete(user);
+        };
+      },
+    });
+
+    await flags.start({ context: { user: "a" } });
+    expect([...live]).toEqual(["b"]);
+    await flags.context({ user: "c" });
+    expect([...live]).toEqual(["c"]);
+    await flags.dispose();
+    expect([...live]).toEqual([]);
+  });
+
   test("a read result that is not an object fails the read instead of hanging", async () => {
     const flags = new Prism({
       adapter: createMockAdapter({ evaluate: () => JSON.parse("null") }),

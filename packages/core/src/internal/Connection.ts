@@ -203,7 +203,16 @@ export class Connection<C> {
     }
 
     try {
-      this.#stopUpdates = this.#updates(context, () => this.invalidate());
+      const stop = this.#updates(context, () => this.invalidate());
+
+      // `updates` can switch the context itself, and then the newer subscription is there already.
+      if (!isCurrent()) {
+        invokeIsolated(stop);
+
+        return;
+      }
+
+      this.#stopUpdates = stop;
     } catch (error) {
       reportUnhandledError(error);
     }
