@@ -5,7 +5,7 @@ import {
   shallowRef,
   watch,
 } from "vue";
-import type { ComputedRef } from "vue";
+import type { ComputedRef, ShallowRef } from "vue";
 import type { ObservableValue } from "@priemskiyyy/prism";
 
 export function useObservableValue<T>(
@@ -15,7 +15,7 @@ export function useObservableValue<T>(
     throw new Error("Prism composables must run during component setup.");
   }
 
-  const value = shallowRef(observable().get());
+  const value: ShallowRef<T> = shallowRef(observable().get());
 
   onMounted(() => {
     watch(

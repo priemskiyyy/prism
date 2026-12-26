@@ -6,7 +6,7 @@ export const trackFlagReads = <T extends object>(
   new Proxy(
     { ...snapshot },
     {
-      get: (target, key, receiver) => {
+      get: (target, key, receiver: unknown) => {
         if (typeof key !== "string" || !Object.hasOwn(target, key)) {
           return Reflect.get(target, key, receiver);
         }

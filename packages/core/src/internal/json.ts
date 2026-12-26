@@ -156,7 +156,7 @@ export const shareJson = (previous: unknown, next: unknown): unknown => {
 
   if (Array.isArray(next)) {
     return Object.freeze(
-      next.map((child, index) =>
+      next.map((child: unknown, index) =>
         shareJson(Reflect.get(previous, index), child),
       ),
     );
@@ -164,7 +164,7 @@ export const shareJson = (previous: unknown, next: unknown): unknown => {
 
   return Object.freeze(
     Object.fromEntries(
-      Object.entries(next).map(([key, child]) => [
+      Object.entries(next).map(([key, child]: [string, unknown]) => [
         key,
         shareJson(getOwn(previous, key), child),
       ]),
