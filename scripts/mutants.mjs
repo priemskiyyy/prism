@@ -699,6 +699,37 @@ export const mutants = [
     replace: "const PAUSE = 1_000;",
   },
   {
+    describes: "launchdarkly-react-native lets a first retry wait",
+    file: "packages/adapters/launchdarkly-react-native/src/utils/createRetryPause.ts",
+    find: "failed.times < 2",
+    replace: "failed.times < 1",
+  },
+  {
+    describes:
+      "launchdarkly-react-native counts failures from before somebody was served",
+    file: "packages/adapters/launchdarkly-react-native/src/launchdarkly.ts",
+    find: "            pause.clear();\n            owners",
+    replace: "            owners",
+  },
+  {
+    describes: "growthbook lets a first retry wait",
+    file: "packages/adapters/growthbook/src/utils/createRetryPause.ts",
+    find: "failed.times < 2",
+    replace: "failed.times < 1",
+  },
+  {
+    describes: "growthbook counts failures from before somebody was served",
+    file: "packages/adapters/growthbook/src/growthbook.ts",
+    find: "          pause.clear();\n          owner =",
+    replace: "          owner =",
+  },
+  {
+    describes: "launchdarkly-react-native waits with a connection",
+    file: "packages/adapters/launchdarkly-react-native/src/launchdarkly.ts",
+    find: "if (isClientOffline(client)) {",
+    replace: "if (client !== undefined) {",
+  },
+  {
     describes: "statsig serves the values of another workspace",
     file: "packages/adapters/statsig/src/utils/createValueOwners.ts",
     find: "        return owner === describeUser(user);",

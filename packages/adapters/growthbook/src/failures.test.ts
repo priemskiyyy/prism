@@ -7,6 +7,7 @@ import { z } from "zod";
 type Context = { id: string };
 
 afterEach(async () => {
+  vi.useRealTimers();
   setPolyfills({ fetch: globalThis.fetch });
   await clearCache();
 });
@@ -226,12 +227,59 @@ test("a retry right after a failure is answered before a short timeout", async (
 
   await flags.start({ context: { id: "bob" } });
   isOnline = false;
-  await expect(flags.context({ id: "alice" })).rejects.toMatchObject({
-    code: "NETWORK",
-  });
+
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    await expect(flags.context({ id: "alice" })).rejects.toMatchObject({
+      code: "NETWORK",
+    });
+  }
+
   isOnline = true;
   await flags.context({ id: "alice" });
   expect(flags.flag("admin").get()).toBe(true);
+  await flags.dispose();
+  client.destroy();
+});
+
+// The clock stands still, so that a switch that waits for a while never ends.
+test("neither a first retry nor whoever comes after it waits", async () => {
+  let isOnline = true;
+
+  setPolyfills({
+    fetch: async (_url: unknown, init?: RequestInit) => {
+      if (!isOnline) {
+        throw new TypeError("Failed to fetch");
+      }
+
+      return evaluate(init);
+    },
+  });
+
+  const client = createClient();
+
+  await client.init();
+
+  const flags = createFlags(client);
+
+  await flags.start({ context: { id: "alice" } });
+  vi.useFakeTimers({ toFake: ["setTimeout", "Date"] });
+  isOnline = false;
+  await expect(flags.context({ id: "bob" })).rejects.toMatchObject({
+    code: "NETWORK",
+  });
+  flags.refresh().catch(() => {});
+  await flags.context({ id: "alice" });
+  expect(flags.flag("admin").get()).toBe(true);
+  await expect(flags.context({ id: "bob" })).rejects.toMatchObject({
+    code: "NETWORK",
+  });
+  isOnline = true;
+  await flags.context({ id: "bob" });
+  expect(flags.flag("admin").details.get()).toMatchObject({
+    value: false,
+    resolution: "resolved",
+  });
+  vi.useRealTimers();
   await flags.dispose();
   client.destroy();
 });

@@ -55,7 +55,10 @@ export const launchdarkly = <C>({
           const next = toContext(context);
           const key = JSON.stringify(next);
 
-          await pause.wait(key);
+          // With a connection, a retry asks the network, and that takes a turn of its own.
+          if (isClientOffline(client)) {
+            await pause.wait(key);
+          }
 
           const wasOffline = isClientOffline(client);
           let hasNewFlags = false;
@@ -97,6 +100,7 @@ export const launchdarkly = <C>({
               });
             }
 
+            pause.clear();
             owners.remember(next, flags);
 
             return;

@@ -76,7 +76,10 @@ beforeAll(async () => {
   sdk = await import("@launchdarkly/react-native-client-sdk");
 });
 
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
+});
 
 const createClient = (storage = new Map<string, string>()) => {
   return new sdk.ReactNativeLDClient(
@@ -370,6 +373,73 @@ test("a listener that refreshes at every error does not stop the application", a
   }
 });
 
+// The clock stands still in these two, so that a switch that waits for a while never ends.
+test("somebody who could not be switched to is switched to at once when the connection is back", async () => {
+  vi.stubGlobal(
+    "fetch",
+    respondWith((key) => key === "alice"),
+  );
+
+  const client = createClient();
+  const flags = createFlags(client);
+
+  try {
+    await flags.start({ context: { account: "alice" } });
+    await client.setConnectionMode("offline");
+    vi.useFakeTimers({ toFake: ["setTimeout", "Date"] });
+
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      await expect(flags.context({ account: "bob" })).rejects.toMatchObject({
+        code: "NETWORK",
+      });
+    }
+
+    await client.setConnectionMode("polling");
+    await flags.context({ account: "bob" });
+    expect(flags.flag("admin").details.get()).toEqual({
+      value: false,
+      resolution: "resolved",
+    });
+  } finally {
+    vi.useRealTimers();
+    await flags.dispose();
+    await client.close();
+  }
+});
+
+test("somebody with cached flags does not wait behind one retry of a switch that failed", async () => {
+  vi.stubGlobal(
+    "fetch",
+    respondWith((key) => key === "alice"),
+  );
+
+  const client = createClient();
+  const flags = createFlags(client);
+
+  try {
+    await flags.start({ context: { account: "alice" } });
+    await client.setConnectionMode("offline");
+    vi.useFakeTimers({ toFake: ["setTimeout", "Date"] });
+    await expect(flags.context({ account: "bob" })).rejects.toMatchObject({
+      code: "NETWORK",
+    });
+    flags.refresh().catch(() => {});
+    await flags.context({ account: "alice" });
+    expect(flags.flag("admin").get()).toBe(true);
+    // Somebody else was served in between, so this is a first retry again.
+    await expect(flags.context({ account: "bob" })).rejects.toMatchObject({
+      code: "NETWORK",
+    });
+    await expect(flags.context({ account: "bob" })).rejects.toMatchObject({
+      code: "NETWORK",
+    });
+  } finally {
+    vi.useRealTimers();
+    await flags.dispose();
+    await client.close();
+  }
+});
+
 test("a retry right after a failure is answered before a short timeout", async () => {
   vi.stubGlobal(
     "fetch",
@@ -383,7 +453,7 @@ test("a retry right after a failure is answered before a short timeout", async (
     await flags.start({ context: { account: "alice" } });
     await client.setConnectionMode("offline");
 
-    for (let attempt = 0; attempt < 2; attempt += 1) {
+    for (let attempt = 0; attempt < 3; attempt += 1) {
       await expect(flags.context({ account: "bob" })).rejects.toMatchObject({
         code: "NETWORK",
       });

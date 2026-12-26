@@ -55,6 +55,7 @@ export const growthbook = <C>({
             });
           }
 
+          pause.clear();
           owner = key;
         },
         read: ({ flags }) => {
