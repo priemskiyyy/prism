@@ -94,7 +94,7 @@ Derive selections with `computed`. Values keep their references while they are e
 
 Handles work without the provider: `useFlag(flags.flag("composer"))`, or `useFlag(() => props.handle)`.
 
-`useFlags()` returns a computed ref of every flag, keyed by its declaration key: `const flags = useFlags()`, then `flags.value.composer` in script or `flags.composer` in the template. It changes when any flag changes, so prefer `useFlag` in components that read one or two flags.
+`useFlags()` returns a computed ref of every flag, keyed by its declaration key: `const flags = useFlags()`, then `flags.value.composer` in script or `flags.composer` in the template. It changes when any flag changes, so prefer `useFlag` in components that read one or two flags. A watcher with `flush: "sync"` over several flags needs `useFlags()`: otherwise it runs between two of them, and for a moment pairs one flag of the new context with one of the old.
 
 ## Status and the instance
 

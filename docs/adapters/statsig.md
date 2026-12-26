@@ -50,7 +50,7 @@ Each parameter is its own flag with its own schema, so an experiment with three 
 
 ## How it works
 
-- **Identify.** Each new context calls `updateUserAsync`, which fetches values for that user.
+- **Identify.** Each new context calls `updateUserAsync`, which fetches values for that user. When that fetch fails, the read fails with `NETWORK` and the next read retries. Without a network, Statsig falls back to the values it cached for the same `userID` and `customIDs`; the adapter takes them unless it knows that they were fetched for other attributes. Put a workspace that decides about flags into `customIDs`, so Statsig caches each workspace on its own.
 - **Read.** Every resource is read with `disableExposureLog`, so reads log no exposures.
 - **Changes.** `values_updated` events refresh the runtime.
 

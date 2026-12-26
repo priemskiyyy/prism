@@ -47,7 +47,8 @@ export const flags = new Prism({
 ## How it works
 
 - **Identify.** Each new context sets its attributes with `setAttributes`.
-- **Read.** Every declared key is evaluated with `evalFeature`. A feature GrowthBook does not know gets the `missing` resolution. When the user is in an experiment, its variation key becomes the flag's `variant`.
+- **Remote evaluation.** With `remoteEval`, GrowthBook evaluates the features for each new context on a server. When that fails, the read fails with `NETWORK` instead of serving the previous context's features, and the next read retries. Leave `streaming` off with `remoteEval`: `@growthbook/growthbook` 1.7 installs an evaluation that a stream event started for the previous user even after the switch, and the adapter cannot tell whose it is.
+- **Read.** Every declared key is evaluated with `evalFeature`. A feature GrowthBook does not know, and one a prerequisite blocks, get the `missing` resolution. When the user is in an experiment, its variation key becomes the flag's `variant`.
 - **Changes.** GrowthBook reports new payloads through a single renderer slot. The adapter leaves that slot to you, because `@growthbook/growthbook-react` uses it as well. Set it in `updates`, as above. When the React SDK owns the renderer, call `flags.refresh()` wherever you apply a payload instead.
 
 ## Exposures
