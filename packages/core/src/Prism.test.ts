@@ -1313,6 +1313,35 @@ describe("adapter identity", () => {
     expect(adapter.controller.disposals).toBe(1);
     expect(adapter.controller.reads).toHaveLength(0);
   });
+
+  test("an identify that lands after its read timed out is read at once", async () => {
+    vi.useFakeTimers();
+
+    const adapter = createMockAdapter<{ user: string }>({
+      evaluate: ({ context }) => evaluations({ enabled: context.user === "a" }),
+      manualIdentifies: true,
+    });
+
+    const flags = new Prism({
+      adapter,
+      flags: { enabled: flag(z.boolean(), { fallback: false }) },
+      timeout: 100,
+    });
+
+    const startup = flags.start({ context: { user: "a" } });
+    const failure = expect(startup).rejects.toMatchObject({ code: "TIMEOUT" });
+
+    await vi.advanceTimersByTimeAsync(100);
+    await failure;
+    expect(flags.status.get().state).toBe("error");
+    identifyAt(adapter.controller, 0).resolve();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(flags.flag("enabled").get()).toBe(true);
+    expect(flags.status.get()).toEqual({ state: "ready", refreshing: false });
+    expect(adapter.controller.identifies).toHaveLength(1);
+    expect(adapter.controller.reads).toHaveLength(1);
+    await flags.dispose();
+  });
 });
 
 describe("misbehaving external code", () => {

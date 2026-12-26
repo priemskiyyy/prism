@@ -51,7 +51,7 @@ Your own API client decides which of `NETWORK`, `AUTHENTICATION`, `FORBIDDEN`, `
 
 ## Timeouts
 
-A read that takes longer than `timeout` milliseconds, 10 000 by default, fails with `TIMEOUT` and its signal is aborted. The runtime stops waiting even when an adapter ignores the signal, so a hung request cannot keep the status in `loading` forever.
+A read that takes longer than `timeout` milliseconds, 10 000 by default, fails with `TIMEOUT` and its signal is aborted. The runtime stops waiting even when an adapter ignores the signal, so a hung request cannot keep the status in `loading` forever. When the time runs out while the provider is still switching to the context, the flags are read as soon as the switch is done.
 
 ```ts
 import { Prism } from "@priemskiyyy/prism";
