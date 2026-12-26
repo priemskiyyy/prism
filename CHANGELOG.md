@@ -10,6 +10,7 @@
 - A listener that subscribes to `values` during a batch does not hear that batch again.
 - A value with a property named `toJSON` keeps its reference while it is equal.
 - A `timeout` between 0 and 1 is refused, as the documentation says.
+- `@priemskiyyy/prism/testing` accepts Vitest 5. `npm install` beside it used to fail.
 - `testFlagAdapter` checks that `read` rejects after disposal. An adapter whose `identify` rejects and whose `read` still answers passed before and fails now.
 
 ## @priemskiyyy/prism-solid - Unreleased

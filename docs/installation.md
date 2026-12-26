@@ -23,7 +23,7 @@ All packages are ESM only and ship their own type declarations.
 | Node.js    | 22.18 or newer when the runtime runs on a server or in tests |
 | Bundler    | Any ESM bundler: Vite, Metro, webpack, Rollup, esbuild       |
 
-The core has no dependencies. The `@priemskiyyy/prism/testing` entry needs Vitest 4 as a peer, and nothing else imports it.
+The core has no dependencies. The `@priemskiyyy/prism/testing` entry needs Vitest 4 or 5 as a peer, and nothing else imports it.
 
 ## Core
 
