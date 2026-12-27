@@ -91,26 +91,26 @@
       ]
     },
     "skill:packages/core/skills/prism-runtime/SKILL.md": {
-      "fingerprint": "be9a02dec67659cf311b0631b5f35af2abe3dffa4a4087526b67f20f92c467f3",
+      "fingerprint": "1f773bef7498cf67eca459f3209a109e2f05ccd67f76e4c9415130ca208e2eba",
       "snapshot": {
-        "docs/context.md": "ab5e8f9527794d34591e56f7fc260f70fd41d42a79ea3a953ce1023b1882e519",
+        "docs/context.md": "59d33f39d041e771cd61d1bbeca128b6f7087d085656c686ec99410062ced5e6",
         "docs/details.md": "e428bc694d8c396e8b654ef33ac106a0b825d595aef1ae653bfd070e65747556",
-        "docs/errors.md": "dc7211e605418b94e436ccef9894a2a196347e46ee3f18d8d4a8100bb22e3067",
+        "docs/errors.md": "b7ca2f5f0976f63480e3057dea90727b30dc318a50494d08c346fb76fc594d3a",
         "docs/overrides.md": "1fb0917ee3c540b6e2766474155d5f58d231dcb15b414b333e4fc1faac45dcc8",
-        "docs/runtime.md": "211870cd82152ae0e93336ae86877667494b8a3fd4f7c34185e5bd2139800f73",
+        "docs/runtime.md": "951fd9fc91951a65568141423879bd4b74f0b870e6b0291ca09f23cd11c397f3",
         "docs/server-rendering.md": "cdfaeb2e9ee0d64364f41b8c50959998a91862ecf928193a90d63201233dfeb6",
         "docs/updates.md": "e1bb196560222b1b9236020cacfc4a469cdb21eeb8192822a58e1c9db7f4421a",
-        "packages/core/skills/prism-runtime/SKILL.md": "1766e1871c2a1c5672b335acf29ffddaf3a9fc8089f9fd977adc7ea1159ce71a",
-        "packages/core/skills/prism-runtime/references/errors.md": "19efb299548258a8310894cdd3b23bf3578299847b48230007a0dfe6f2701326",
+        "packages/core/skills/prism-runtime/SKILL.md": "8c3d072e4701e8855197147d3f81d18bd982c47ea95dc315e525a82f7585b2b9",
+        "packages/core/skills/prism-runtime/references/errors.md": "8d62945c91773db172b831a1368a55ab1cf5b535cd320d41e32e2ab76f21992b",
         "packages/core/skills/prism-runtime/references/live-updates.md": "420b3ea9a750b51f340d4aed529208422d3217383d98355eaab176797d2b7b20",
         "packages/core/skills/prism-runtime/references/server-rendering.md": "b0fa5e1f2cff5a07580301341338a60c275166dc6f6985a01ea6faa1fd448637",
-        "packages/core/src/Prism.ts": "d96537c11d6965ef5bbbc58681f1df656af0cf294224ac23b77534d06892645b"
+        "packages/core/src/Prism.ts": "acaa3b5a75a7a69c3aa1ad48ec3dc3cd0e7a79eb2d4e6e9d1210cea1a6734397"
       },
-      "head": "262cec84aed01e31a3a92f2946a7fcb02ada5591",
-      "outcome": "no-change",
-      "reason": "The adapters for LaunchDarkly React Native, Statsig and GrowthBook keep what worked before. No skill describes these cases.",
+      "head": "4124d57ba943315838def3d13611d74695bf887c",
+      "outcome": "updated",
+      "reason": "It says how long dispose waits for a switch that is never answered, and its reference on errors says what a start does when the adapter cannot open",
       "evidence": [
-        "Changed: packages/core/src/Prism.ts at 262cec84aed01e31a3a92f2946a7fcb02ada5591"
+        "Changed: packages/core/src/Prism.ts at 4124d57ba943315838def3d13611d74695bf887c"
       ]
     },
     "skill:packages/core/skills/test-flags/SKILL.md": {
@@ -130,20 +130,20 @@
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
-      "fingerprint": "02a569a0b5efbc980410bf22a61612fb046c202e7df14110604099413aed6ef2",
+      "fingerprint": "6b235ea1be2f921095edc78d58cfcf2e4849d51272234a998b739a04e2a8b804",
       "snapshot": {
-        "docs/writing-an-adapter.md": "bbb37895d27075dd40c0ddae2a828fb1c90d98f2267269cda24ea09c28c0451f",
+        "docs/writing-an-adapter.md": "27d2a181cb73fd1ba1c189904333daee8b73647f10e9dd4ae31a218a59209715",
         "packages/adapters/launchdarkly-web/src/launchdarkly.ts": "18989f6b49a5da3cf5e8abef05aaf8999a8d1fd0307f05e98c946f96bcb50481",
-        "packages/core/skills/write-adapter/SKILL.md": "f09dd01918388460c9b48a7dbccad617617b55066d4522a038561a49a3994f7f",
+        "packages/core/skills/write-adapter/SKILL.md": "1e86beffb20ef17df2b05483133472aa5e6415c6545a920073ad5f8d0488d824",
         "packages/core/src/createFlagAdapter.ts": "43d1cc05b5f327de75d06e259c366de71d76d152fd3871619281a4f23c0a2158",
         "packages/core/src/testing.ts": "30d5bb12a107dee63e97f510ab1c476eb79e27d58d7c1e18978e9b53e08387c3",
         "packages/core/src/types/FlagAdapter.ts": "52e085d610b20d44ba20c98d283b0e5ee7f6741986412c0a34b0fc6ddab7e65e"
       },
-      "head": "2f46918e0bd3c6814f2942a1f9723319f94ddf1b",
+      "head": "98ad98182ceff30bcd26851e508660eee135d07c",
       "outcome": "updated",
-      "reason": "write-adapter: an SDK can resolve a switch that failed. prism-runtime: a late identify is followed by a read. svelte-flags and vue-flags: how to read several flags together. The other skills were read beside the changed adapters and describe nothing that changed.",
+      "reason": "It says that dispose can come while an identify still runs, after the read timeout",
       "evidence": [
-        "Changed: docs/writing-an-adapter.md, packages/core/skills/write-adapter/SKILL.md at 2f46918e0bd3c6814f2942a1f9723319f94ddf1b"
+        "Changed: docs/writing-an-adapter.md, packages/core/skills/write-adapter/SKILL.md at 98ad98182ceff30bcd26851e508660eee135d07c"
       ]
     },
     "skill:packages/devtools/skills/flag-devtools/SKILL.md": {
@@ -223,7 +223,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "f7f7a0770dba2e51a439d9851b963de9ef67d8cc671747b8bc64125039ea06dd",
+      "fingerprint": "8502d2577e94f6db68f62d66d3a79ed2c0f18770831bffedb4b15e10de3a5805",
       "snapshot": {
         "_artifacts/domain_map.yaml": "ec4e4219c374b72a7034bcfc2ec24542b41a3537a56a659cf5ef2c5fc15404a8",
         "_artifacts/skill_spec.md": "a117b9587c0ec78bfb1eb1f24db76b6d78a02178a69aa3190e4ab24d85a1651c",
@@ -233,15 +233,15 @@
         "docs/adapters/launchdarkly.md": "ffcd5c912b28249070d1b34432cfa77b7b9bc371bebc56fcc37849db7b088f3e",
         "docs/adapters/memory.md": "8d23da2c4103a6e2d84b23da099a519a0df8dec7cbc25dfa5e9b383b222edb9e",
         "docs/adapters/posthog.md": "816e4e48ff5c0fff82625e7b0e55a0b7865a34ab97b900c4b6cd42eb00127790",
-        "docs/context.md": "ab5e8f9527794d34591e56f7fc260f70fd41d42a79ea3a953ce1023b1882e519",
+        "docs/context.md": "59d33f39d041e771cd61d1bbeca128b6f7087d085656c686ec99410062ced5e6",
         "docs/details.md": "e428bc694d8c396e8b654ef33ac106a0b825d595aef1ae653bfd070e65747556",
         "docs/devtools.md": "69325a8dde9b601bb5173f7714d5f092e12ba4fe21a8915be686618638daabe3",
-        "docs/errors.md": "dc7211e605418b94e436ccef9894a2a196347e46ee3f18d8d4a8100bb22e3067",
+        "docs/errors.md": "b7ca2f5f0976f63480e3057dea90727b30dc318a50494d08c346fb76fc594d3a",
         "docs/flags.md": "5299dcb1ea08ca32e5d26b1fb473c58aedae615733711008b9abf625853728fd",
         "docs/overrides.md": "1fb0917ee3c540b6e2766474155d5f58d231dcb15b414b333e4fc1faac45dcc8",
         "docs/react-native.md": "38e5c955b4e0b2f61f41d151389057dd95ab9847bff62fa0fd6e749a9c83fec0",
         "docs/react.md": "378b81fa161e9a1fbf6d5db4b593ed1c69886f911e0c6da2ad4b98bee58372ad",
-        "docs/runtime.md": "211870cd82152ae0e93336ae86877667494b8a3fd4f7c34185e5bd2139800f73",
+        "docs/runtime.md": "951fd9fc91951a65568141423879bd4b74f0b870e6b0291ca09f23cd11c397f3",
         "docs/schemas.md": "618aa6497b2f05749ece7c67b182f1ee70132c79132d601b5640f8bf4e4ffd21",
         "docs/server-rendering.md": "cdfaeb2e9ee0d64364f41b8c50959998a91862ecf928193a90d63201233dfeb6",
         "docs/solid.md": "14df9c5a32ff39a31da6628cfc3154a174c8b85d5abd3f13e8562c0ee640b80b",
@@ -250,7 +250,7 @@
         "docs/typescript.md": "864630e6c5825ed13a8bcd957fd73e558676d86d7e961eb5538befd7320ea799",
         "docs/updates.md": "e1bb196560222b1b9236020cacfc4a469cdb21eeb8192822a58e1c9db7f4421a",
         "docs/vue.md": "93761311b596627b8af2280f3946f9f592231baaf0c4ec50306faf58e1148431",
-        "docs/writing-an-adapter.md": "bbb37895d27075dd40c0ddae2a828fb1c90d98f2267269cda24ea09c28c0451f",
+        "docs/writing-an-adapter.md": "27d2a181cb73fd1ba1c189904333daee8b73647f10e9dd4ae31a218a59209715",
         "packages/adapters/http/skills/http-adapter/SKILL.md": "fde37e5fe0955fafab8c483d393ad3bc8bcd4e1efec115a1ef753ec54312f5a7",
         "packages/adapters/http/src/http.ts": "4918bff4b69082197a96ca872fbf85e70d15a4dbb90736cd7d5557dc16ae1d4c",
         "packages/adapters/launchdarkly-web/skills/launchdarkly-adapter/SKILL.md": "f5c6d7811f44d34e30e45eba422f416a30f600f6a86c24408d5bb5a23c807615",
@@ -262,13 +262,13 @@
         "packages/check/src/index.ts": "6d4f4a9c421faa8c3c85edc4601d755cfbe1b705a15bd5c9364636ac2c361617",
         "packages/core/skills/declare-flags/SKILL.md": "1c90b6fdc224dc0145fe5c403fa9e743debabda88b2d84c3dbabef92174b5f02",
         "packages/core/skills/migrate-to-prism/SKILL.md": "d9d4e018c11e9c4c6455eccd2cd907b37eeffdc0e58f6d9d92067d0f74819388",
-        "packages/core/skills/prism-runtime/SKILL.md": "1766e1871c2a1c5672b335acf29ffddaf3a9fc8089f9fd977adc7ea1159ce71a",
-        "packages/core/skills/prism-runtime/references/errors.md": "19efb299548258a8310894cdd3b23bf3578299847b48230007a0dfe6f2701326",
+        "packages/core/skills/prism-runtime/SKILL.md": "8c3d072e4701e8855197147d3f81d18bd982c47ea95dc315e525a82f7585b2b9",
+        "packages/core/skills/prism-runtime/references/errors.md": "8d62945c91773db172b831a1368a55ab1cf5b535cd320d41e32e2ab76f21992b",
         "packages/core/skills/prism-runtime/references/live-updates.md": "420b3ea9a750b51f340d4aed529208422d3217383d98355eaab176797d2b7b20",
         "packages/core/skills/prism-runtime/references/server-rendering.md": "b0fa5e1f2cff5a07580301341338a60c275166dc6f6985a01ea6faa1fd448637",
         "packages/core/skills/test-flags/SKILL.md": "0c387205bc8a08c86fef4cc2f8ca27a6f80602829cca3f3482b8f59b8f0c0257",
-        "packages/core/skills/write-adapter/SKILL.md": "f09dd01918388460c9b48a7dbccad617617b55066d4522a038561a49a3994f7f",
-        "packages/core/src/Prism.ts": "d96537c11d6965ef5bbbc58681f1df656af0cf294224ac23b77534d06892645b",
+        "packages/core/skills/write-adapter/SKILL.md": "1e86beffb20ef17df2b05483133472aa5e6415c6545a920073ad5f8d0488d824",
+        "packages/core/src/Prism.ts": "acaa3b5a75a7a69c3aa1ad48ec3dc3cd0e7a79eb2d4e6e9d1210cea1a6734397",
         "packages/core/src/createFlagAdapter.ts": "43d1cc05b5f327de75d06e259c366de71d76d152fd3871619281a4f23c0a2158",
         "packages/core/src/flag.ts": "46bd8ef17cd445c1c34336421d94deaf11bc3b490137bd00d20c5fe9f862045c",
         "packages/core/src/mock.ts": "5f51a7570384116c7b1a9a2e64dd2f11af5d63d65edf141fcadfbff10d8e7053",
@@ -290,11 +290,11 @@
         "packages/vue/skills/vue-flags/SKILL.md": "b551e01b852a18b152a4bdd5315c443faf23efb333147f04d174519691f7ab42",
         "packages/vue/src/index.ts": "4c7c2ec8268f62a32e045cc3578c9aee2cd79a8791829f688d6210509a720cf6"
       },
-      "head": "37c35f7f861f61df31c6665495f30ab50927451e",
+      "head": "4124d57ba943315838def3d13611d74695bf887c",
       "outcome": "no-change",
-      "reason": "A first retry of a failed switch does not wait, and later ones are a quarter of a second apart. No skill describes retries.",
+      "reason": "The sources and the tasks of the skills are the same",
       "evidence": [
-        "Changed: docs/adapters/launchdarkly.md at 37c35f7f861f61df31c6665495f30ab50927451e"
+        "Changed: packages/core/src/Prism.ts at 4124d57ba943315838def3d13611d74695bf887c"
       ]
     },
     "source:CONTRIBUTING.md": {
@@ -370,15 +370,15 @@
       ]
     },
     "source:docs/adapters/unleash.md": {
-      "fingerprint": "4b544deaed4edc0fc5e77c80d7b9915a793687c1c799122289b11d80955d38f2",
+      "fingerprint": "bec681503027a2eed8244fa6574a8fbbf335655ad948db452fd9c9a3abecf1ad",
       "snapshot": {
-        "docs/adapters/unleash.md": "b5d78187e90596d9b16dd60965c1198691a3117379e7a5463e4ff54297d7410d"
+        "docs/adapters/unleash.md": "630ed3dc733154bfe3372aab50939636fe857fb9904fcf0e9538aed004a609bc"
       },
-      "head": "2f46918e0bd3c6814f2942a1f9723319f94ddf1b",
-      "outcome": "updated",
-      "reason": "write-adapter: an SDK can resolve a switch that failed. prism-runtime: a late identify is followed by a read. svelte-flags and vue-flags: how to read several flags together. The other skills were read beside the changed adapters and describe nothing that changed.",
+      "head": "98ad98182ceff30bcd26851e508660eee135d07c",
+      "outcome": "no-change",
+      "reason": "The same correction as in the skills, or a sentence that no skill repeats",
       "evidence": [
-        "Changed: docs/adapters/unleash.md at 2f46918e0bd3c6814f2942a1f9723319f94ddf1b"
+        "Changed: docs/adapters/unleash.md at 98ad98182ceff30bcd26851e508660eee135d07c"
       ]
     },
     "source:docs/api.md": {
@@ -682,15 +682,15 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "572c71dcf77f05b294524b144e79234fd86c7c5b189b720a225dd5bc22109b22",
+      "fingerprint": "fe21898c42e288025b311be21e11777a392266063843928770db0dc527fbb22a",
       "snapshot": {
-        "CHANGELOG.md": "bdea0ed8528d40896fb86f6abdc195fac9c892d0340031bd76d7d022efc9ac30"
+        "CHANGELOG.md": "9a1c0b2368ce9c18260afba116cbc7a83a23efa6c0429dbb5164227141adbaaa"
       },
-      "head": "e411b28aad9c31a9f1059f591ef5752fb76ceba7",
+      "head": "98ad98182ceff30bcd26851e508660eee135d07c",
       "outcome": "no-change",
-      "reason": "The conformance suite accepts Vitest 5 too. No skill names a version of Vitest.",
+      "reason": "For the repository only, no skill speaks about it",
       "evidence": [
-        "Changed: CHANGELOG.md at e411b28aad9c31a9f1059f591ef5752fb76ceba7"
+        "Changed: CHANGELOG.md at 98ad98182ceff30bcd26851e508660eee135d07c"
       ]
     },
     "source:docs/installation.md": {
@@ -2626,15 +2626,15 @@
       ]
     },
     "source:packages/core/src/Prism.test.ts": {
-      "fingerprint": "f515e336f0c477a8292ffff14ed40b6b04bf34219e656fd728587c2ff6e49cb3",
+      "fingerprint": "b5e5e95d8fffc477b2f5996c70e03fba5075de2169aa772ed88c6a77120f7857",
       "snapshot": {
-        "packages/core/src/Prism.test.ts": "40a0c28cd4cdd160fa9e51fbab80beb1ba7d4dc8d8b495f3387ad80f290db495"
+        "packages/core/src/Prism.test.ts": "8c8494cc51be30a5eb0664e1d42286e7c5f593bd9533a9ccba9f17a3bd3236cd"
       },
-      "head": "262cec84aed01e31a3a92f2946a7fcb02ada5591",
+      "head": "98ad98182ceff30bcd26851e508660eee135d07c",
       "outcome": "no-change",
-      "reason": "The adapters for LaunchDarkly React Native, Statsig and GrowthBook keep what worked before. No skill describes these cases.",
+      "reason": "For the repository only, no skill speaks about it",
       "evidence": [
-        "Changed: packages/core/src/Prism.test.ts at 262cec84aed01e31a3a92f2946a7fcb02ada5591"
+        "Changed: packages/core/src/Prism.test.ts at 98ad98182ceff30bcd26851e508660eee135d07c"
       ]
     },
     "source:packages/core/src/createFlagAdapter.test.ts": {
@@ -2662,15 +2662,15 @@
       ]
     },
     "source:packages/core/src/internal/Connection.ts": {
-      "fingerprint": "753799b2980c3e30a17926b239408c70ce894c7369dc00d74172e61f2b08ba2e",
+      "fingerprint": "44089b9423fd4fbbf7dbf95baa1c0c9f04f8aa9ac25cc20159e1f3d5b52952cc",
       "snapshot": {
-        "packages/core/src/internal/Connection.ts": "c4b4573d10944ef64466a2f75286c65cb139e69a30e41f84ade3bd29b8efed7f"
+        "packages/core/src/internal/Connection.ts": "52e544a8c63e46b5dae2de0c644034c7bb2c0916f601f2cc9bacd3f6d6c47ff6"
       },
-      "head": "2f46918e0bd3c6814f2942a1f9723319f94ddf1b",
-      "outcome": "updated",
-      "reason": "write-adapter: an SDK can resolve a switch that failed. prism-runtime: a late identify is followed by a read. svelte-flags and vue-flags: how to read several flags together. The other skills were read beside the changed adapters and describe nothing that changed.",
+      "head": "98ad98182ceff30bcd26851e508660eee135d07c",
+      "outcome": "no-change",
+      "reason": "Inside the core; what can be seen of it is in prism-runtime and write-adapter",
       "evidence": [
-        "Changed: packages/core/src/internal/Connection.ts at 2f46918e0bd3c6814f2942a1f9723319f94ddf1b"
+        "Changed: packages/core/src/internal/Connection.ts at 98ad98182ceff30bcd26851e508660eee135d07c"
       ]
     },
     "source:packages/core/src/internal/FlagRecord.ts": {
@@ -3526,15 +3526,15 @@
       ]
     },
     "source:docs/verification.md": {
-      "fingerprint": "73134c96a97ab233064941449ac928e9ebf76459bbb8d2ce3ad57475cabf8a0a",
+      "fingerprint": "ee5c4ce109c502f0ea23f181eeca344272a8f0ecfb3c4afbec78c6559089c5d2",
       "snapshot": {
-        "docs/verification.md": "8d8422c98ddea387351451480f87037cf3544a20226e2aed2a8ae7c70d961ad5"
+        "docs/verification.md": "e993f6e256c4fdff95a49f4f10a810ecbdcfa09372436155e8cfb262a7bf9b4b"
       },
-      "head": "e411b28aad9c31a9f1059f591ef5752fb76ceba7",
+      "head": "98ad98182ceff30bcd26851e508660eee135d07c",
       "outcome": "no-change",
-      "reason": "The conformance suite accepts Vitest 5 too. No skill names a version of Vitest.",
+      "reason": "The same correction as in the skills, or a sentence that no skill repeats",
       "evidence": [
-        "Changed: docs/verification.md at e411b28aad9c31a9f1059f591ef5752fb76ceba7"
+        "Changed: docs/verification.md at 98ad98182ceff30bcd26851e508660eee135d07c"
       ]
     },
     "source:evals/README.md": {
@@ -3706,15 +3706,15 @@
       ]
     },
     "source:packages/core/src/laws/person.oracle.property.test.ts": {
-      "fingerprint": "77677231ed5b64ff44854f0aa6a3fa3463ef4e1801dc6b287b9dec7411bfa78b",
+      "fingerprint": "ea7011810b1650e15737dd0621421e7432a390f9ad33e0b63b657bf5957617f4",
       "snapshot": {
-        "packages/core/src/laws/person.oracle.property.test.ts": "efd86d67143614ffcc740538d95aa7f0f55f6bbdc80e6a7b1090c779ad98901e"
+        "packages/core/src/laws/person.oracle.property.test.ts": "8f7e1ab43c9c5bd4d54004638620fabfda0a0b9361977a2b016228615694fc29"
       },
-      "head": "39d65534d598eecd381e0eb68bbcda2bbb8d9cd6",
+      "head": "98ad98182ceff30bcd26851e508660eee135d07c",
       "outcome": "no-change",
-      "reason": "Tests, laws, planted mistakes, an eval and a page about what is verified. Nothing that a skill describes changed.",
+      "reason": "For the repository only, no skill speaks about it",
       "evidence": [
-        "Changed: packages/core/src/laws/person.oracle.property.test.ts at 39d65534d598eecd381e0eb68bbcda2bbb8d9cd6"
+        "Changed: packages/core/src/laws/person.oracle.property.test.ts at 98ad98182ceff30bcd26851e508660eee135d07c"
       ]
     },
     "source:packages/core/src/laws/playStory.ts": {
@@ -3730,27 +3730,27 @@
       ]
     },
     "source:packages/core/src/laws/races.tear.ts": {
-      "fingerprint": "6a7c2a44a2160aa2c1db49735b345c3913803912aac63bf1c9f27138bd58e7c4",
+      "fingerprint": "1b5505d748977746580641c072d4aa074b2c522832ed5be9311ac061c7e9ade5",
       "snapshot": {
-        "packages/core/src/laws/races.tear.ts": "abe3296b392c14c2e23bd79fb2c89ed3e3dfe97d609c328227748ed745638f8a"
+        "packages/core/src/laws/races.tear.ts": "9615a5d99629ff74d5b617c4e8009511d4844d84adff4af4d6be6dd56ee97d56"
       },
-      "head": "39d65534d598eecd381e0eb68bbcda2bbb8d9cd6",
+      "head": "4124d57ba943315838def3d13611d74695bf887c",
       "outcome": "no-change",
-      "reason": "Tests, laws, planted mistakes, an eval and a page about what is verified. Nothing that a skill describes changed.",
+      "reason": "For the repository only, no skill speaks about it",
       "evidence": [
-        "Changed: packages/core/src/laws/races.tear.ts at 39d65534d598eecd381e0eb68bbcda2bbb8d9cd6"
+        "Changed: packages/core/src/laws/races.tear.ts at 4124d57ba943315838def3d13611d74695bf887c"
       ]
     },
     "source:packages/core/src/laws/truth/foldStory.ts": {
-      "fingerprint": "b27e98297170c41779e5fdd768189ed58853faa10cefc08bfde548fee1823d9a",
+      "fingerprint": "38c9ce23ad8731f60a5276455bd65bcbb66cd5a38284804af2c1977968327186",
       "snapshot": {
-        "packages/core/src/laws/truth/foldStory.ts": "e271d4ab110eb1a6eccc713e01e24d752a60b6654ee80ca7a51024cc329a2303"
+        "packages/core/src/laws/truth/foldStory.ts": "1b92de6b6077d60d77198ede0aaf5ffda6e738d678453c01ffc80e2027da0b03"
       },
-      "head": "39d65534d598eecd381e0eb68bbcda2bbb8d9cd6",
+      "head": "98ad98182ceff30bcd26851e508660eee135d07c",
       "outcome": "no-change",
-      "reason": "Tests, laws, planted mistakes, an eval and a page about what is verified. Nothing that a skill describes changed.",
+      "reason": "For the repository only, no skill speaks about it",
       "evidence": [
-        "Changed: packages/core/src/laws/truth/foldStory.ts at 39d65534d598eecd381e0eb68bbcda2bbb8d9cd6"
+        "Changed: packages/core/src/laws/truth/foldStory.ts at 98ad98182ceff30bcd26851e508660eee135d07c"
       ]
     },
     "source:packages/core/src/laws/types/Moment.ts": {
@@ -3790,15 +3790,15 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "baf94ae5e294e964ed239ccfbd0d342d670572633e28204f43e9486cfa3af9ac",
+      "fingerprint": "1ce1d41e2489adbc842f224a3a1439152e69c7a33481903c35b1ada83eff3e72",
       "snapshot": {
-        "scripts/mutants.mjs": "39bded7f2bb26089ada65f4d8991330fd39b2af0546888d21e3fe347a791fd4c"
+        "scripts/mutants.mjs": "d42fba32178ec6057e5aff97f19b2c63f45a8a6e3f2d5d9322534a35b1f3568f"
       },
-      "head": "37c35f7f861f61df31c6665495f30ab50927451e",
+      "head": "4124d57ba943315838def3d13611d74695bf887c",
       "outcome": "no-change",
-      "reason": "A first retry of a failed switch does not wait, and later ones are a quarter of a second apart. No skill describes retries.",
+      "reason": "For the repository only, no skill speaks about it",
       "evidence": [
-        "Changed: scripts/mutants.mjs at 37c35f7f861f61df31c6665495f30ab50927451e"
+        "Changed: scripts/mutants.mjs at 4124d57ba943315838def3d13611d74695bf887c"
       ]
     },
     "source:scripts/mutate.config.mjs": {

@@ -6,6 +6,8 @@
 - An identify that lands after its read ran out of time is followed by a read. The flags used to stay on their fallbacks until something else asked.
 - A schema that throws refuses its value with `VALIDATION`, also in `override`. The raw error used to come through.
 - `start` rejects with `DISPOSED` when the runtime is disposed while the adapter opens. The runtime used to come back to life.
+- `dispose()` waits for a context switch that the provider never answers no longer than `timeout`. It used to wait for ever.
+- An adapter whose `open` throws fails `start` with a `PrismError` that has the original as its `cause`, as the documentation says. The raw error used to come through.
 - `dispose()` from inside an abort listener returns the same promise and releases the adapter once. A listener that hears `disposed` can no longer install an override, and an override that is released afterwards changes nothing.
 - A listener that subscribes to `values` during a batch does not hear that batch again.
 - A value with a property named `toJSON` keeps its reference while it is equal.

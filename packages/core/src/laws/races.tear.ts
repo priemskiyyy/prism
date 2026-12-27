@@ -139,6 +139,7 @@ const createApp = () => {
   let person = 0;
   let isForced = false;
   let isDisposed = false;
+  let disposedAt = 0;
   let isLate = false;
   let releases = 0;
   let subscriptions = 0;
@@ -158,7 +159,10 @@ const createApp = () => {
           dispose: () => {
             releases += 1;
 
-            if (provider.observe().isSwitching) {
+            if (
+              provider.observe().isSwitching &&
+              time.now - disposedAt < TIMEOUT
+            ) {
               problems.add("it was released halfway through a switch");
             }
 
@@ -229,6 +233,10 @@ const createApp = () => {
       follow("context", prism.context({ id: next, person }));
     },
     dispose: () => {
+      if (!isDisposed) {
+        disposedAt = time.now;
+      }
+
       isDisposed = true;
       follow("dispose", prism.dispose());
     },
@@ -299,6 +307,7 @@ const createApp = () => {
       subscriptions,
       releases,
       isDisposed,
+      endedFor: isDisposed ? time.now - disposedAt : 0,
       isForced,
       isLate,
       now: time.now,
@@ -352,6 +361,7 @@ export default test<Act, undefined, { application: typeof application }>({
     "a switch failed": 5,
     "a switch worked after nobody waited": 2,
     "it ended halfway through a switch": 1,
+    "the end stopped waiting for a switch": 1,
   },
   choices: () => CHOICES,
   act: ({ hosts }, act) => {
@@ -380,10 +390,14 @@ export default test<Act, undefined, { application: typeof application }>({
       world.collect("it ended halfway through a switch");
     }
 
+    if (seen.isSwitching && seen.endedFor >= TIMEOUT) {
+      world.collect("the end stopped waiting for a switch");
+    }
+
     expect(seen.problems, "nobody sees what is somebody else's").toEqual([]);
     assert(seen.overlaps === 0, "the provider is switched once at a time");
 
-    const { waiting, isDisposed, isSwitching, now } = seen;
+    const { waiting, isDisposed, isSwitching, endedFor, now } = seen;
     const others = waiting.filter(({ op }) => op !== "dispose");
 
     // One read can run already, and then the next one has its own time.
@@ -397,16 +411,19 @@ export default test<Act, undefined, { application: typeof application }>({
     );
     assert(others.length === 0 || seen.timers > 0, "something ends what waits");
     assert(!isDisposed || others.length === 0, "the end settles everything");
+
+    const isHeld = isSwitching && endedFor < TIMEOUT;
+
     assert(
-      isSwitching || waiting.length === others.length,
-      "the end waits for nothing but a switch",
+      isHeld || waiting.length === others.length,
+      "the end waits for nothing but a switch, and not for ever",
     );
     expect(seen.live, "one subscription lives, of the person of now").toEqual(
       isDisposed ? [] : [seen.person],
     );
     assert(
-      seen.releases === Number(isDisposed && !isSwitching),
-      "the adapter is released once, after the last switch",
+      seen.releases === Number(isDisposed && !isHeld),
+      "the adapter is released once, after the last switch or a timeout",
     );
   },
 });

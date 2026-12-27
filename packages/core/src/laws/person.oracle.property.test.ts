@@ -34,7 +34,8 @@ const LAWS = {
   asked:
     "the provider is switched to each person before it is read for them, one thing at a time",
   heard: "a listener hears of each change once, after the whole batch is there",
-  released: "the adapter is released once, and never halfway through a switch",
+  released:
+    "the adapter is released once: after the last switch, or a timeout after the end when the provider never answers it",
 };
 
 const HISTORY_LENGTH = 24;
@@ -243,8 +244,7 @@ oracleProperty({
     statement: `${Object.values(LAWS).join(". ")}.`,
     authority:
       "docs/context.md, docs/runtime.md, docs/overrides.md, docs/details.md and docs/errors.md",
-    limits:
-      "One thing happens after the other. What happens to a switch that waits behind another one when the runtime is disposed is not in the docs: it is finished, as it is today.",
+    limits: "One thing happens after the other.",
   },
   owns: [
     "src/Prism.ts",
@@ -311,6 +311,19 @@ oracleProperty({
           { op: "override", value: "forced" },
           bob,
           { op: "release", which: "last" },
+        ),
+      },
+      {
+        name: "the provider never answers, and the end comes",
+        enters: ["gone with its waiters", "released"],
+        build: append(
+          start,
+          bob,
+          { op: "dispose" },
+          { op: "wait", ms: TIMEOUT - 1 },
+          { op: "wait", ms: 1 },
+          switched,
+          { op: "wait", ms: TIMEOUT },
         ),
       },
       {

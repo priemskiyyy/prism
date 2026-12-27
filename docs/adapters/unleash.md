@@ -57,6 +57,7 @@ A toggle Unleash does not return, and a `variant` or `payload` selection without
 ## How it works
 
 - **Identify.** Each new context is applied with `updateContext`, which fetches the toggles for it. When that fetch fails, the read fails with `NETWORK` instead of serving the previous context's toggles, and the next read retries. A poll can take the place of that fetch, and Unleash does not report it, so a switch that brought nothing new is fetched once more.
+- **Without polling.** A client made with `disableRefresh` whose first fetch fails never fetches again by itself, and lets every change of the context wait. The reads end with `TIMEOUT`. Call `client.start()` again when the network is back, or leave polling on.
 - **Read.** A read takes `getAllToggles()` once and resolves every resource from it.
 - **Changes.** The client's `update` event refreshes the runtime, on every poll that changed something.
 

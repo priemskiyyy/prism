@@ -102,7 +102,7 @@ Use this table when writing or reviewing each member of the session `open` retur
 | `invalidate()` | by you, when the provider reports a change  | Asks the core for a read; you never push values                                          |
 
 - The core never overlaps `identify` calls, and skips a context that was replaced while it waited.
-- The core waits for a pending identify before `read` and before `dispose`.
+- The core waits for a pending identify before `read` and before `dispose`. With `dispose` it waits no longer than the read timeout.
 - Read in the SDK's source what its switch does when it fails, is offline, times out or is overtaken by a poll. Many resolve anyway and go on serving the values of the user before, or ones they cached for the same id with other attributes. Look at the result, and throw `NETWORK` when the values are not for this context. Otherwise one user sees the flags of another with the status `ready`.
 - An SDK that takes the context on every evaluation, such as HTTP or OpenFeature server, returns immediately from `identify` or waits for its readiness.
 - `flags` is a list of `{ key, fallback }` with provider keys already applied.

@@ -54,6 +54,7 @@ export class Connection<C> {
   #next: Deferred<void> | undefined;
   #stopUpdates: Unsubscribe = noop;
   #closed = false;
+  #isReleased = false;
 
   constructor({
     session,
@@ -111,9 +112,11 @@ export class Connection<C> {
       invokeIsolated(this.#stopUpdates),
     );
 
-    const disposing = this.#identity
-      .catch(noop)
-      .then(() => this.#session.dispose());
+    const disposing = this.#waitForIdentity().then(() => {
+      this.#isReleased = true;
+
+      return this.#session.dispose();
+    });
 
     const { read, next } = this.#detachReads();
     const disposed = new PrismError({ code: "DISPOSED" });
@@ -126,6 +129,21 @@ export class Connection<C> {
     next?.reject(disposed);
 
     return Promise.all([stopping, disposing]).then(noop);
+  }
+
+  // A provider that never answers the switch would hold the session, and whoever awaits the disposal, for ever.
+  #waitForIdentity(): Promise<void> {
+    const { promise, resolve } = createDeferred<void>();
+    const timer = setTimeout(resolve, this.#timeout);
+
+    const settled = () => {
+      clearTimeout(timer);
+      resolve();
+    };
+
+    this.#identity.then(settled, settled);
+
+    return promise;
   }
 
   #joinActiveRead(): Promise<void> {
@@ -161,7 +179,7 @@ export class Connection<C> {
 
   #identify(context: C) {
     const identity = this.#identity.catch(noop).then(() => {
-      if (this.#context !== context) {
+      if (this.#isReleased || this.#context !== context) {
         return;
       }
 

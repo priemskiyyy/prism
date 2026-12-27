@@ -261,7 +261,7 @@ export const shutDown = async (closeClient: () => Promise<void>) => {
 };
 ```
 
-- Await `dispose()` before closing an SDK client the adapter uses.
+- Await `dispose()` before closing an SDK client the adapter uses. It ends after `timeout` at the latest when the provider never answers a context switch.
 - Components and providers never dispose the runtime.
 - After disposal, the commands reject with `DISPOSED`. That covers `start`, `context` and `refresh`.
 

@@ -22,7 +22,7 @@ export const inspect = (error: unknown) => {
 
 | Where                                        | What                                                                          |
 | -------------------------------------------- | ----------------------------------------------------------------------------- |
-| The promise of `start`, `context`, `refresh` | The error of the read it waited for                                           |
+| The promise of `start`, `context`, `refresh` | The error of the read it waited for, or of an adapter that could not open     |
 | `flags.status.get().error`                   | The error of the last failed read, while `state` is `error`                   |
 | `handle.details.get().error`                 | Why one flag holds its fallback, while its resolution is `error`              |
 | Thrown synchronously                         | Configuration and usage mistakes: bad definitions, `override` after `dispose` |
@@ -31,21 +31,21 @@ A read that fails as a whole puts the runtime in the `error` state and changes n
 
 ## Codes
 
-| Code                    | Raised by                                     | Means                                                                                                                        |
-| ----------------------- | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `INVALID_CONFIGURATION` | `flag`, `new Prism`, adapters                 | A fallback fails its schema, a schema is async, keys collide, a timeout is out of range, a provider resource is not declared |
-| `INVALID_CONTEXT`       | `start`, `context`, OpenFeature               | The context is not a plain JSON object, or the provider rejected it                                                          |
-| `NOT_STARTED`           | `context`, `refresh`                          | Called before `start`                                                                                                        |
-| `DISPOSED`              | Every command after `dispose`                 | The runtime was disposed                                                                                                     |
-| `TIMEOUT`               | The runtime, LaunchDarkly                     | A read took longer than `timeout`, or identify timed out                                                                     |
-| `NETWORK`               | Your API, Unleash                             | The provider could not be reached                                                                                            |
-| `AUTHENTICATION`        | Your API                                      | Credentials were missing or rejected                                                                                         |
-| `FORBIDDEN`             | Your API                                      | The credentials may not read these flags                                                                                     |
-| `RATE_LIMITED`          | Your API                                      | The provider asked to slow down                                                                                              |
-| `PROTOCOL`              | Your API                                      | The response was not in the expected shape                                                                                   |
-| `CONTEXT_CONFLICT`      | PostHog                                       | The SDK identifies a different user than the context                                                                         |
-| `EVALUATION_FAILED`     | Adapters, the runtime                         | The provider failed to evaluate; also what any unknown error becomes                                                         |
-| `VALIDATION`            | The runtime, `override`, OpenFeature, Unleash | A value failed its schema, or a payload could not be parsed                                                                  |
+| Code                    | Raised by                                                         | Means                                                                                                                        |
+| ----------------------- | ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `INVALID_CONFIGURATION` | `flag`, `new Prism`, adapters                                     | A fallback fails its schema, a schema is async, keys collide, a timeout is out of range, a provider resource is not declared |
+| `INVALID_CONTEXT`       | `start`, `context`, OpenFeature                                   | The context is an array or no object, or the provider rejected it                                                            |
+| `NOT_STARTED`           | `context`, `refresh`                                              | Called before `start`                                                                                                        |
+| `DISPOSED`              | Every command after `dispose`                                     | The runtime was disposed                                                                                                     |
+| `TIMEOUT`               | The runtime, LaunchDarkly                                         | A read took longer than `timeout`, or identify timed out                                                                     |
+| `NETWORK`               | Your API, Unleash                                                 | The provider could not be reached                                                                                            |
+| `AUTHENTICATION`        | Your API                                                          | Credentials were missing or rejected                                                                                         |
+| `FORBIDDEN`             | Your API                                                          | The credentials may not read these flags                                                                                     |
+| `RATE_LIMITED`          | Your API                                                          | The provider asked to slow down                                                                                              |
+| `PROTOCOL`              | Your API                                                          | The response was not in the expected shape                                                                                   |
+| `CONTEXT_CONFLICT`      | PostHog                                                           | The SDK identifies a different user than the context                                                                         |
+| `EVALUATION_FAILED`     | Adapters, the runtime                                             | The provider failed to evaluate; also what any unknown error becomes                                                         |
+| `VALIDATION`            | `start`, `context`, the runtime, `override`, OpenFeature, Unleash | A value failed its schema, a payload could not be parsed, or a context holds something that is not JSON                      |
 
 Your own API client decides which of `NETWORK`, `AUTHENTICATION`, `FORBIDDEN`, `RATE_LIMITED` and `PROTOCOL` it throws. An adapter that throws a `PrismError` keeps its code; anything else becomes `EVALUATION_FAILED` with the original as `cause`.
 

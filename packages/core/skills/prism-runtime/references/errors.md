@@ -1,6 +1,6 @@
 # Errors and recovery
 
-Every error from a read, an identify, a command or a schema is a `PrismError`. It carries a stable `code`, an optional flag `key` and the original failure as `cause`. Errors thrown by an adapter's own `open` or `dispose` propagate as thrown.
+Every error from a read, an identify, a command or a schema is a `PrismError`. It carries a stable `code`, an optional flag `key` and the original failure as `cause`. An adapter whose `open` throws fails `start` with `EVALUATION_FAILED`, unless it threw a `PrismError`, and the next `start` tries again. An error of an adapter's `dispose` propagates as thrown.
 
 ## Where errors appear
 

@@ -9,6 +9,25 @@ const adapter = "packages/core/src/createFlagAdapter.ts";
 
 // The mistakes that `pnpm test:mutation` plants, one at a time. Each fits exactly one place, and a fixed test has to notice it.
 export const mutants = [
+  // The end comes, whatever the provider does.
+  {
+    file: "packages/core/src/internal/Connection.ts",
+    find: "    const timer = setTimeout(resolve, this.#timeout);",
+    replace: "    const timer = setTimeout(() => {}, this.#timeout);",
+    describes: "a provider that never answers a switch holding the end",
+  },
+  {
+    file: "packages/core/src/internal/Connection.ts",
+    find: "this.#isReleased || this.#context !== context",
+    replace: "this.#context !== context",
+    describes: "a switch asked of an adapter that is gone",
+  },
+  {
+    file: "packages/core/src/Prism.ts",
+    find: '      throw toPrismError(cause, "EVALUATION_FAILED");',
+    replace: "      throw cause;",
+    describes: "an adapter that cannot open failing with its raw error",
+  },
   {
     describes: "a new person keeps the flags of the one before",
     file: connection,
@@ -43,8 +62,8 @@ export const mutants = [
   {
     describes: "somebody who is gone already is switched to",
     file: connection,
-    find: "      if (this.#context !== context) {\n        return;\n      }\n",
-    replace: "",
+    find: "if (this.#isReleased || this.#context !== context) {",
+    replace: "if (this.#isReleased) {",
   },
   {
     describes: "a switch that failed is not tried again",
@@ -152,8 +171,8 @@ export const mutants = [
   {
     describes: "the adapter is released halfway through a switch",
     file: connection,
-    find: "    const disposing = this.#identity\n",
-    replace: "    const disposing = Promise.resolve()\n",
+    find: "const disposing = this.#waitForIdentity().then(() => {",
+    replace: "const disposing = Promise.resolve().then(() => {",
   },
   {
     describes: "a listener hears of a batch that is half there",

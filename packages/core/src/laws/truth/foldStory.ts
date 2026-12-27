@@ -70,6 +70,7 @@ export const foldStory = (steps: Step[]): Moment[] => {
   let isOverdue = false;
   let next: Call[] | null = null;
   let released = 0;
+  let disposedAt = 0;
 
   const show = (): Values =>
     forced === null
@@ -111,6 +112,12 @@ export const foldStory = (steps: Step[]): Moment[] => {
     }
   };
 
+  /** The adapter is gone, and nothing is asked of it any more. */
+  const leave = () => {
+    released += 1;
+    isOpen = false;
+  };
+
   /** What the provider can be asked now: one identify at a time, and a read for whom it was switched to. */
   const ask = () => {
     if (!isOpen) {
@@ -136,7 +143,7 @@ export const foldStory = (steps: Step[]): Moment[] => {
 
     // The adapter is released once nothing is halfway: the last switch that was asked for is finished.
     if (phase === "disposed" && identified?.is !== "asked") {
-      released = 1;
+      leave();
     }
   };
 
@@ -230,6 +237,11 @@ export const foldStory = (steps: Step[]): Moment[] => {
       settle("TIMEOUT");
       isOverdue = isWaitingForSwitch;
       ask();
+    }
+
+    // A provider that never answers a switch holds the end for as long as it would hold a read.
+    if (phase === "disposed" && isOpen && disposedAt + TIMEOUT <= until) {
+      leave();
     }
 
     now = until;
@@ -348,6 +360,7 @@ export const foldStory = (steps: Step[]): Moment[] => {
       read = null;
       next = null;
       phase = "disposed";
+      disposedAt = now;
       state = "disposed";
     }
   };

@@ -38,7 +38,7 @@ const adapter = launchdarkly<AppContext>({
 });
 ```
 
-At runtime the context must be a plain JSON object. Prism copies and freezes it, so mutating the object you passed changes nothing. A value that is not a JSON object, such as an array, a `Date` or an object with a `NaN`, is rejected with `INVALID_CONTEXT`.
+At runtime the context must be a plain JSON object. Prism copies and freezes it, so mutating the object you passed changes nothing. An array or a primitive is rejected with `INVALID_CONTEXT`, and anything that is not JSON, such as a `Date` or an object with a `NaN`, with `VALIDATION`.
 
 Keep the context to what targeting needs. Every field is part of equality, so a timestamp or a random id in the context turns every call into a context switch.
 
