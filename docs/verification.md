@@ -36,7 +36,7 @@ They hold whatever happens, and are checked with random stories and with every s
 4. Every `start`, `context` and `refresh` ends in time.
 5. The provider is switched once at a time, and before anything is read for the new context.
 6. A listener hears of each change once, after the whole batch is there.
-7. One subscription of `updates` lives, and the adapter is released once.
+7. One subscription of `updates` lives, and the adapter is released once: after the last switch, or after `timeout` when the provider never answers it.
 
 ## Never tried
 

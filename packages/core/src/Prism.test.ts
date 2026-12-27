@@ -1,4 +1,5 @@
 import { flag } from "src/flag";
+import { createDeferred } from "src/internal/createDeferred";
 import { createMockAdapter } from "src/mock";
 import { Prism } from "src/Prism";
 import { PrismError } from "src/PrismError";
@@ -1138,6 +1139,125 @@ describe("disposal", () => {
     await expect(flags.start({ context: {} })).resolves.toBeUndefined();
     expect(second).not.toHaveBeenCalled();
     expect(flags.flag("second").get()).toBe(true);
+  });
+
+  test("an adapter that cannot open fails the start with its cause, and the next start opens it", async () => {
+    const adapter = createMockAdapter();
+    const cause = new Error("The SDK key is missing.");
+    const refusal = new PrismError({ code: "INVALID_CONFIGURATION" });
+    const failures: Error[] = [cause, refusal];
+
+    const flags = new Prism({
+      adapter: {
+        name: "opening",
+        open: (observer) => {
+          const failure = failures.shift();
+
+          if (failure !== undefined) {
+            throw failure;
+          }
+
+          return adapter.open(observer);
+        },
+      },
+      flags: { enabled: flag(z.boolean(), { fallback: false }) },
+    });
+
+    await expect(flags.start({ context: {} })).rejects.toMatchObject({
+      name: "PrismError",
+      code: "EVALUATION_FAILED",
+      cause,
+    });
+    await expect(flags.start({ context: {} })).rejects.toBe(refusal);
+    expect(flags.status.get().state).toBe("idle");
+
+    flags.start({ context: {} }).catch(() => {});
+    expect(flags.status.get().state).toBe("loading");
+    await flags.dispose();
+    expect(adapter.controller.disposals).toBe(1);
+  });
+
+  test("a switch that never settles holds the disposal for one timeout, and not for ever", async () => {
+    vi.useFakeTimers();
+
+    const calls: string[] = [];
+    const switching = createDeferred<void>();
+
+    const flags = new Prism({
+      adapter: {
+        name: "hanging",
+        open: () => ({
+          identify: () => {
+            calls.push("identify");
+
+            return switching.promise;
+          },
+          read: () => {
+            calls.push("read");
+
+            return Promise.resolve({});
+          },
+          dispose: () => {
+            calls.push("dispose");
+          },
+        }),
+      },
+      flags: { enabled: flag(z.boolean(), { fallback: false }) },
+      timeout: 1_000,
+    });
+
+    flags.start({ context: { user: "ada" } }).catch(() => {});
+    await vi.advanceTimersByTimeAsync(400);
+    // It waits for the one that hangs, and must not be made on a session that is gone.
+    flags.context({ user: "anonymous" }).catch(() => {});
+
+    const disposal = flags.dispose().then(() => calls.push("disposed"));
+
+    await vi.advanceTimersByTimeAsync(999);
+    expect(calls).toEqual(["identify"]);
+
+    await vi.advanceTimersByTimeAsync(1);
+    await disposal;
+    expect(calls).toEqual(["identify", "dispose", "disposed"]);
+
+    switching.resolve();
+    await vi.advanceTimersByTimeAsync(5_000);
+    expect(calls).toEqual(["identify", "dispose", "disposed"]);
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  test("a switch that waits when the runtime is disposed is still made, so a sign-out reaches the client", async () => {
+    const calls: string[] = [];
+    const first = createDeferred<void>();
+
+    const flags = new Prism({
+      adapter: {
+        name: "shared",
+        open: () => ({
+          identify: ({ user }: { user: string }) => {
+            calls.push(user);
+
+            return user === "ada" ? first.promise : undefined;
+          },
+          read: () => Promise.resolve({}),
+          dispose: () => {
+            calls.push("dispose");
+          },
+        }),
+      },
+      flags: { enabled: flag(z.boolean(), { fallback: false }) },
+    });
+
+    flags.start({ context: { user: "ada" } }).catch(() => {});
+    await flushMicrotasks();
+    flags.context({ user: "anonymous" }).catch(() => {});
+
+    const disposal = flags.dispose();
+
+    first.resolve();
+    await disposal;
+
+    expect(calls).toEqual(["ada", "anonymous", "dispose"]);
   });
 
   test("a runtime disposed while the adapter opens stays disposed and releases the session", async () => {

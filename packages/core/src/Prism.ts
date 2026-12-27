@@ -6,11 +6,12 @@ import { invokeIsolated } from "src/internal/invokeIsolated";
 import { normalizeContext } from "src/internal/normalizeContext";
 import type { Notify } from "src/internal/publish";
 import { ValueStore } from "src/internal/ValueStore";
-import { PrismError } from "src/PrismError";
+import { PrismError, toPrismError } from "src/PrismError";
 import type { FlagAdapter } from "src/types/FlagAdapter";
 import type { FlagDefinitions } from "src/types/FlagDefinitions";
 import type { FlagHandle } from "src/types/FlagHandle";
 import type { FlagKey } from "src/types/FlagKey";
+import type { FlagSession } from "src/types/FlagSession";
 import type { FlagValues } from "src/types/FlagValues";
 import type { InferFlag } from "src/types/InferFlag";
 import type { ObservableValue } from "src/types/ObservableValue";
@@ -132,9 +133,7 @@ export class Prism<S extends FlagDefinitions, C> {
       return state.connection.apply(next);
     }
 
-    const session = this.#adapter.open({
-      invalidate: () => this.#invalidate(),
-    });
+    const session = this.#open();
 
     // Whoever is called by `open` can end this runtime, or start it, before there is a session to release.
     if (this.#state !== state) {
@@ -190,6 +189,14 @@ export class Prism<S extends FlagDefinitions, C> {
     this.#status.close();
 
     return promise;
+  }
+
+  #open(): FlagSession<C> {
+    try {
+      return this.#adapter.open({ invalidate: () => this.#invalidate() });
+    } catch (cause) {
+      throw toPrismError(cause, "EVALUATION_FAILED");
+    }
   }
 
   #close(state: ActiveState<C>): Promise<void> {

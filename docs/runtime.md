@@ -42,12 +42,12 @@ new Prism(...)      idle        values are the fallbacks
     dispose()             disposed    adapter released, values frozen
 ```
 
-| Method               | Returns         | What it does                                                                                                                                                            |
-| -------------------- | --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `start({ context })` | `Promise<void>` | Opens the adapter, identifies the context and reads every flag. Resolves when that read is applied and rejects with its error. Calling it again behaves like `context`. |
-| `context(next)`      | `Promise<void>` | Replaces the whole context and reads for it. A context equal to the current one joins the read in flight instead.                                                       |
-| `refresh()`          | `Promise<void>` | Reads again for the current context. Resolves once a read that started after the call has been applied.                                                                 |
-| `dispose()`          | `Promise<void>` | Stops everything at once, then releases the adapter. Safe to call twice; both calls return the same promise.                                                            |
+| Method               | Returns         | What it does                                                                                                                                                                                       |
+| -------------------- | --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `start({ context })` | `Promise<void>` | Opens the adapter, identifies the context and reads every flag. Resolves when that read is applied and rejects with its error. Calling it again behaves like `context`.                            |
+| `context(next)`      | `Promise<void>` | Replaces the whole context and reads for it. A context equal to the current one joins the read in flight instead.                                                                                  |
+| `refresh()`          | `Promise<void>` | Reads again for the current context. Resolves once a read that started after the call has been applied.                                                                                            |
+| `dispose()`          | `Promise<void>` | Stops everything at once, then releases the adapter: after the last context switch, or after `timeout` when the provider never answers it. Safe to call twice; both calls return the same promise. |
 
 `context` and `refresh` reject with `NOT_STARTED` before `start`, and `start`, `context` and `refresh` reject with `DISPOSED` after `dispose`. A failed read rejects the promise of every caller waiting for it, keeps the current values and moves the status to `error`. [Context and identity](context.md) describes what a context switch resets.
 
