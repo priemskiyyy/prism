@@ -41,7 +41,7 @@ They hold whatever happens, and are checked with random stories and with every s
 ## Never tried
 
 - No adapter has talked to its provider's servers from this repository.
-- Nothing has run on an iOS or Android device, in a simulator or in Hermes.
+- No provider's SDK has run on an iOS or Android device, in a simulator or in Hermes. The Expo example has, as Release builds on an iPhone 12 Pro (iOS 18.3) and a Samsung Galaxy A14 (Android 15) on 2026-12-28, with flags over HTTP from its own server: a flag that was changed there showed when the app came back to the foreground, and after a 503 the status was `error` and the last flags stayed.
 - Only the SDK versions in this repository were run. The older ones that the peer ranges allow were not.
 
 ## Ten minutes with a phone
