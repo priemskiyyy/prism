@@ -31,8 +31,17 @@ type Read = {
 };
 
 type ReadResult = Map<string, Evaluation> | PrismError;
+type SettledStatus = Omit<PrismStatus, "refreshing">;
 
 const noop = () => {};
+
+const getSettledStatus = (result: ReadResult): SettledStatus => {
+  if (result instanceof PrismError) {
+    return { state: "error", error: result };
+  }
+
+  return { state: "ready" };
+};
 
 const cancelRead = (read: Read) => {
   clearTimeout(read.timer);
@@ -332,13 +341,18 @@ export class Connection<C> {
     }
 
     clearTimeout(read.timer);
-    this.#read = undefined;
 
-    const next = this.#next;
+    // A schema is code of the application. What it asks for waits for this read, and one that ended it has nothing left to install.
+    const installs = this.#receive(result);
 
-    this.#next = undefined;
+    if (this.#read !== read) {
+      return;
+    }
 
-    const notify = this.#applyResult(result);
+    const { next } = this.#detachReads();
+    const notify = installs.map((install) => install());
+
+    notify.push(this.#publishStatus(getSettledStatus(result)));
 
     if (next !== undefined) {
       notify.push(this.#startRead(next));
@@ -355,18 +369,15 @@ export class Connection<C> {
     read.done.resolve();
   }
 
-  #applyResult(result: ReadResult): Notify[] {
+  #receive(result: ReadResult) {
     if (result instanceof PrismError) {
-      return [this.#publishStatus({ state: "error", error: result })];
+      return [];
     }
 
-    return [
-      ...this.#records.map((record) => record.receive(result)),
-      this.#publishStatus({ state: "ready" }),
-    ];
+    return this.#records.map((record) => record.receive(result));
   }
 
-  #publishStatus(next: Omit<PrismStatus, "refreshing">): Notify {
+  #publishStatus(next: SettledStatus): Notify {
     return this.#status.set(
       Object.freeze({ ...next, refreshing: this.#read !== undefined }),
     );

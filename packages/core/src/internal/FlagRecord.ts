@@ -12,6 +12,7 @@ import type { Unsubscribe } from "src/types/Unsubscribe";
 
 type Details = FlagDetails<unknown>;
 type Input = { value: JsonValue; variant: string | undefined };
+type Install = () => Notify;
 
 const noop = () => {};
 
@@ -64,6 +65,7 @@ export class FlagRecord {
   #base: Details;
   #input: Input | undefined;
   #lease: Details | undefined;
+  #resets = 0;
   #closed = false;
   #details: ValueStore<Details>;
   #onValueChange: () => Notify;
@@ -91,15 +93,18 @@ export class FlagRecord {
 
   reset(): Notify {
     this.#lease = undefined;
+    this.#resets += 1;
 
     return this.#setBase(this.#getFallbackDetails("pending"), undefined);
   }
 
-  receive(evaluations: Map<string, Evaluation>): Notify {
+  /** Asks the schema, and changes nothing until what it returns is called. */
+  receive(evaluations: Map<string, Evaluation>): Install {
     const evaluation = evaluations.get(this.declared.key);
 
     if (evaluation === undefined) {
-      return this.#setBase(this.#getFallbackDetails("missing"), undefined);
+      return () =>
+        this.#setBase(this.#getFallbackDetails("missing"), undefined);
     }
 
     try {
@@ -107,7 +112,7 @@ export class FlagRecord {
     } catch (cause) {
       const error = getValidationError(this.#key, cause);
 
-      return this.#setBase(this.#getErrorDetails(error), undefined);
+      return () => this.#setBase(this.#getErrorDetails(error), undefined);
     }
   }
 
@@ -116,15 +121,15 @@ export class FlagRecord {
     this.#details.close();
   }
 
-  #receiveEvaluation(evaluation: Evaluation): Notify {
+  #receiveEvaluation(evaluation: Evaluation): Install {
     if ("error" in evaluation) {
       const error = getProviderError(this.#key, evaluation.error);
 
-      return this.#setBase(this.#getErrorDetails(error), undefined);
+      return () => this.#setBase(this.#getErrorDetails(error), undefined);
     }
 
     if (this.#isUnchanged(evaluation.value, evaluation.variant)) {
-      return noop;
+      return () => noop;
     }
 
     const input = {
@@ -132,7 +137,9 @@ export class FlagRecord {
       variant: evaluation.variant,
     };
 
-    return this.#setBase(this.#validate(input), input);
+    const details = this.#validate(input);
+
+    return () => this.#setBase(details, input);
   }
 
   #isUnchanged(value: unknown, variant: string | undefined) {
@@ -162,10 +169,17 @@ export class FlagRecord {
       throw new PrismError({ code: "DISPOSED", key: this.#key });
     }
 
+    const resets = this.#resets;
+
     const lease: Details = {
       value: this.#definition.validate(value),
       resolution: "override",
     };
+
+    // What the schema asked for can have made a listener switch the context, and this was for the one before.
+    if (this.#resets !== resets) {
+      return noop;
+    }
 
     this.#lease = lease;
     this.#installDetails()();

@@ -74,7 +74,7 @@ export function* listOrders<TValue>(
 }
 
 /** `skip` is how often the moment passes before the action is taken. */
-type Ambush = { at: Moment; then: Action; skip: number };
+export type Ambush = { at: Moment; then: Action; skip: number };
 
 const FORCED = "forced";
 const NOBODY = "nobody";
@@ -86,15 +86,14 @@ const settle = async () => {
 };
 
 /**
- * One Prism over a provider that answers at once with whom it was switched to. `ambush` runs one more
- * action from inside of a callback, and what is wrong is written down as it is seen.
+ * One Prism over a provider that answers at once with whom it was switched to. Each of `ambushes` runs one
+ * more action from inside of a callback, and what is wrong is written down as it is seen.
  */
-export const playOrder = async (steps: Action[], ambush: Ambush) => {
+export const playOrder = async (steps: Action[], ambushes: Ambush[]) => {
   const problems = new Set<string>();
   const calls: { action: Action; isOver: boolean }[] = [];
   const subscriptions: { who: Person; stops: number }[] = [];
-  let skip = ambush.skip;
-  let isSprung = false;
+  let waiting = ambushes;
   let who: Person | null = null;
   let isDisposed = false;
   let isForced = false;
@@ -112,17 +111,25 @@ export const playOrder = async (steps: Action[], ambush: Ambush) => {
 
   const spring = (at: Moment) => {
     // Flags are declared before there is a runtime that could be called.
-    if (isSprung || !isBuilt || at !== ambush.at) {
+    if (!isBuilt) {
       return;
     }
 
-    if (skip > 0) {
-      skip -= 1;
+    const ambush = waiting.find((one) => one.at === at);
+
+    if (ambush === undefined) {
+      return;
+    }
+
+    const others = waiting.filter((one) => one !== ambush);
+
+    if (ambush.skip > 0) {
+      waiting = [...others, { ...ambush, skip: ambush.skip - 1 }];
 
       return;
     }
 
-    isSprung = true;
+    waiting = others;
     perform(ambush.then);
   };
 
@@ -329,10 +336,10 @@ export const playOrder = async (steps: Action[], ambush: Ambush) => {
   perform("dispose");
   await settle();
 
-  const waiting = calls.find(({ isOver }) => !isOver);
+  const open = calls.find(({ isOver }) => !isOver);
 
-  if (waiting !== undefined) {
-    problems.add(`${waiting.action} never ends`);
+  if (open !== undefined) {
+    problems.add(`${open.action} never ends`);
   }
 
   if (subscriptions.some(({ stops }) => stops !== 1)) {
@@ -343,5 +350,5 @@ export const playOrder = async (steps: Action[], ambush: Ambush) => {
     problems.add(`${sessions} sessions were opened and ${closed} closed`);
   }
 
-  return { problems: [...problems], isSprung };
+  return { problems: [...problems], isSprung: waiting.length === 0 };
 };

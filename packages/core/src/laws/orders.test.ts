@@ -4,7 +4,7 @@ import {
   MOMENTS,
   playOrder,
 } from "src/laws/orders.fixture";
-import type { Action, Moment } from "src/laws/orders.fixture";
+import type { Action, Ambush, Moment } from "src/laws/orders.fixture";
 import { expect, test } from "vitest";
 
 /*
@@ -43,42 +43,73 @@ const getActions = (at: Moment) => {
     : ACTIONS;
 };
 
+// Some callbacks run many times in one story, and the later ones are other places in the code.
+const listAmbushes = (at: Moment): Ambush[] =>
+  getActions(at).flatMap((then) =>
+    (at === "nowhere" ? [0] : [0, 1, 2, 3]).map((skip) => ({ at, then, skip })),
+  );
+
+const findProblems = async (length: number, ambushes: Ambush[][]) => {
+  const wrong = new Map<string, string>();
+  let reached = 0;
+
+  for (const order of listOrders(ACTIONS, length)) {
+    const steps = [...BEFORE, ...order, ...AFTER];
+
+    for (const together of ambushes) {
+      const { problems, isSprung } = await playOrder(steps, together);
+
+      const inside = together.map(
+        ({ at, then, skip }) => `with ${then} inside of ${at}, number ${skip}`,
+      );
+
+      for (const problem of problems) {
+        if (!wrong.has(problem)) {
+          wrong.set(problem, [...steps, ...inside].join(", "));
+        }
+      }
+
+      reached += Number(isSprung);
+    }
+  }
+
+  return { wrong: Object.fromEntries(wrong), reached };
+};
+
 test.for(MOMENTS)(
   "every order holds, with one more action inside of: %s",
   { timeout: 1_800_000 },
   async (at) => {
-    const wrong = new Map<string, string>();
-    let reached = 0;
+    const { wrong, reached } = await findProblems(
+      DEPTH,
+      listAmbushes(at).map((ambush) => [ambush]),
+    );
 
-    for (const order of listOrders(ACTIONS, DEPTH)) {
-      const steps = [...BEFORE, ...order, ...AFTER];
-
-      for (const then of getActions(at)) {
-        // Some callbacks run many times in one story, and the later ones are other places in the code.
-        for (const skip of at === "nowhere" ? [0] : [0, 1, 2, 3]) {
-          const { problems, isSprung } = await playOrder(steps, {
-            at,
-            then,
-            skip,
-          });
-
-          for (const problem of problems) {
-            if (!wrong.has(problem)) {
-              wrong.set(
-                problem,
-                `${steps.join(", ")}, with ${then} inside of ${at}, number ${skip}`,
-              );
-            }
-          }
-
-          reached += Number(isSprung);
-        }
-      }
-    }
-
-    expect(Object.fromEntries(wrong)).toEqual({});
+    expect(wrong).toEqual({});
 
     // A callback that nothing reaches would make all of this empty.
+    if (at !== "nowhere") {
+      expect(reached).toBeGreaterThan(0);
+    }
+  },
+);
+
+test.for(MOMENTS)(
+  "a schema that asks for another read changes nothing about it: %s",
+  { timeout: 1_800_000 },
+  async (at) => {
+    const { wrong, reached } = await findProblems(
+      DEPTH - 1,
+      listAmbushes(at).flatMap((ambush) =>
+        [0, 1].map((skip): Ambush[] => [
+          { at: "validate", then: "refresh", skip },
+          ambush,
+        ]),
+      ),
+    );
+
+    expect(wrong).toEqual({});
+
     if (at !== "nowhere") {
       expect(reached).toBeGreaterThan(0);
     }
