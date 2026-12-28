@@ -1,6 +1,6 @@
 # Changelog
 
-## @priemskiyyy/prism - Unreleased
+## @priemskiyyy/prism 0.1.2 - 2026-12-29
 
 - An `updates` callback that switches the context itself leaves one subscription, the one of the new context. It used to leave one that nothing stopped.
 - An identify that lands after its read ran out of time is followed by a read. The flags used to stay on their fallbacks until something else asked.
@@ -16,46 +16,42 @@
 - `@priemskiyyy/prism/testing` accepts Vitest 5. `npm install` beside it used to fail.
 - `testFlagAdapter` checks that `read` rejects after disposal. An adapter whose `identify` rejects and whose `read` still answers passed before and fails now.
 
-## @priemskiyyy/prism-solid - Unreleased
+## @priemskiyyy/prism-solid 0.1.2 - 2026-12-29
 
 - Accessors read the runtime directly, so a memo or an effect over several flags never sees one flag of the new context beside one of the old, and a changed key is never paired with the value of the key before.
 
-## @priemskiyyy/prism-vue - Unreleased
+## @priemskiyyy/prism-vue 0.1.2 - 2026-12-29
 
 - Composables show the current value on a server. They used to show the one from the setup of the component.
 
-## @priemskiyyy/prism-devtools - Unreleased
+## @priemskiyyy/prism-devtools 0.1.1 - 2026-12-29
 
 - An override that replaces another one goes straight to the new value, and is validated once, like `handle.override`.
 
-## @priemskiyyy/prism-check - Unreleased
-
-- A value that makes a schema throw is reported as `INVALID_VALUE`, and an address without a scheme rejects with `INVALID_CONFIGURATION`.
-
-## @priemskiyyy/prism-launchdarkly-react-native - Unreleased
+## @priemskiyyy/prism-launchdarkly-react-native 0.1.1 - 2026-12-29
 
 - A context that is switched to while the app is in the background, or offline, and has no cached flags fails its read with `NETWORK`, and is read again when the SDK has loaded flags. It used to read the flags of the context before.
 - Flags that were cached for other attributes of the same key, such as an older plan, are not read as the current ones.
 
-## @priemskiyyy/prism-statsig - Unreleased
+## @priemskiyyy/prism-statsig 0.1.1 - 2026-12-29
 
 - A failed fetch for a new context fails its read with `NETWORK`, unless Statsig has cached values for it, and the next read retries. It used to count as a success, with the values of another workspace or none.
 - A parameter that the object does not have is `missing`. It used to be an `error`.
 
-## @priemskiyyy/prism-growthbook - Unreleased
+## @priemskiyyy/prism-growthbook 0.1.1 - 2026-12-29
 
 - With `remoteEval`, a failed evaluation for a new context fails its read with `NETWORK`. It used to read the features of the context before.
 - A feature that a prerequisite blocks is `missing`. It used to be an `error`.
 
-## @priemskiyyy/prism-unleash - Unreleased
+## @priemskiyyy/prism-unleash 0.1.1 - 2026-12-29
 
 - A switch whose fetch is replaced by a poll fetches once more. It used to read the toggles of the context before.
 
-## @priemskiyyy/prism-configcat - Unreleased
+## @priemskiyyy/prism-configcat 0.1.1 - 2026-12-29
 
 - A client in `LazyLoad` mode downloads its settings. Every flag used to stay on its fallback.
 
-## @priemskiyyy/prism-posthog - Unreleased
+## @priemskiyyy/prism-posthog 0.1.1 - 2026-12-29
 
 - A flag named like an object built-in, such as `constructor`, is `missing` when PostHog does not have it.
 
@@ -164,7 +160,8 @@
 
 ## @priemskiyyy/prism-check 0.1.1 - 2026-12-25
 
-- Uses `zod` 4.6.7 instead of 4.6.5, which can run out of memory while it checks an oversized collection. Nothing else changes.
+- Uses `zod` 4.6.7 instead of 4.6.5, which can run out of memory while it checks an oversized collection.
+- A value that makes a schema throw is reported as `INVALID_VALUE`, and an address without a scheme rejects with `INVALID_CONFIGURATION`.
 
 ## @priemskiyyy/prism-check 0.1.0 - 2026-12-14
 

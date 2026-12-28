@@ -10,7 +10,7 @@ metadata:
   purpose: "Teach how to inspect and override Prism flags during development through the devtools panel or a TanStack Devtools plugin, instead of hand-written debug UIs, console overrides or editing provider flags."
   type: core
   library: "@priemskiyyy/prism-devtools"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/index.ts
   - src/react.tsx

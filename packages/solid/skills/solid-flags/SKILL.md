@@ -12,7 +12,7 @@ metadata:
   type: framework
   framework: solid
   library: "@priemskiyyy/prism-solid"
-  library_version: "0.1.1"
+  library_version: "0.1.2"
 sources:
   - src/index.ts
   - priemskiyyy/prism:docs/solid.md

@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/prism-configcat",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "configcat adapter for Prism feature flags.",
   "type": "module",
   "license": "MIT",

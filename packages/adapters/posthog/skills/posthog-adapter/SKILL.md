@@ -10,7 +10,7 @@ metadata:
   purpose: "Teach how to read PostHog flags through Prism, with resources mapping provider keys to the enabled state, variant or payload of a PostHog flag, and posthog-js owning the identity that Prism checks."
   type: core
   library: "@priemskiyyy/prism-posthog"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/posthog.ts
   - priemskiyyy/prism:docs/adapters/posthog.md

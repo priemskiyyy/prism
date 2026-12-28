@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/prism-devtools",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A framework-independent inspector for Prism flags: values, resolutions, errors, overrides and a timeline, with a React wrapper and a TanStack Devtools plugin.",
   "type": "module",
   "license": "MIT",
