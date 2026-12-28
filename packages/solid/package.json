@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/prism-solid",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Solid bindings for typed Prism flag values, details, and status.",
   "type": "module",
   "license": "MIT",

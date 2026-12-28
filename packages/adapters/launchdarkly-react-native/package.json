@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/prism-launchdarkly-react-native",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Experimental LaunchDarkly react-native adapter for Prism.",
   "type": "module",
   "license": "MIT",
