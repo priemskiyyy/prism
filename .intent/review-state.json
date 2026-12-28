@@ -682,15 +682,15 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "fe21898c42e288025b311be21e11777a392266063843928770db0dc527fbb22a",
+      "fingerprint": "3c9eeeba044b56f4bf071d0a499025742bf92f228130462727e5f4f18c8b074c",
       "snapshot": {
-        "CHANGELOG.md": "9a1c0b2368ce9c18260afba116cbc7a83a23efa6c0429dbb5164227141adbaaa"
+        "CHANGELOG.md": "2973bc31235fd1d78b2e21c5a33b875f0f22e2b4e39228d319201006cac9e29b"
       },
-      "head": "98ad98182ceff30bcd26851e508660eee135d07c",
+      "head": "9ea46e8f08d4c735f5103b3543ee1237eef74b0d",
       "outcome": "no-change",
       "reason": "For the repository only, no skill speaks about it",
       "evidence": [
-        "Changed: CHANGELOG.md at 98ad98182ceff30bcd26851e508660eee135d07c"
+        "Changed: CHANGELOG.md at 9ea46e8f08d4c735f5103b3543ee1237eef74b0d"
       ]
     },
     "source:docs/installation.md": {
@@ -2626,15 +2626,15 @@
       ]
     },
     "source:packages/core/src/Prism.test.ts": {
-      "fingerprint": "b5e5e95d8fffc477b2f5996c70e03fba5075de2169aa772ed88c6a77120f7857",
+      "fingerprint": "d795e00d9de64462e99055f4b72d7f1a62d526ee95fc012a565f22c51e0c41e4",
       "snapshot": {
-        "packages/core/src/Prism.test.ts": "8c8494cc51be30a5eb0664e1d42286e7c5f593bd9533a9ccba9f17a3bd3236cd"
+        "packages/core/src/Prism.test.ts": "c8bfabccb3c570b661268ba1449677dd1ca8ddee6ce57f6ad856476bee73f35d"
       },
-      "head": "98ad98182ceff30bcd26851e508660eee135d07c",
+      "head": "9ea46e8f08d4c735f5103b3543ee1237eef74b0d",
       "outcome": "no-change",
       "reason": "For the repository only, no skill speaks about it",
       "evidence": [
-        "Changed: packages/core/src/Prism.test.ts at 98ad98182ceff30bcd26851e508660eee135d07c"
+        "Changed: packages/core/src/Prism.test.ts at 9ea46e8f08d4c735f5103b3543ee1237eef74b0d"
       ]
     },
     "source:packages/core/src/createFlagAdapter.test.ts": {
@@ -2662,27 +2662,27 @@
       ]
     },
     "source:packages/core/src/internal/Connection.ts": {
-      "fingerprint": "44089b9423fd4fbbf7dbf95baa1c0c9f04f8aa9ac25cc20159e1f3d5b52952cc",
+      "fingerprint": "6201ad2588280a91d79b15184e3aa7f7eeccae6bc84e52082092b3efdf2d0a3a",
       "snapshot": {
-        "packages/core/src/internal/Connection.ts": "52e544a8c63e46b5dae2de0c644034c7bb2c0916f601f2cc9bacd3f6d6c47ff6"
+        "packages/core/src/internal/Connection.ts": "c26220b8fc80c88f9372e29bf4fd056959f862618459ab2f20c7de96f42bcef1"
       },
-      "head": "98ad98182ceff30bcd26851e508660eee135d07c",
+      "head": "9ea46e8f08d4c735f5103b3543ee1237eef74b0d",
       "outcome": "no-change",
-      "reason": "Inside the core; what can be seen of it is in prism-runtime and write-adapter",
+      "reason": "Inside the core. No skill says when a schema runs beside the other flags of an answer, and what they say about overrides stays true",
       "evidence": [
-        "Changed: packages/core/src/internal/Connection.ts at 98ad98182ceff30bcd26851e508660eee135d07c"
+        "Changed: packages/core/src/internal/Connection.ts at 9ea46e8f08d4c735f5103b3543ee1237eef74b0d"
       ]
     },
     "source:packages/core/src/internal/FlagRecord.ts": {
-      "fingerprint": "50e3a5dc10beb5c8f2f2a89b1f45574d036f8fa8ac792ee35af6b307493b7bfe",
+      "fingerprint": "f7a899b89d83207e0bf6a199fdcdc4299a06a7d5546e65bde4dace1c0971d868",
       "snapshot": {
-        "packages/core/src/internal/FlagRecord.ts": "638c44e1e90a8ea4fe6cd4956ffd687d34a9f8a97adc7cf9bb299585eea236c7"
+        "packages/core/src/internal/FlagRecord.ts": "60b381d63a4c7e3549f9740251d41035e192625b11578b396ed672cbfd9e269b"
       },
-      "head": "2f46918e0bd3c6814f2942a1f9723319f94ddf1b",
-      "outcome": "updated",
-      "reason": "write-adapter: an SDK can resolve a switch that failed. prism-runtime: a late identify is followed by a read. svelte-flags and vue-flags: how to read several flags together. The other skills were read beside the changed adapters and describe nothing that changed.",
+      "head": "9ea46e8f08d4c735f5103b3543ee1237eef74b0d",
+      "outcome": "no-change",
+      "reason": "Inside the core. No skill says when a schema runs beside the other flags of an answer, and what they say about overrides stays true",
       "evidence": [
-        "Changed: packages/core/src/internal/FlagRecord.ts at 2f46918e0bd3c6814f2942a1f9723319f94ddf1b"
+        "Changed: packages/core/src/internal/FlagRecord.ts at 9ea46e8f08d4c735f5103b3543ee1237eef74b0d"
       ]
     },
     "source:packages/core/src/internal/json.test.ts": {
@@ -3682,27 +3682,27 @@
       ]
     },
     "source:packages/core/src/laws/orders.fixture.ts": {
-      "fingerprint": "228b44c7f0ad12dd8cf5956e760c91c10b1a220cf4a1524c768e4c0619ae213c",
+      "fingerprint": "def5b03b92f4f9b90c762a216ca0376a020937873aec235f22aa9deaa86451ea",
       "snapshot": {
-        "packages/core/src/laws/orders.fixture.ts": "a90898de0b88ee93a284bb891d435756d23c3ef7b48b23c81f222367885aeba9"
+        "packages/core/src/laws/orders.fixture.ts": "0b22686ad93d410a94f5f525070ba9738c7fdb789e50412692e62bbf3388e62b"
       },
-      "head": "39d65534d598eecd381e0eb68bbcda2bbb8d9cd6",
+      "head": "9ea46e8f08d4c735f5103b3543ee1237eef74b0d",
       "outcome": "no-change",
-      "reason": "Tests, laws, planted mistakes, an eval and a page about what is verified. Nothing that a skill describes changed.",
+      "reason": "For the repository only, no skill speaks about it",
       "evidence": [
-        "Changed: packages/core/src/laws/orders.fixture.ts at 39d65534d598eecd381e0eb68bbcda2bbb8d9cd6"
+        "Changed: packages/core/src/laws/orders.fixture.ts at 9ea46e8f08d4c735f5103b3543ee1237eef74b0d"
       ]
     },
     "source:packages/core/src/laws/orders.test.ts": {
-      "fingerprint": "aa36744a28d830d03cd5f9b8b580d575c23b48be9cb65d44b379d1060287c002",
+      "fingerprint": "ac036e50969b703d2c154fcc98c5038cd58b8d9dd18a618caabddc34dd5ef49c",
       "snapshot": {
-        "packages/core/src/laws/orders.test.ts": "a078d1f1d50815c2ed13401ca01e4991aefbb3f9310a8ab2f86a81dd3c676f82"
+        "packages/core/src/laws/orders.test.ts": "9060ba3550832b9327de3cfe6686a36faaaa8784b9cfa009030f614777b30740"
       },
-      "head": "39d65534d598eecd381e0eb68bbcda2bbb8d9cd6",
+      "head": "9ea46e8f08d4c735f5103b3543ee1237eef74b0d",
       "outcome": "no-change",
-      "reason": "Tests, laws, planted mistakes, an eval and a page about what is verified. Nothing that a skill describes changed.",
+      "reason": "For the repository only, no skill speaks about it",
       "evidence": [
-        "Changed: packages/core/src/laws/orders.test.ts at 39d65534d598eecd381e0eb68bbcda2bbb8d9cd6"
+        "Changed: packages/core/src/laws/orders.test.ts at 9ea46e8f08d4c735f5103b3543ee1237eef74b0d"
       ]
     },
     "source:packages/core/src/laws/person.oracle.property.test.ts": {
@@ -3790,15 +3790,15 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "1ce1d41e2489adbc842f224a3a1439152e69c7a33481903c35b1ada83eff3e72",
+      "fingerprint": "8aebf1ea2bb8762aed9d18f8b74e191e230477f3026780e86b65e5506b4275af",
       "snapshot": {
-        "scripts/mutants.mjs": "d42fba32178ec6057e5aff97f19b2c63f45a8a6e3f2d5d9322534a35b1f3568f"
+        "scripts/mutants.mjs": "d2163efdeb2eea5aff686eecb6ddd4cf6941cec0c99ce086888adb9c4bbb088f"
       },
-      "head": "4124d57ba943315838def3d13611d74695bf887c",
+      "head": "9ea46e8f08d4c735f5103b3543ee1237eef74b0d",
       "outcome": "no-change",
       "reason": "For the repository only, no skill speaks about it",
       "evidence": [
-        "Changed: scripts/mutants.mjs at 4124d57ba943315838def3d13611d74695bf887c"
+        "Changed: scripts/mutants.mjs at 9ea46e8f08d4c735f5103b3543ee1237eef74b0d"
       ]
     },
     "source:scripts/mutate.config.mjs": {
@@ -3871,6 +3871,18 @@
       "reason": "The adapters for LaunchDarkly React Native, Statsig and GrowthBook keep what worked before. No skill describes these cases.",
       "evidence": [
         "Changed: packages/adapters/launchdarkly-react-native/src/utils/readClient.ts at 262cec84aed01e31a3a92f2946a7fcb02ada5591"
+      ]
+    },
+    "source:docs/internals/architecture.md": {
+      "fingerprint": "da596c720163cd799e982b2cc8ac62e729efe3b5dfdb69121f3ca2d2e59055e3",
+      "snapshot": {
+        "docs/internals/architecture.md": "911ce78a6a9a3299f45bf5621cd97cfdcd7a89909bf683c629ad4219aa55a5f5"
+      },
+      "head": "9ea46e8f08d4c735f5103b3543ee1237eef74b0d",
+      "outcome": "no-change",
+      "reason": "For the repository only, no skill speaks about it",
+      "evidence": [
+        "Changed: docs/internals/architecture.md at 9ea46e8f08d4c735f5103b3543ee1237eef74b0d"
       ]
     }
   }

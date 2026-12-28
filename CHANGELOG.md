@@ -11,6 +11,7 @@
 - `dispose()` from inside an abort listener returns the same promise and releases the adapter once. A listener that hears `disposed` can no longer install an override, and an override that is released afterwards changes nothing.
 - A listener that subscribes to `values` during a batch does not hear that batch again.
 - A value with a property named `toJSON` keeps its reference while it is equal.
+- A schema that calls `refresh()` runs before anything of an answer is installed. Such a refresh could never end, and a listener that switched the context because of it could leave a flag or an override of the old context in the new one.
 - A `timeout` between 0 and 1 is refused, as the documentation says.
 - `@priemskiyyy/prism/testing` accepts Vitest 5. `npm install` beside it used to fail.
 - `testFlagAdapter` checks that `read` rejects after disposal. An adapter whose `identify` rejects and whose `read` still answers passed before and fails now.

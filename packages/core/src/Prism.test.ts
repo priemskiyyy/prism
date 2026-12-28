@@ -543,6 +543,170 @@ describe("reads and publication", () => {
     await flags.dispose();
   });
 
+  describe("a schema that asks for another read", () => {
+    const createAsking = () => {
+      const inside: { ask: () => void } = { ask: () => {} };
+
+      const Name: StandardSchema<string> = {
+        "~standard": {
+          version: 1,
+          vendor: "test",
+          validate: (value) => {
+            const { ask } = inside;
+
+            inside.ask = () => {};
+
+            ask();
+
+            return typeof value === "string"
+              ? { value }
+              : { issues: [{ message: "Expected a string" }] };
+          },
+        },
+      };
+
+      const adapter = createMockAdapter<{ user: string }>({
+        manualReads: true,
+        evaluate: ({ context }) => evaluations({ name: context.user }),
+      });
+
+      const flags = new Prism({
+        adapter,
+        flags: { name: flag(Name, { fallback: "nobody" }) },
+      });
+
+      const answer = async () => {
+        await flushMicrotasks();
+
+        for (const read of adapter.controller.reads) {
+          if (!read.settled) {
+            read.resolve();
+          }
+        }
+
+        await flushMicrotasks();
+      };
+
+      return { flags, inside, answer };
+    };
+
+    test("joins the read that waits already", async () => {
+      const { flags, inside, answer } = createAsking();
+      const ended: string[] = [];
+
+      const starting = flags.start({ context: { user: "ada" } });
+
+      await flushMicrotasks();
+
+      const waiting = flags.refresh().then(() => ended.push("waiting"));
+
+      inside.ask = () => {
+        flags.refresh().then(
+          () => ended.push("inside"),
+          () => {},
+        );
+      };
+
+      await answer();
+      await starting;
+      await answer();
+      await waiting;
+      expect(ended).toEqual(["waiting", "inside"]);
+      await flags.dispose();
+    });
+
+    test("is heard once the whole answer is installed, so a listener that switches the context finds nothing of it afterwards", async () => {
+      const { flags, inside, answer } = createAsking();
+      const seen: string[] = [];
+
+      const starting = flags.start({ context: { user: "ada" } });
+
+      inside.ask = () => {
+        flags.refresh().catch(() => {});
+      };
+
+      const stop = flags.status.subscribe(({ refreshing }) => {
+        if (!refreshing) {
+          return;
+        }
+
+        stop();
+        flags.context({ user: "bob" }).catch(() => {});
+        seen.push(flags.flag("name").get());
+      });
+
+      await flushMicrotasks();
+      await answer();
+      await starting;
+      seen.push(flags.flag("name").get());
+      await answer();
+      seen.push(flags.flag("name").get());
+      expect(seen).toEqual(["nobody", "nobody", "bob"]);
+      await flags.dispose();
+    });
+
+    test("can make a listener switch the context during an override, which then is not for the new one", async () => {
+      const { flags, inside, answer } = createAsking();
+      const starting = flags.start({ context: { user: "ada" } });
+
+      await answer();
+      await starting;
+
+      inside.ask = () => {
+        flags.refresh().catch(() => {});
+      };
+
+      const stop = flags.status.subscribe(() => {
+        stop();
+        flags.context({ user: "bob" }).catch(() => {});
+      });
+
+      const release = flags.flag("name").override("forced");
+
+      expect(flags.flag("name").get()).toBe("nobody");
+      await answer();
+      release();
+      expect(flags.flag("name").get()).toBe("bob");
+      await flags.dispose();
+    });
+
+    test("is not asked about an answer that nobody waits for", async () => {
+      const { flags, inside, answer } = createAsking();
+      const ask = vi.fn();
+
+      flags.start({ context: { user: "ada" } }).catch(() => {});
+      await flushMicrotasks();
+      inside.ask = ask;
+      await Promise.all([flags.dispose(), answer()]);
+      expect(ask).not.toHaveBeenCalled();
+    });
+
+    test("and one that switches the context has nothing of the old one installed", async () => {
+      const { flags, inside, answer } = createAsking();
+      const starting = flags.start({ context: { user: "ada" } });
+      const seen: string[] = [];
+
+      flags.flag("name").subscribe((name) => {
+        seen.push(name);
+      });
+
+      inside.ask = () => {
+        flags.context({ user: "bob" }).catch(() => {});
+      };
+
+      await answer();
+      await starting;
+      expect(flags.status.get()).toEqual({
+        state: "loading",
+        refreshing: true,
+      });
+      await answer();
+      expect(seen).toEqual(["bob"]);
+      expect(flags.status.get()).toEqual({ state: "ready", refreshing: false });
+      await flags.dispose();
+    });
+  });
+
   test("a provider value changed in place is read again", async () => {
     const settings = { count: 1 };
 

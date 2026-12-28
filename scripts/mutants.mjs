@@ -43,8 +43,14 @@ export const mutants = [
   {
     describes: "an answer for somebody who is gone is taken",
     file: connection,
-    find: "    if (this.#read !== read) {\n      return;\n    }\n",
-    replace: "",
+    find: "    if (this.#read !== read) {\n      return;\n    }\n\n    clearTimeout(read.timer);\n\n    // A schema is code of the application. What it asks for waits for this read, and one that ended it has nothing left to install.\n    const installs = this.#receive(result);\n\n    if (this.#read !== read) {\n      return;\n    }\n",
+    replace: "    const installs = this.#receive(result);\n",
+  },
+  {
+    describes: "a schema is asked about an answer that nobody waits for",
+    file: connection,
+    find: "    if (this.#read !== read) {\n      return;\n    }\n\n    clearTimeout(read.timer);",
+    replace: "    clearTimeout(read.timer);",
   },
   {
     describes: "a read does not wait for the switch to its person",
@@ -135,8 +141,8 @@ export const mutants = [
   {
     describes: "a read that failed says ready",
     file: connection,
-    find: 'this.#publishStatus({ state: "error", error: result })',
-    replace: 'this.#publishStatus({ state: "ready" })',
+    find: 'return { state: "error", error: result };',
+    replace: 'return { state: "ready" };',
   },
   {
     describes: "the same person again is a new one",
@@ -177,22 +183,42 @@ export const mutants = [
   {
     describes: "a listener hears of a batch that is half there",
     file: connection,
-    find: "      ...this.#records.map((record) => record.receive(result)),",
+    find: "    const notify = installs.map((install) => install());",
     replace:
-      "      ...this.#records.map((record) => {\n        record.receive(result)();\n\n        return noop;\n      }),",
+      "    const notify = installs.map((install) => {\n      install()();\n\n      return noop;\n    });",
+  },
+  {
+    describes: "a listener switches the context while an answer is half there",
+    file: connection,
+    find: "    const installs = this.#receive(result);\n",
+    replace:
+      "    this.#read = undefined;\n\n    const installs = this.#receive(result);\n\n    this.#read = read;\n",
+  },
+  {
+    describes:
+      "a schema that switches the context gets the answer of the one before",
+    file: connection,
+    find: "    if (this.#read !== read) {\n      return;\n    }\n\n    const { next }",
+    replace: "    const { next }",
+  },
+  {
+    describes: "an override that was for the context before",
+    file: record,
+    find: "if (this.#resets !== resets) {",
+    replace: "if (this.#resets !== resets && false) {",
   },
   {
     describes: "a bad value keeps the good one before it",
     file: record,
-    find: "      return this.#setBase(this.#getErrorDetails(error), undefined);\n    }\n  }\n\n  close",
+    find: "      return () => this.#setBase(this.#getErrorDetails(error), undefined);\n    }\n  }\n\n  close",
     replace:
-      "      error.toString();\n\n      return noop;\n    }\n  }\n\n  close",
+      "      error.toString();\n\n      return () => noop;\n    }\n  }\n\n  close",
   },
   {
     describes: "a missing flag keeps its last value",
     file: record,
-    find: 'return this.#setBase(this.#getFallbackDetails("missing"), undefined);',
-    replace: "return noop;",
+    find: 'this.#setBase(this.#getFallbackDetails("missing"), undefined);',
+    replace: "noop;",
   },
   {
     describes: "taking back an old override takes the new one",
