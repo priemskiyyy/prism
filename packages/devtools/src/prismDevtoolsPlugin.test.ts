@@ -5,6 +5,7 @@ import { prismDevtoolsPlugin } from "src/prismDevtoolsPlugin";
 import {
   createFlags,
   definitions,
+  prepareShell,
   waitForPluginPane,
 } from "src/testing/fixtures";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
@@ -31,16 +32,7 @@ const mountShell = (shell: TanStackDevtoolsCore) => {
   return unmount;
 };
 
-beforeEach(() => {
-  vi.stubGlobal(
-    "ResizeObserver",
-    class {
-      observe() {}
-      unobserve() {}
-      disconnect() {}
-    },
-  );
-});
+beforeEach(prepareShell);
 
 afterEach(() => {
   mountedShells.splice(0).forEach((unmount) => {
