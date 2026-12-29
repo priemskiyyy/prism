@@ -8,22 +8,14 @@ import {
   createFlags,
   definitions,
   getDevtoolsHost,
+  prepareShell,
   waitForPluginPane,
 } from "src/testing/fixtures";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
 vi.setConfig({ testTimeout: 30_000 });
 
-beforeEach(() => {
-  vi.stubGlobal(
-    "ResizeObserver",
-    class {
-      observe() {}
-      unobserve() {}
-      disconnect() {}
-    },
-  );
-});
+beforeEach(prepareShell);
 
 afterEach(() => {
   cleanup();
