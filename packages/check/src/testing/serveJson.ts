@@ -10,6 +10,10 @@ export const serveJson = (routes: Record<string, unknown>) => {
 
     requests.push(request);
 
+    if (requests.length > 10) {
+      throw new Error("Asked for more pages than there are.");
+    }
+
     if (!Object.hasOwn(routes, route)) {
       return new Response("Not found", { status: 404 });
     }
