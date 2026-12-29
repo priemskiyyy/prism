@@ -94,7 +94,7 @@ export const postHogFlags = async ({
       schema: pageSchema,
     });
 
-    return { items: results, next: next === null ? undefined : new URL(next) };
+    return { items: results, next: next ?? undefined };
   };
 
   const flagsUrl = (filters: Record<string, string>) => {
@@ -112,8 +112,12 @@ export const postHogFlags = async ({
   };
 
   const [current, archived] = await Promise.all([
-    readAllPages(flagsUrl({}), readPage),
-    readAllPages(flagsUrl({ archived: "true" }), readPage),
+    readAllPages({ provider: "PostHog", url: flagsUrl({}), readPage }),
+    readAllPages({
+      provider: "PostHog",
+      url: flagsUrl({ archived: "true" }),
+      readPage,
+    }),
   ]);
 
   const flagsByKey = new Map(

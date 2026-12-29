@@ -1,5 +1,11 @@
 # Changelog
 
+## @priemskiyyy/prism-check - Unreleased
+
+- Security: the API key only goes to the address that you configured. A provider's answer names its next page, and `launchDarklyFlags` and `postHogFlags` used to send the key to whatever host that was, also over `http`. A next page at another origin now rejects with `PROTOCOL`, before anything is sent there. A PostHog of your own behind a proxy that names its pages with `http://` has to learn its real address.
+- A next page that was read before rejects with `PROTOCOL`. The check used to go round for ever.
+- `postHogFlags` follows a next page without a host, and one that is not an address rejects with `PROTOCOL`. The raw error used to come through.
+
 ## @priemskiyyy/prism 0.1.2 - 2026-12-29
 
 - An `updates` callback that switches the context itself leaves one subscription, the one of the new context. It used to leave one that nothing stopped.

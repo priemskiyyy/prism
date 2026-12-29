@@ -58,12 +58,7 @@ export const launchDarklyFlags = async ({
       schema: pageSchema,
     });
 
-    const { next } = page._links;
-
-    return {
-      items: page.items,
-      next: next === undefined ? undefined : new URL(next.href, baseUrl),
-    };
+    return { items: page.items, next: page._links.next?.href };
   };
 
   const flagsUrl = (filters: Record<string, string>) => {
@@ -83,8 +78,12 @@ export const launchDarklyFlags = async ({
   };
 
   const [current, archived] = await Promise.all([
-    readAllPages(flagsUrl({}), readPage),
-    readAllPages(flagsUrl({ filter: "state:archived" }), readPage),
+    readAllPages({ provider: "LaunchDarkly", url: flagsUrl({}), readPage }),
+    readAllPages({
+      provider: "LaunchDarkly",
+      url: flagsUrl({ filter: "state:archived" }),
+      readPage,
+    }),
   ]);
 
   return [...current, ...archived].map((flag) => ({

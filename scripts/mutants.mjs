@@ -669,8 +669,26 @@ export const mutants = [
   {
     describes: "check reads one page",
     file: "packages/check/src/launchDarklyFlags.ts",
-    find: "      next: next === undefined ? undefined : new URL(next.href, baseUrl),",
-    replace: "      next: undefined,",
+    find: "next: page._links.next?.href",
+    replace: "next: undefined",
+  },
+  {
+    describes: "check takes the key from https to http",
+    file: "packages/check/src/internal/readAllPages.ts",
+    find: "nextUrl.origin !== url.origin",
+    replace: "nextUrl.host !== url.host",
+  },
+  {
+    describes: "check takes the key to whoever a page names",
+    file: "packages/check/src/internal/readAllPages.ts",
+    find: "nextUrl.origin !== url.origin",
+    replace: "false",
+  },
+  {
+    describes: "check reads a page again and again",
+    file: "packages/check/src/internal/readAllPages.ts",
+    find: "    addresses.add(current.href);\n",
+    replace: "",
   },
   {
     describes: "check says Invalid URL",

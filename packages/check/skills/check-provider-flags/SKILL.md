@@ -76,14 +76,14 @@ test.skipIf(apiKey === undefined)(
 
 Listing rejects with a `PrismError`. Let it fail the test: a check that cannot read the provider has not passed.
 
-| Code                    | Cause                  |
-| ----------------------- | ---------------------- |
-| `AUTHENTICATION`        | Wrong key              |
-| `FORBIDDEN`             | Missing scope          |
-| `INVALID_CONFIGURATION` | Unknown project        |
-| `RATE_LIMITED`          | Too many requests      |
-| `PROTOCOL`              | Unexpected response    |
-| `NETWORK`               | Provider not reachable |
+| Code                    | Cause                                                                                                          |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `AUTHENTICATION`        | Wrong key                                                                                                      |
+| `FORBIDDEN`             | Missing scope                                                                                                  |
+| `INVALID_CONFIGURATION` | Unknown project                                                                                                |
+| `RATE_LIMITED`          | Too many requests                                                                                              |
+| `PROTOCOL`              | Unexpected response, such as a next page at another origin than `baseUrl` or `host`, where the key is not sent |
+| `NETWORK`               | Provider not reachable                                                                                         |
 
 ## Core Patterns
 
