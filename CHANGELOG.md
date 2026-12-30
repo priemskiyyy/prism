@@ -1,5 +1,9 @@
 # Changelog
 
+## @priemskiyyy/prism-growthbook 0.1.2 - 2026-12-30
+
+- It takes version 2 of `@growthbook/growthbook` too. That version compares and hashes attributes more strictly, and a missing saved group counts as no match, so a flag can answer differently there: read [its notes](https://docs.growthbook.io/lib/js#updating-to-2-0-0) before you update it. With version 1 nothing changes.
+
 ## @priemskiyyy/prism-check 0.1.2 - 2026-12-30
 
 - Security: the API key only goes to the address that you configured. A provider's answer names its next page, and `launchDarklyFlags` and `postHogFlags` used to send the key to whatever host that was, also over `http`. A next page at another origin now rejects with `PROTOCOL`, before anything is sent there. A PostHog of your own behind a proxy that names its pages with `http://` has to learn its real address.
