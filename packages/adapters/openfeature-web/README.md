@@ -54,13 +54,15 @@ The `context` mapper returns an OpenFeature evaluation context. `targetingKey` i
 | --------------- | ------------------------------------------- |
 | Flagsmith       | `@openfeature/flagsmith-client-provider`    |
 | DevCycle        | `@devcycle/openfeature-web-provider`        |
-| flagd           | `@openfeature/flagd-web-provider`           |
+| flagd           | `@openfeature/ofrep-web-provider`           |
 | GO Feature Flag | `@openfeature/go-feature-flag-web-provider` |
 | OFREP servers   | `@openfeature/ofrep-web-provider`           |
 | ConfigCat       | `@openfeature/config-cat-web-provider`      |
 | GrowthBook      | `@openfeature/growthbook-client-provider`   |
 | LaunchDarkly    | `@openfeature/launchdarkly-client-provider` |
 | Unleash         | `@openfeature/unleash-web-provider`         |
+
+flagd answers over OFREP by itself, on port 8016. Its own `@openfeature/flagd-web-provider` 0.8.0 only works without a domain: with one, it forgets the current user as soon as a flag changes.
 
 Package names follow the OpenFeature contrib repository; check the registry for the current version. ConfigCat, GrowthBook, LaunchDarkly and Unleash also have dedicated Prism adapters that use the vendor SDK directly; prefer those when you use only one of them, and this adapter when you want one integration surface or a provider without its own adapter.
 
