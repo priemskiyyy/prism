@@ -43,10 +43,10 @@
   ],
   "peerDependencies": {
     "@priemskiyyy/prism": "^0.1.0",
-    "@growthbook/growthbook": "^1.7.0"
+    "@growthbook/growthbook": ">=1.7.0 <3"
   },
   "devDependencies": {
     "@priemskiyyy/prism": "workspace:*",
-    "@growthbook/growthbook": "1.7.0"
+    "@growthbook/growthbook": "2.2.0"
   }
 }

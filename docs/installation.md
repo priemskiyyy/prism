@@ -56,7 +56,7 @@ Each SDK adapter lists the SDK as a peer dependency. Install the SDK yourself, a
 | `@priemskiyyy/prism-openfeature-web`           | `@openfeature/web-sdk`                  | `^1.10.0`       |
 | `@priemskiyyy/prism-launchdarkly-web`          | `@launchdarkly/js-client-sdk`           | `>=4.10.2 <5`   |
 | `@priemskiyyy/prism-launchdarkly-react-native` | `@launchdarkly/react-native-client-sdk` | `>=10.20.2 <11` |
-| `@priemskiyyy/prism-growthbook`                | `@growthbook/growthbook`                | `^1.7.0`        |
+| `@priemskiyyy/prism-growthbook`                | `@growthbook/growthbook`                | `>=1.7.0 <3`    |
 | `@priemskiyyy/prism-unleash`                   | `unleash-proxy-client`                  | `^3.8.2`        |
 | `@priemskiyyy/prism-statsig`                   | `@statsig/js-client`                    | `^3.33.5`       |
 | `@priemskiyyy/prism-posthog`                   | `posthog-js`                            | `^1.434.7`      |

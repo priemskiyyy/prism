@@ -251,8 +251,8 @@ importers:
   examples/shared:
     dependencies:
       '@growthbook/growthbook':
-        specifier: 1.7.0
-        version: 1.7.0
+        specifier: 2.2.0
+        version: 2.2.0
       '@openfeature/core':
         specifier: 1.12.0
         version: 1.12.0
@@ -383,8 +383,8 @@ importers:
   packages/adapters/growthbook:
     devDependencies:
       '@growthbook/growthbook':
-        specifier: 1.7.0
-        version: 1.7.0
+        specifier: 2.2.0
+        version: 2.2.0
       '@priemskiyyy/prism':
         specifier: workspace:*
         version: link:../../core
@@ -1515,8 +1515,8 @@ packages:
     resolution: {integrity: sha512-J3eL4n4h5QTwfD0SIz8OIk6/+sOL/hFZAMacgCM07UNlxBQfJipEpIC2AQxvGkbYeStByJ0TVhQAJo+DeNgaSQ==}
     hasBin: true
 
-  '@growthbook/growthbook@1.7.0':
-    resolution: {integrity: sha512-Vmad3fWRh1XaFH4q+AS62ofX6Q3IxSTD7sBGuhEHCaad8VyZerxrVdojucjzlnJDUocfrnZFUSpEkR6R/wCV+A==}
+  '@growthbook/growthbook@2.2.0':
+    resolution: {integrity: sha512-21b84B0FU+OvCdSW4RASqw1Z5vsBbNKhY0S3WCqDEtqeOi2Dsk7BFl5MTtNaLJNKr6OEy2sOI1oS6rJMakDjfw==}
     engines: {node: '>=10'}
 
   '@humanfs/core@0.19.2':
@@ -6724,7 +6724,7 @@ snapshots:
       chalk: 4.1.2
       js-yaml: 4.3.2
 
-  '@growthbook/growthbook@1.7.0':
+  '@growthbook/growthbook@2.2.0':
     dependencies:
       dom-mutator: 0.6.0
 
