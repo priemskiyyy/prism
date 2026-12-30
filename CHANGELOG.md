@@ -1,5 +1,14 @@
 # Changelog
 
+## @priemskiyyy/prism-openfeature-web 0.1.1 - 2026-12-30
+
+- A default of the provider's own counts as its answer. Prism took everything with the reason `DEFAULT` or `DISABLED` for no answer and served the fallback from your code: instead of flagd's default variant when no rule matched, of GO Feature Flag's default rule, and of the `false` of a flag that is switched off in Flagsmith. Check the flags whose fallback differs from the default at the provider: their value changes with this update.
+- The documentation connects flagd in browsers over OFREP. flagd's own browser provider, as of 0.8.0, forgets the current user when a flag changes and its client has a domain, which is what the documentation used to show.
+
+## @priemskiyyy/prism-openfeature 0.1.1 - 2026-12-30
+
+- A default of the provider's own counts as its answer. Prism took everything with the reason `DEFAULT` or `DISABLED` for no answer and served the fallback from your code: instead of flagd's default variant when no rule matched, of GO Feature Flag's default rule, and of the `false` of a flag that is switched off in Flagsmith. Check the flags whose fallback differs from the default at the provider: their value changes with this update.
+
 ## @priemskiyyy/prism-growthbook 0.1.2 - 2026-12-30
 
 - It takes version 2 of `@growthbook/growthbook` too. That version compares and hashes attributes more strictly, and a missing saved group counts as no match, so a flag can answer differently there: read [its notes](https://docs.growthbook.io/lib/js#updating-to-2-0-0) before you update it. With version 1 nothing changes.
