@@ -22,7 +22,7 @@ The provider has no value for the key it was asked for. Usually:
 - the flag does not exist in this provider environment yet,
 - the provider names it differently; set `key` on the declaration to the provider's name, and check `handle.providerKey`,
 - for Statsig, PostHog and Unleash, the resource names a gate, flag or toggle that does not exist,
-- for OpenFeature, the provider answered with the reason `DEFAULT` or `DISABLED`, which Prism treats as no value so your fallback wins.
+- for OpenFeature, the provider handed the fallback back, with the reason `DEFAULT` or `DISABLED`.
 
 ## A flag resolves as `error` after a deploy
 

@@ -66,10 +66,12 @@ Each read evaluates every declared key with the typed getter that matches its fa
 | ------------------------------------------ | ----------------------------------------- |
 | A value with a reason                      | `resolved`, with the provider's `variant` |
 | `FLAG_NOT_FOUND`                           | `missing`                                 |
-| Reason `DEFAULT` or `DISABLED`             | `missing`, so your fallback wins          |
+| The fallback, as `DEFAULT` or `DISABLED`   | `missing`                                 |
 | `PARSE_ERROR`, `TYPE_MISMATCH`             | `error` with `VALIDATION`                 |
 | `TARGETING_KEY_MISSING`, `INVALID_CONTEXT` | `error` with `INVALID_CONTEXT`            |
 | Any other error code                       | `error` with `EVALUATION_FAILED`          |
+
+A default that you set at the provider is a value like any other, whatever its reason: flagd's default variant, or the `false` of a flag that is switched off in Flagsmith.
 
 Provider `Ready`, `ConfigurationChanged` and `Stale` events refresh the runtime. Hooks, including any exposure tracking they do, run once per key and read.
 
@@ -90,12 +92,13 @@ await OpenFeature.setProviderAndWait(
 ```
 
 ```ts [flagd]
-import { FlagdWebProvider } from "@openfeature/flagd-web-provider";
+// flagd answers over OFREP by itself, on port 8016.
+import { OFREPWebProvider } from "@openfeature/ofrep-web-provider";
 import { OpenFeature } from "@openfeature/web-sdk";
 
 await OpenFeature.setProviderAndWait(
   "flags",
-  new FlagdWebProvider({ host: "flags.example.com", tls: true }),
+  new OFREPWebProvider({ baseUrl: "https://flags.example.com" }),
 );
 ```
 
@@ -115,7 +118,7 @@ await OpenFeature.setProviderAndWait(
 | --------------- | ------------------------------------------- |
 | Flagsmith       | `@openfeature/flagsmith-client-provider`    |
 | DevCycle        | `@devcycle/openfeature-web-provider`        |
-| flagd           | `@openfeature/flagd-web-provider`           |
+| flagd           | `@openfeature/ofrep-web-provider`           |
 | GO Feature Flag | `@openfeature/go-feature-flag-web-provider` |
 | OFREP servers   | `@openfeature/ofrep-web-provider`           |
 | ConfigCat       | `@openfeature/config-cat-web-provider`      |
@@ -124,6 +127,8 @@ await OpenFeature.setProviderAndWait(
 | Unleash         | `@openfeature/unleash-web-provider`         |
 
 Package names follow the OpenFeature contrib repository; check each provider's documentation for its options. ConfigCat, GrowthBook, LaunchDarkly and Unleash also have dedicated Prism adapters that use the vendor SDK directly. Prefer those when you use one vendor, and OpenFeature when you want one integration point or a provider without its own adapter.
+
+flagd also has a provider of its own for browsers, `@openfeature/flagd-web-provider`. As of version 0.8.0, do not give it a domain: when a flag changes, it asks again with the global context instead of the domain's, so the current user gets the flags of nobody. Registered as the default provider, with a client that has no domain, it is right.
 
 For OFREP on a server, the official provider carries your authentication headers:
 
