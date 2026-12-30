@@ -1,0 +1,36 @@
+name: prism-servers
+
+services:
+  postgres:
+    image: postgres:18.4@sha256:a02db8cac496f15b094798a38254f14d6e00741f709360e5e00bb6668ea31636
+    environment:
+      POSTGRES_PASSWORD: prism
+    healthcheck:
+      # Over TCP, which only the final server listens on.
+      test: pg_isready -h 127.0.0.1 -U postgres
+      interval: 1s
+      retries: 30
+
+  unleash:
+    image: unleashorg/unleash-server:8.4.0@sha256:f618b247ef7d85ba7fc3ea93ae0dd34ef44bf6cb574c7e3e7e58c6c975781b5e
+    depends_on:
+      postgres: { condition: service_healthy }
+    environment:
+      DATABASE_URL: postgres://postgres:prism@postgres:5432/postgres
+      DATABASE_SSL: "false"
+      INIT_ADMIN_API_TOKENS: "*:*.prism-admin"
+      INIT_FRONTEND_API_TOKENS: default:development.prism-frontend
+      LOG_LEVEL: warn
+    ports: ["127.0.0.1:4242:4242"]
+    healthcheck:
+      test: wget -q -O /dev/null http://127.0.0.1:4242/health
+      interval: 1s
+      retries: 60
+
+  # Its image has no shell to look with, so scripts/test-servers.mjs waits for it.
+  flagd:
+    image: ghcr.io/open-feature/flagd:v0.20.0@sha256:be9182385b650dbfed23502de60c3d6f0081cfa982ec0b25b59e82b13e7bcf61
+    command: ["start", "--uri", "file:/etc/flagd/flags.json"]
+    # A copy, because the tests change it.
+    volumes: ["../../.artifacts/flagd:/etc/flagd:ro"]
+    ports: ["127.0.0.1:8013:8013", "127.0.0.1:8014:8014", "127.0.0.1:8016:8016"]

@@ -1,0 +1,17 @@
+{
+  "flags": {
+    "composer": {
+      "state": "ENABLED",
+      "variants": { "on": true, "off": false },
+      "defaultVariant": "off",
+      "targeting": {
+        "if": [{ "==": [{ "var": "targetingKey" }, "ada"] }, "on", null]
+      }
+    },
+    "uploads": {
+      "state": "ENABLED",
+      "variants": { "few": 2, "many": 8 },
+      "defaultVariant": "few"
+    }
+  }
+}

@@ -39,6 +39,20 @@ jobs:
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:examples
 
+  # The adapters against real flag servers in Docker.
+  servers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test:servers
+
   # The night in small, on a clean machine, so that it cannot be broken for a day without a sign.
   attack:
     runs-on: ubuntu-latest
