@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/prism-openfeature",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "OpenFeature client adapter for Prism feature flags.",
   "type": "module",
   "license": "MIT",
