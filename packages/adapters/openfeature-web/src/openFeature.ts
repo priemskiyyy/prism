@@ -46,6 +46,7 @@ const getFeatureFlagDetails = (
 
 const getNormalizedFeatureFlagValue = (
   details: EvaluationDetails<FlagValue>,
+  fallback: DeclaredFlag["fallback"],
 ): Evaluation | undefined => {
   if (details.errorCode === ErrorCode.FLAG_NOT_FOUND) {
     return undefined;
@@ -61,7 +62,15 @@ const getNormalizedFeatureFlagValue = (
     };
   }
 
-  if (details.reason === "DEFAULT" || details.reason === "DISABLED") {
+  const isDefaulted =
+    details.reason === "DEFAULT" || details.reason === "DISABLED";
+
+  // Both reasons also come with a value of the provider's own, such as the `false` of a flag that is switched off.
+  if (
+    isDefaulted &&
+    details.variant === undefined &&
+    details.value === fallback
+  ) {
     return undefined;
   }
 
@@ -98,6 +107,7 @@ export const openFeature = <C>({
           for (const flag of flags) {
             const evaluation = getNormalizedFeatureFlagValue(
               getFeatureFlagDetails(client, flag),
+              flag.fallback,
             );
 
             if (evaluation === undefined) {

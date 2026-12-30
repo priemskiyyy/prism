@@ -410,6 +410,19 @@ export const mutants = [
     replace: "false",
   },
   {
+    describes:
+      "openfeature serves the fallback for a default of the provider's own",
+    file: "packages/adapters/openfeature/src/openFeature.ts",
+    find: "    details.value === fallback\n",
+    replace: "    true\n",
+  },
+  {
+    describes: "openfeature calls a value missing that equals the fallback",
+    file: "packages/adapters/openfeature/src/openFeature.ts",
+    find: "    isDefaulted &&\n",
+    replace: "",
+  },
+  {
     describes: "openfeature goes on listening after the end",
     file: "packages/adapters/openfeature/src/openFeature.ts",
     find: "            client.removeHandler(event, invalidate);\n",
@@ -421,6 +434,19 @@ export const mutants = [
     file: "packages/adapters/openfeature-web/src/openFeature.ts",
     find: 'details.reason === "DEFAULT" || details.reason === "DISABLED"',
     replace: "false",
+  },
+  {
+    describes:
+      "openfeature-web serves the fallback for a default of the provider's own",
+    file: "packages/adapters/openfeature-web/src/openFeature.ts",
+    find: "    details.value === fallback\n",
+    replace: "    true\n",
+  },
+  {
+    describes: "openfeature-web calls a value missing that equals the fallback",
+    file: "packages/adapters/openfeature-web/src/openFeature.ts",
+    find: "    isDefaulted &&\n",
+    replace: "",
   },
   {
     describes: "openfeature-web goes on listening after the end",

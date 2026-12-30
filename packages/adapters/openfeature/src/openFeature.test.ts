@@ -1,4 +1,5 @@
 import {
+  InMemoryProvider,
   OpenFeature,
   ProviderEvents,
   TypedInMemoryProvider,
@@ -13,6 +14,24 @@ import { z } from "zod";
 afterEach(async () => {
   await OpenFeature.clearProviders();
 });
+
+/** Answers with defaults of its own, as flagd, GO Feature Flag and Flagsmith do. */
+class DefaultingProvider extends InMemoryProvider {
+  override async resolveBooleanEvaluation(key: string, fallback: boolean) {
+    if (key === "ruleless") {
+      return { value: true, variant: "on", reason: "DEFAULT" };
+    }
+
+    if (key === "killed") {
+      return { value: false, reason: "DISABLED" };
+    }
+
+    return {
+      value: fallback,
+      reason: key === "equal" ? "STATIC" : "DEFAULT",
+    };
+  }
+}
 
 const createFixture = async () => {
   const provider = new TypedInMemoryProvider({
@@ -139,4 +158,41 @@ test("a flag that the provider has switched off is missing, and nothing listens 
       ProviderEvents.Stale,
     ].map((event) => client.getHandlers(event)),
   ).toEqual([[], [], []]);
+});
+
+test("a default of the provider's own wins over the fallback, and the fallback handed back is missing", async () => {
+  const domain = `prism-test-${crypto.randomUUID()}`;
+
+  await OpenFeature.setProviderAndWait(domain, new DefaultingProvider({}));
+
+  const client = OpenFeature.getClient(domain);
+
+  const flags = new Prism({
+    flags: {
+      ruleless: flag(z.boolean(), { fallback: false }),
+      killed: flag(z.boolean(), { fallback: true }),
+      equal: flag(z.boolean(), { fallback: true }),
+      unknown: flag(z.boolean(), { fallback: true }),
+    },
+    adapter: openFeature({
+      client,
+      context: (context: { user: string }) => ({ targetingKey: context.user }),
+    }),
+  });
+
+  await flags.start({ context: { user: "A" } });
+  expect(flags.values.get()).toEqual({
+    ruleless: true,
+    killed: false,
+    equal: true,
+    unknown: true,
+  });
+  expect(flags.flag("ruleless").details.get()).toMatchObject({
+    resolution: "resolved",
+    variant: "on",
+  });
+  expect(flags.flag("killed").details.get().resolution).toBe("resolved");
+  expect(flags.flag("equal").details.get().resolution).toBe("resolved");
+  expect(flags.flag("unknown").details.get().resolution).toBe("missing");
+  await flags.dispose();
 });
