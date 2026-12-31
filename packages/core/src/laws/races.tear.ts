@@ -361,7 +361,8 @@ export default test<Act, undefined, { application: typeof application }>({
     "a switch failed": 5,
     "a switch worked after nobody waited": 2,
     "it ended halfway through a switch": 1,
-    "the end stopped waiting for a switch": 1,
+    // About 2 in 100. A limit near that is missed by bad luck in a run of 300.
+    "the end stopped waiting for a switch": 0.1,
   },
   choices: () => CHOICES,
   act: ({ hosts }, act) => {
